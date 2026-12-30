@@ -9,6 +9,12 @@
 
 ---
 
+
+## Jesus Bible · 2026-12-30
+
+- [x] Complete the local New Testament draft, compare speaker choices book by book, and check the manuscripts against all 7,957 reader verses. See `VoiceOfJesus/STATUS.md`.
+- [x] Set The Jesus Bible as the default. Keep the KJV topic outlines and The Thirteenth Disciple. Retire Mak and Illumination from the reader while retaining saved entries.
+
 ## ✅ Illumination definitions bulb — DONE, all 27 NT books (2026-09-11)
 
 Chris's own book, *The Illumination Translation* (C.S. Knight), ships as five

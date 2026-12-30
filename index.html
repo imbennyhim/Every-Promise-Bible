@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every Promise</title>
-<meta name="description" content="An interlinear Greek New Testament where every English word is anchored to its Greek source, with a promises and meditations layer.">
+<meta name="description" content="Read The Jesus Bible, a first-person retelling of the New Testament, alongside the King James Version and The Thirteenth Disciple.">
 
 <!-- installable web app: manifest, icons, and the iOS-only equivalents -->
 <link rel="manifest" href="manifest.json">
@@ -232,26 +232,10 @@
   .switch .knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--white);box-shadow:0 1px 3px rgba(0,0,0,0.25);transition:transform .2s ease;}
   .switch.on .knob{transform:translateX(20px);}
   .mode-toggle .mlabel.active{color:var(--ink);font-weight:700;}
-  /* The KJV's stand-in for the study/read switch -- deliberately just a dot,
-     not a switch, so it reads as decoration next to the chapter title rather
-     than a control. Faint by default; full color is the only tell that it's
-     on, and only someone already looking for it would notice the difference. */
-  .kjv-jesus-dot{width:7px;height:7px;border-radius:50%;background:#b0362c;opacity:.3;cursor:pointer;flex-shrink:0;transition:opacity .2s ease;}
-  .kjv-jesus-dot.on{opacity:1;}
-  /* Expositor's Translation -- inline annotations over the KJV text. Black-letter
-     (the verse) / red-letter (the annotation), same split the source study Bible
-     uses. Hidden by default -- plain KJV is the existing behavior -- and shown
-     only once the reader opts in via the switch, which is itself only visible
-     on the KJV translation. No re-render on toggle: the spans are always in the
-     DOM, this rule just shows or hides them, matching how read-mode/highlight-mode
-     already work. Color alone doesn't survive a black-and-white e-reader, so the
-     verse/annotation split also carries in weight and size: bold verse wording,
-     smaller plain-weight annotation text -- but only once notes mode is actually
-     on. In plain mode the verse must read as ordinary KJV text, with nothing
-     about its weight hinting that annotations exist underneath. */
-  body.exp-mode .exp-verse{font-weight:700;}
-  .exp-note{color:var(--exp-note);font-weight:400;font-size:0.86em;}
-  body:not(.exp-mode) .exp-note{display:none;}
+  .reader-source{font:600 0.85em var(--sans);color:var(--sword);background:none;border:1px solid var(--line);
+    padding:8px 12px;border-radius:9px;cursor:pointer;}
+  .reader-source:hover{border-color:var(--sword);background:var(--hover);}
+  button.lib-card{font:inherit;text-align:left;color:inherit;}
   .section{margin-bottom:2.6em;}
   .section-heading-row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:0.25em;margin-bottom:1.1em;gap:10px;}
   .section-heading{font-family:var(--sans);font-style:italic;font-weight:500;font-size:1.05em;color:var(--head);}
@@ -463,52 +447,7 @@
   body.verse-jump-active .illum-ref{cursor:pointer;}
   body.verse-jump-active .illum-ref:hover{color:var(--orange);text-decoration:underline;}
 
-  /* The Illumination's own bulb, restored -- not Grace Commentary (which lives
-     in the Mak word popup because it constantly names Greek words, see
-     .cmt-fold below), but Chris's book "The Illumination Translation", which
-     explains the passage itself and so belongs right where it's about.
-     Inline, at the end of the verse text it explains -- not a block of its
-     own below the paragraph -- so it reads as part of the verse, not a
-     detached footnote. LIT at rest, in its own natural colour -- it has to
-     announce itself among plain reading prose, unlike .sec-action-btn's
-     icons which sit in a toolbar already scanned for controls -- and goes
-     grey once opened, the acknowledgement that the note is now showing
-     below it. JS-toggled .on class since this isn't a <details> (those
-     can't nest inside a <p>). */
-  .illum-def-bulb{cursor:pointer;font-size:0.8em;margin-left:4px;display:inline-block;
-    filter:none;opacity:1;transition:filter .12s ease,opacity .12s ease;}
-  .illum-def-bulb:hover{opacity:0.7;}
-  .illum-def-bulb.on{filter:grayscale(1);opacity:0.45;}
-  /* The lit block: verse + definition share one background once opened, so the
-     definition reads as sitting INSIDE the lit verse rather than as a separate
-     paragraph underneath it. Unlit, the wrapper is invisible and costs nothing
-     -- .illum-v keeps its own 15px bottom margin exactly as before; only once
-     .lit is added does the wrapper take over spacing (padding instead of the
-     inner elements' own margins) so the glow has room to sit around both. */
-  .illum-block{border-radius:10px;transition:background .15s ease,padding .15s ease;}
-  .illum-block.lit{background:#ffefb0;padding:10px 14px;margin:0 0 15px;}
-  .illum-block.lit .illum-v{margin:0;}
-  /* Definition text: italic, and in the Greek/user-text serif rather than the
-     verse's own sans -- the same "different font marks it as not-the-text"
-     convention already used for Greek and user notes, applied here to mark
-     this as commentary, not scripture. */
-  .illum-def-body{font-family:var(--grk);font-style:italic;font-size:0.92em;
-    line-height:1.7;color:var(--ink);max-width:34em;}
-  .illum-block:not(.lit) .illum-def-body{margin:-8px 0 15px;}
-  .illum-block.lit .illum-def-body{margin:8px 0 0;}
-
-  /* Small popup offered on a verse-number tap, listing the OTHER translations
-     it can jump to -- Illumination, KJV, and Mak all share verse-level
-     navigation, so which two count as "other" depends on where the tap came
-     from. Positioned in JS off the tapped element's own rect, since it can
-     open from three different translations with no single fixed anchor. */
-  .verse-jump-popup{position:fixed;z-index:90;background:var(--sheet);border:1px solid var(--line);
-    border-radius:10px;box-shadow:var(--lift);padding:5px;display:flex;flex-direction:column;gap:1px;min-width:170px;}
-  .verse-jump-popup[hidden]{display:none;}
-  .verse-jump-popup button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;padding:9px 12px;
-    border-radius:6px;font-family:var(--sans);font-size:0.85em;color:var(--ink);}
-  .verse-jump-popup button:hover{background:var(--group);color:var(--orange);}
-
+  button.illum-ref{background:none;border:0;padding:0;}
   /* Verse commentary. A verse carrying a note gets a small bulb after its
      text; everything else is left alone, so the reading page stays clean and
      the notes are there only for whoever wants them. */
@@ -553,11 +492,6 @@
   .cmt-pg:hover{border-color:#c98f00;color:#7a5600;}
   .cmt-pg.on{background:#e8a800;border-color:#e8a800;color:#fff;font-weight:700;}
   .cmt-pg-of{font-family:var(--mono);font-size:0.62em;color:#a08a4a;margin-left:auto;}
-  /* Nothing in this translation is Greek-anchored, so the study control has
-     nothing to act on. Hidden rather than left as a dead switch. */
-  body.illum-active #modeSwitch,
-  body.illum-active #studyLabel,
-  body.illum-active #readLabel{display:none;}
 
   /* The Thirteenth Disciple (dv.01). Narrative prose, not verses -- so it takes
      a serif reading column and keeps the typography the manuscript itself uses:
@@ -586,10 +520,6 @@
     color:var(--gray);margin:0 0 26px !important;}
   .dev-h{font-weight:600;text-align:center;margin:30px 0 14px;}
   .dev-end{text-align:center;color:var(--line);letter-spacing:0.5em;margin:38px 0 0;}
-  body.dev-active #modeSwitch,
-  body.dev-active #studyLabel,
-  body.dev-active #readLabel,
-  body.dev-active #testamentSelect{display:none;}
   /* The day carries its own head, so the shared title above it would say the
      same thing twice -- the same reason the Synopsis hides it. */
   body.dev-active #chapterTitle{display:none;}
@@ -1123,8 +1053,7 @@
     .nav-stack{gap:0;}
     /* Two tidy rows rather than three: the selects share the first, the buttons
        take the second. Basis under half forces exactly two per row. */
-    .testament-select{max-width:none;flex:1 1 44%;}
-    .bible-toolbar #chapterSelect{flex:1 1 44%;min-width:0;}
+    body.kjv-active .bible-toolbar .chapter-select{max-width:none;min-width:0;flex:1 1 44%;}
     .bible-toolbar #chapterSelect{flex:1 1 auto;min-width:0;}
     .bible-toolbar .tool-btn{flex:0 0 auto;}
     /* The bar floats clear of the edge so it reads as one more sheet on the
@@ -1509,7 +1438,7 @@
     <select class="chapter-select" id="chapterSelect" onchange="navSelect(this.value)"></select>
     <button class="chapter-select chapter-picker-btn" id="chapterPickerBtn"
             onclick="openNavPicker()" style="display:none;"></button>
-    <button class="tool-btn" title="home">&#8962;</button>
+    <button class="tool-btn" onclick="openBibleHome()" title="The Jesus Bible · Matthew 1">&#8962;</button>
     <button class="tool-btn" id="searchBtn" onclick="openSearch()" title="search">&#128269;</button>
     <button class="tool-btn" id="hlBtn" onclick="toggleHighlightMode()" title="highlight">&#9998;</button>
     <button class="tool-btn" id="randomBtn" onclick="randomizeSomewhere()" title="surprise me">&#127922;</button>
@@ -1587,29 +1516,7 @@
     <div class="bible-main">
       <div class="chapter-head-row">
         <h1 id="chapterTitle">Matthew 1</h1>
-        <div class="mode-toggle" id="modeToggleWrap">
-          <span class="mlabel" id="studyLabel">study</span>
-          <div class="switch" id="modeSwitch" onclick="toggleMode()"><div class="knob"></div></div>
-          <span class="mlabel" id="readLabel">read</span>
-        </div>
-        <!-- KJV only, and only on a chapter the Jesus Bible also covers (Mark,
-             Romans, Galatians so far): toggles that chapter's text between the
-             plain KJV wording and the Jesus Bible's first-person recasting of
-             the same verses. On: the Synopsis outline-fold navigation is
-             skipped and the chapter renders plainly under the Jesus Bible's
-             own headings instead -- that reference-page outline is a KJV
-             feature, not something the Jesus Bible carries. Shown/hidden per
-             chapter from loadIllum via updateKjvJesusDot(), not from
-             switchTranslation, since coverage is per-book, not per-translation. -->
-        <div class="kjv-jesus-dot" id="kjvJesusDot" onclick="toggleKjvJesus()" style="display:none;" title="show this chapter in the voice of Jesus"></div>
-        <!-- Only the KJV carries Expositor's annotations, so this stays hidden
-             for every other translation -- shown/hidden from switchTranslation,
-             same as the testament and chapter-picker controls just above it. -->
-        <div class="mode-toggle" id="expToggleWrap" style="display:none;">
-          <span class="mlabel active" id="expOffLabel">plain</span>
-          <div class="switch" id="expModeSwitch" onclick="toggleExpMode()"><div class="knob"></div></div>
-          <span class="mlabel" id="expOnLabel">notes</span>
-        </div>
+        <button class="reader-source" id="readerSource" onclick="toggleLibrary()" aria-controls="library">The Jesus Bible</button>
       </div>
       <div id="bibleIntro"></div>
       <div id="sectionsContainer"></div>
@@ -1618,16 +1525,24 @@
 
     <div class="side" id="library">
       <div class="side-panel-content" id="tab-library">
-        <div class="lib-group"><div class="glabel">translations</div>
+        <div class="lib-group"><div class="glabel">Bibles</div>
           <div class="lib-grid lib-grid-tx">
-            <div class="lib-card active" id="txcard-mak" onclick="switchTranslation('mak')"><div class="lswatch" style="background:var(--orange);"></div><div class="lcode">tx.01</div><div class="lname">Mak Translation</div></div>
-            <div class="lib-card" id="txcard-illum" onclick="switchTranslation('illum')"><div class="lswatch" style="background:var(--yellow);"></div><div class="lcode">tx.02</div><div class="lname">Illumination Translation</div></div>
-            <div class="lib-card" id="txcard-kjv" onclick="switchTranslation('kjv')"><div class="lswatch" style="background:#1a6fa8;"></div><div class="lcode">tx.03</div><div class="lname">King James Version</div></div>
+            <button class="lib-card" id="txcard-jesus" onclick="switchTranslation('jesus')">
+              <span class="lswatch" style="display:block;background:var(--orange)"></span>
+              <span class="lcode" style="display:block">New Testament</span><span class="lname">The Jesus Bible</span>
+            </button>
+            <button class="lib-card" id="txcard-kjv" onclick="switchTranslation('kjv')">
+              <span class="lswatch" style="display:block;background:#1a6fa8"></span>
+              <span class="lcode" style="display:block">Old &amp; New Testament</span><span class="lname">King James Version</span>
+            </button>
           </div>
         </div>
         <div class="lib-group"><div class="glabel">devotionals</div>
           <div class="lib-grid lib-grid-tx">
-            <div class="lib-card" id="txcard-dev" onclick="switchTranslation('dev')"><div class="lswatch" style="background:#7a5c2e;"></div><div class="lcode">dv.01</div><div class="lname">The Thirteenth Disciple</div></div>
+            <button class="lib-card" id="txcard-dev" onclick="switchTranslation('dev')">
+              <span class="lswatch" style="display:block;background:#7a5c2e"></span>
+              <span class="lcode" style="display:block">31 days</span><span class="lname">The Thirteenth Disciple</span>
+            </button>
           </div>
         </div>
         <div class="lib-group" id="libBooksGroup"><div class="glabel">your books</div>
@@ -1900,9 +1815,6 @@
   </div>
 </div>
 
-<div class="overlay" id="defOverlay" onclick="if(event.target===this) closeDef()">
-  <div class="def-card" id="defCard"></div>
-</div>
 
 </div>
 
@@ -1934,7 +1846,6 @@
   </div>
 </div>
 
-<div class="verse-jump-popup" id="verseJumpPopup" hidden></div>
 
 <div class="overlay" id="updatesOverlay" onclick="if(event.target===this) closeUpdates()">
   <div class="def-card updates-card">
@@ -1942,7 +1853,7 @@
     <div class="def-source-block">
       <div class="upd-head">
         <h2>What's Changed</h2>
-        <p>Edits to the translation and the commentary since launch — what changed, and why we chose it.</p>
+        <p>Reader updates and earlier changes to the translations and commentary.</p>
       </div>
       <div class="upd-list" id="updatesList"></div>
     </div>
@@ -1950,27 +1861,11 @@
 </div>
 
 
-<!-- Every Mak word-unit's verse number, all 27 NT books. Not part of the
-     corpus -- computed by tools/verse_align.py matching each unit's Greek
-     against MorphGNT, and additive: chapters.js is untouched by it. Safe to
-     delete this one line to remove verse numbers entirely. -->
-<script src="data/mak_verses.js"></script>
-<script src="data/chapters.js"></script>
-<script src="data/illumination.js"></script>
-<script src="data/illum-defs.js"></script>
+<script src="data/jesus.js?nt=27"></script>
 <script src="data/kjv.js"></script>
-<script src="data/jesus.js"></script>
-<!-- Expositor's Translation annotations, shelved for now -- the file moved to
-     _shelved/exp_inline.js (not deleted). To bring it back: restore this
-     script tag and see EXP_LAUNCHED in the JS below. -->
+<script src="data/kjv-intros.js"></script>
 <script src="data/devotional.js"></script>
-<script src="data/commentary.js"></script>
-<script src="data/lexicon.js"></script>
-<script src="data/weust.js"></script>
 <script src="data/promises.js"></script>
-<script src="data/abbott.js"></script>
-<script src="data/wordcounts.js"></script>
-<script src="data/wordpictures.js"></script>
 <script src="data/hymns.js"></script>
 <script src="data/quotes.js"></script>
 <script>
@@ -1994,6 +1889,13 @@ const REACTIONS_API = 'https://quiet-meadow-1fde.everypromiseapp.workers.dev';
    why we chose it -- newest first. Kept short and hand-picked; this is not
    generated from commit history, so add to it deliberately. */
 const SITE_UPDATES = [
+  {
+    id: 'jesus-bible-nt-2026-12-30',
+    date: 'December 30, 2026',
+    kind: 'feature',
+    ref: 'The Jesus Bible opens at Matthew 1',
+    why: 'Read all 27 New Testament books with Jesus as narrator. Tap a verse number to open the same passage in the King James Version and see how it fits into the topic. Tap the number again to return. The library also includes The Thirteenth Disciple. Notes and highlights from earlier editions remain in My Stuff.'
+  },
   {
     id: 'promises-protection-mood-2026-09-17',
     date: 'September 17, 2026',
@@ -2172,41 +2074,6 @@ const SITE_UPDATES = [
 ];
 
 
-/* Build an index: Strong's number -> every place it occurs across all books */
-const OCCURRENCE_INDEX = {};
-CHAPTERS.forEach((chapter, ci) => {
-  chapter.sections.forEach((sec, si) => {
-    sec.words.forEach((triple) => {
-      const eng = triple[0], grk = triple[1], tag = triple[2];
-      if (!tag) return;
-      tag.split(' \u00b7 ').forEach(part => {
-        const m = part.trim().match(/^G(\d+)/);
-        if (!m) return;
-        const num = 'G' + m[1];
-        if (!OCCURRENCE_INDEX[num]) OCCURRENCE_INDEX[num] = [];
-        OCCURRENCE_INDEX[num].push({ chapterIdx: ci, ref: chapter.ref, heading: sec.heading, eng, grk });
-      });
-    });
-  });
-});
-/* Above this many occurrences a word is too common to list individually.
-   Retuned 2026-07-20 against the FULL 27-book corpus, which is what the old
-   comment here was waiting for. 12 was set when only 7 books existed (96,778
-   Greek tokens); the corpus is now 137,554, so the same semantic threshold
-   scales to ~17.
-
-   Measured, the choice turns out not to be delicate. Words in the 16-32 band
-   are all ordinary vocabulary a reader would want linked — ποιμήν shepherd,
-   κληρονομέω inherit, μετάνοια repentance, ὑπομονή endurance, ἐλεέω show mercy.
-   The genuinely grammatical words sit three orders of magnitude away: ὁ 19,767,
-   καί 8,973, αὐτός 5,549, δέ 2,766, ἐν 2,733. Nothing lives in between, so any
-   cutoff from ~17 to ~100 excludes exactly the same set of function words.
-
-   The real constraint is list length, not meaning. The list dedupes by section,
-   so at 30 a reader sees a median of 4 rows, 13 at the 90th percentile, 28 at
-   worst — scannable, and the modal already scrolls at 85vh. */
-const CROSSREF_MAX = 30;
-const SHOW_CROSSREF = true;
 
 let currentIdx = 0, fav = false, medIdx = 0, medList = [], customFlags = [];
 
@@ -2422,17 +2289,16 @@ function removeFavorite(i) {
 /* ---- History ----
    Records chapter views most-recent-first. Deduped by chapter, so re-reading
    Romans 8 moves it to the top rather than filling the list with copies. */
-function recordHistory(chapterIdx) {
-  const ref = CHAPTERS[chapterIdx].ref;
-  const at = history.findIndex(h => h.chapterIdx === chapterIdx);
+function recordHistory(tx, ref) {
+  const at = history.findIndex(h => h.tx === tx && h.ref === ref);
   if (at >= 0) history.splice(at, 1);
-  history.unshift({ chapterIdx, ref });
+  history.unshift({ tx, ref });
   if (history.length > HISTORY_MAX) history.length = HISTORY_MAX;
   saveStore('history', history);
 }
 /* A book that was opened belongs in the same trail. It carries no chapter index
    -- the whole book is one entry -- so it dedupes on its own id, and goSaved
-   sends it to the book rather than to Mak. */
+   sends it to the book. */
 function recordBookHistory(rec) {
   const at = history.findIndex(h => h.bookId === rec.id);
   if (at >= 0) history.splice(at, 1);
@@ -2449,7 +2315,7 @@ function renderHistoryTab() {
   }
   el.innerHTML = '<div class="saved-count">' + history.length + ' recent</div><div class="saved-list">' +
     history.map((h, i) => `
-      <div class="saved-item" onclick="jumpToSection(${h.chapterIdx})">
+      <div class="saved-item" onclick="goSaved('history',${i})">
         <button class="si-remove" onclick="event.stopPropagation(); removeHistory(${i})">&times;</button>
         <div class="si-ref">${h.ref}</div>
       </div>`).join('') + '</div>';
@@ -2533,9 +2399,7 @@ function deleteCustomMeditation(i) {
   renderMed();
 }
 
-let readMode = false;
 let highlightMode = false;
-let currentChapterIdx = 0;
 let pendingNoteKey = null;
 
 function loadStore(name) {
@@ -2562,426 +2426,7 @@ const HISTORY_MAX = 50;
 let updatesSeen = loadStore('updatesSeen');
 
 function bookOf(ref) { return ref.replace(/\s+\d+$/, ''); }
-function populateSelect() {
-  const sel = document.getElementById('chapterSelect');
-  // The introduction is its own destination, sitting above Matthew 1 rather
-  // than living inside it -- it describes the whole translation, not that chapter.
-  let out = '<option value="intro">Introduction</option>', current = null;
-  CHAPTERS.forEach((c, i) => {
-    const b = bookOf(c.ref);
-    if (b !== current) {
-      if (current !== null) out += '</optgroup>';
-      out += `<optgroup label="${b}">`;
-      current = b;
-    }
-    out += `<option value="${i}">${c.ref}</option>`;
-  });
-  if (current !== null) out += '</optgroup>';
-  sel.innerHTML = out;
-}
-function parseTag(tag) {
-  return tag.split(' \u00b7 ').map(part => {
-    const m = part.trim().match(/^G(\d+)\s+(.*)$/);
-    if (!m) return null;
-    return { num: 'G' + m[1], pos: m[2] };
-  }).filter(Boolean);
-}
-function showDefinition(eng, grk, tag, verseRef) {
-  const parts = parseTag(tag);
-  const card = document.getElementById('defCard');
-  let html = '<button class="def-close" onclick="closeDef()">&times;</button>';
-  let needThayer = false;
-
-  parts.forEach((p, idx) => {
-    const entry = LEXICON[p.num];
-    const abbott = ABBOTT[p.num];
-
-    html += '<div class="def-multi">';
-
-    const wp = (typeof WORDPICTURES !== 'undefined') ? WORDPICTURES[p.num] : null;
-
-    /* Word header -- the Greek word this block is about, always visible above
-       the collapsed sections so a multi-word popup is never ambiguous. */
-    const headGloss = wp ? wp.g : (entry && entry.kjv ? entry.kjv.split(',')[0].trim() : '');
-    html += `<div class="def-word-head">
-      <span class="dwh-gk">${entry ? entry.greek : p.num}</span>
-      ${entry && entry.translit ? `<span class="dwh-tr">${entry.translit}</span>` : ''}
-      ${headGloss ? `<span class="dwh-gl">${headGloss}</span>` : ''}
-    </div>`;
-
-    /* ---- 1. STRONG'S section (open) ---- */
-    /* The three share a `name`, which makes them a native exclusive accordion:
-       opening one closes the others, so the card stays short even when a word's
-       occurrence list is long. All three start closed -- the card opens compact
-       and the reader taps whichever they want. Keyed per word (idx) so a
-       multi-word popup does not collapse one word's sections when another's is
-       opened. */
-    const grp = 'defsec-' + idx;
-    html += '<div class="def-group-label">Lexicons</div>';
-    html += `<details class="def-fold" name="${grp}"><summary><span class="src-dot strongs"></span>strong's<span class="src-line"></span><span class="fold-caret">&#8250;</span></summary>
-      <div class="def-source-block">`;
-    if (entry) {
-      html += `<div class="def-greek-row"><span class="def-greek">${entry.greek}</span><span class="def-translit">${entry.translit}</span></div>
-        <div class="def-pron">${entry.pronunciation || ''}</div>
-        <div class="def-strongs-tag">${p.num} &middot; ${p.pos}</div>
-        <div class="def-section"><div class="def-label">Definition</div><div class="def-text">${entry.definition || '&mdash;'}</div></div>`;
-      if (entry.derivation) html += `<div class="def-section"><div class="def-label">Derivation</div><div class="def-text">${entry.derivation}</div></div>`;
-      if (entry.kjv) html += `<div class="def-section"><div class="def-label">KJV renders this as</div><div class="def-text">${entry.kjv}</div></div>`;
-    } else {
-      html += `<div class="def-strongs-tag">${p.num} &middot; ${p.pos}</div><div class="def-text">No lexicon entry found.</div>`;
-    }
-    html += SHOW_CROSSREF ? buildCrossRefHtml(p.num) : '';
-    html += '</div></details>';
-
-    /* ---- 2. WORD PICTURE section (collapsed) ---- */
-    if (wp) {
-      const paras = (wp.b || '').split('\n\n').map(t => `<p>${t}</p>`).join('');
-      html += `<details class="def-fold" name="${grp}"><summary><span class="src-dot wordpic"></span>word picture<span class="src-line"></span><span class="fold-caret">&#8250;</span></summary>
-        <div class="wp-block${wp.flat ? ' flat' : ''}">
-          <div class="wp-gloss">${wp.g || ''}</div>
-          <div class="wp-headline">${wp.h || ''}</div>
-          <div class="wp-body">${paras}</div>
-        </div></details>`;
-    }
-
-    /* ---- 3. ABBOTT-SMITH section (collapsed) ---- */
-    if (abbott) {
-      html += `<details class="def-fold" name="${grp}"><summary><span class="src-dot abbott"></span>abbott-smith<span class="src-line"></span><span class="fold-caret">&#8250;</span></summary>
-        <div class="def-source-block">
-        <div class="as-meta">${abbott.occurrencesNT ? `<span>occurs <b>${abbott.occurrencesNT}&times;</b> in NT</span>` : ''}<span>${abbott.form}</span></div>`;
-      if (abbott.etymology) {
-        html += `<div class="def-section"><div class="def-label">Etymology</div><div class="def-text">${abbott.etymology}</div></div>`;
-      }
-      if (abbott.senses && abbott.senses.length) {
-        html += '<div class="as-senses">' + abbott.senses.map((s, si) => buildSenseAccordion(s, p.num, idx, si)).join('') + '</div>';
-      }
-      if (abbott.synonyms) {
-        html += `<div class="as-synonyms">${abbott.synonyms}</div>`;
-      }
-      html += '</div></details>';
-    }
-
-    /* ---- 4. THAYER'S section (collapsed; the full lexicon is lazy-loaded) ----
-       If the data is already in memory, render the entry inline (and skip the
-       section entirely for the handful of words Thayer has no entry for). If it
-       is not loaded yet, drop in a placeholder and fill it once data/thayer.js
-       arrives, so the reading experience never waits on a 5MB file. */
-    const thSum = `<summary><span class="src-dot thayer"></span>thayer's<span class="src-line"></span><span class="fold-caret">&#8250;</span></summary>`;
-    if (typeof window.THAYER !== 'undefined') {
-      const th = window.THAYER[p.num];
-      if (th) html += `<details class="def-fold" name="${grp}">${thSum}<div class="def-source-block th-block">${renderThayer(th)}</div></details>`;
-    } else {
-      html += `<details class="def-fold" name="${grp}">${thSum}<div class="def-source-block th-block th-pending" data-num="${p.num}"><div class="th-loading">Loading Thayer&rsquo;s&hellip;</div></div></details>`;
-      needThayer = true;
-    }
-
-    /* ---- 5. WEUST and GRACE COMMENTARY sections (collapsed; verse-keyed,
-       not per-word) ---- Both are running commentary on the whole passage a
-       word sits in, not a flat dictionary entry for the word itself, so both
-       are keyed by chapter:verse and silently absent when the verse has no
-       entry -- same as Word Picture. Grouped under one "Commentaries" label,
-       printed once and only when at least one of the two actually has
-       something to show. */
-    const weustHit = verseRef ? weustVerseLookup(verseRef) : null;
-    const cmtHit = verseRef ? commentaryVerseLookup(verseRef) : null;
-    if (weustHit || cmtHit) html += '<div class="def-group-label">Commentaries</div>';
-    if (weustHit) {
-      html += `<details class="def-fold" name="${grp}"><summary><span class="src-dot weust"></span>weust<span class="src-line"></span><span class="fold-caret">&#8250;</span></summary>
-        <div class="def-source-block">${renderWeust(weustHit, verseRef, eng)}</div></details>`;
-    }
-    if (cmtHit) {
-      const foldId = 'cmtfold-' + idx + '-' + cmtId(cmtHit.key);
-      html += `<details class="def-fold cmt-fold" name="${grp}"><summary><span class="src-dot commentary"></span>grace commentary 💡<span class="src-line"></span><span class="fold-caret">&#8250;</span></summary>
-        <div class="def-source-block cmt-block" id="${foldId}">${renderCommentary(cmtHit, foldId)}</div></details>`;
-    }
-
-    html += '</div>';
-    if (idx < parts.length - 1) html += '<div class="def-divider"></div>';
-  });
-
-  card.innerHTML = html;
-  document.getElementById('defOverlay').classList.add('open');
-  if (needThayer) ensureThayer().then(fillThayerPlaceholders).catch(thayerFailed);
-}
-
-/* ---- Weust: verse-keyed original commentary --------------------------
-   WEUST is {book: [{c1,v1,c2,v2,label,text,translation}, ...]}, sorted per
-   book by c1 then v1. A lookup is a containment check -- does chapter:verse
-   fall inside a range -- since one entry can cover several verses Wuest
-   grouped together in his own discussion (e.g. "Mark 14:63-65"). */
-function weustVerseLookup(verseRef) {
-  const m = /^(.+) (\d+):(\d+)$/.exec(verseRef || '');
-  if (!m || typeof WEUST === 'undefined') return null;
-  const book = m[1], c = +m[2], v = +m[3];
-  const ranges = WEUST[book];
-  if (!ranges) return null;
-  return ranges.find(r =>
-    (c > r.c1 || (c === r.c1 && v >= r.v1)) && (c < r.c2 || (c === r.c2 && v <= r.v2))) || null;
-}
-/* Rebuilds a plain-English verse from Mak's own word data -- the same
-   translation the lexicon popup itself lives in, rather than pulling from
-   KJV/Illumination, which the reader may not even have open. Mirrors the
-   exact per-word verse-number walk makInjectVerseMarkers uses. */
-function makVerseText(verseRef) {
-  const m = /^(.+) (\d+):(\d+)$/.exec(verseRef || '');
-  if (!m) return null;
-  const chRef = m[1] + ' ' + m[2], vNum = +m[3];
-  const idx = makIndexForRef(chRef);
-  if (idx < 0) return null;
-  const chapter = CHAPTERS[idx];
-  const verses = makVersesFor(chapter.ref);
-  if (!verses) return null;
-  const words = [];
-  let offset = 0;
-  chapter.sections.forEach(sec => {
-    sec.words.forEach((triple, wIdx) => {
-      if (triple[0] === "" && triple[1] === "") return;
-      if (verses[offset + wIdx] === vNum && triple[0]) words.push(triple[0]);
-    });
-    offset += sec.words.length;
-  });
-  return words.length ? words.join(' ').replace(/\s+([,.;:!?'"])/g, '$1') : null;
-}
-
-/* Splits the running commentary into one call-out per word/phrase Wuest
-   picked out, instead of one dense paragraph -- his own entries read as a
-   single block; each new word he stops on almost always opens with a
-   quoted term ("Prepare" is..., "Crying" is...), so that's the seam split
-   on, with the leading quoted term(s) bolded to match the verse header. */
-function weustCallouts(text) {
-  const blocks = [];
-  text.split(/\n\n+/).forEach(para => {
-    para.split(/(?<=[.—])\s+(?=[“"])/).forEach(b => {
-      if (b.trim()) blocks.push(b.trim());
-    });
-  });
-  return blocks;
-}
-/* Bolds only the tapped word/phrase within a block of text -- not the whole
-   thing -- so it reads as "here's where this sits" rather than shouting the
-   whole line. Mak sometimes folds a filler word in with the real one (e.g.
-   "the path" as one tap), so bold each MEANINGFUL word in eng separately
-   rather than requiring the exact phrase to appear verbatim -- "path" still
-   gets found and bolded even where the commentary says "hard-packed path"
-   with no "the" beside it. Falls back to the whole tapped text if every
-   word in it turns out to be a stop word (e.g. a bare "the" was tapped). */
-const WEUST_STOPWORDS = new Set(['a','an','the','of','to','in','on','and','or','is','are','was','were',
-  'be','his','her','its','their','our','your','my','that','this','these','those','with','for','from',
-  'by','as','it','he','she','they','we','you','i','not','but','so','at','into','out']);
-function boldTappedWord(escapedText, eng) {
-  const raw = (eng || '').replace(/[^\w\s]/g, ' ').trim();
-  if (!raw) return escapedText;
-  let words = raw.split(/\s+/).filter(w => !WEUST_STOPWORDS.has(w.toLowerCase()));
-  if (!words.length) words = raw.split(/\s+/);
-  const alt = words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-  const re = new RegExp('\\b(?:' + alt + ')\\b', 'gi');
-  return escapedText.replace(re, m => '<b>' + m + '</b>');
-}
-function renderWeust(entry, verseRef, eng) {
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const verseText = makVerseText(verseRef);
-  let html = '';
-  if (verseText) {
-    html += `<div class="weust-verse"><div class="weust-verse-label">${esc(verseRef)}</div><p>${esc(verseText)}</p></div>`;
-  }
-  html += '<div class="weust-body">' + weustCallouts(entry.text).map(b => {
-    const escB = esc(b);
-    const lead = escB.match(/^((?:[“"][^”"]+[”"][,;]?\s*)+)/);
-    const leadStr = lead && lead[1].trim() ? lead[1].trim() : '';
-    /* The lead term is Wuest's own quoted word, which may not match the
-       reader's actual tap -- Mak and Wuest can gloss the same Greek word
-       differently (e.g. "path" in Mak vs. his "Wayside"). Bolding the
-       tapped word too, wherever it shows up in the rest of the sentence,
-       keeps the connection visible either way. */
-    const rest = leadStr ? escB.slice(lead[1].length).replace(/^\s+/, '') : escB;
-    const boldedRest = boldTappedWord(rest, eng);
-    const p = leadStr ? '<b>' + leadStr + '</b> ' + boldedRest : boldedRest;
-    return `<p>${p}</p>`;
-  }).join('') + '</div>';
-  html += `<div class="weust-translation"><div class="weust-translation-label">Literal translation</div><p>${esc(entry.translation)}</p></div>`;
-  return html;
-}
-
-/* ---- Grace Commentary: verse-keyed, range-based lookup -------------------
-   Lives in the word popup rather than as a bulb over the Illumination's
-   prose, because the note itself is constantly citing the Greek word by name
-   -- tense, mood, root -- which is exactly what a reader tapping a Greek word
-   is already doing. COMMENTARY (data/commentary.js) keys on the note's own
-   range, e.g. "Mark 1:9–11", so a lookup is the same containment check
-   weustVerseLookup does against WEUST -- built once into a per-book index
-   rather than scanning every key on every tap. */
-let _commentaryIndex = null;
-function commentaryVerseLookup(verseRef) {
-  const m = /^(.+) (\d+):(\d+)$/.exec(verseRef || '');
-  if (!m || typeof COMMENTARY === 'undefined') return null;
-  if (!_commentaryIndex) {
-    _commentaryIndex = {};
-    Object.keys(COMMENTARY).forEach(key => {
-      const km = /^(.+) (\d+):(\d+)(?:[–-](\d+))?$/.exec(key);
-      if (!km) return;
-      const book = km[1];
-      (_commentaryIndex[book] || (_commentaryIndex[book] = [])).push({
-        c1: +km[2], v1: +km[3], c2: +km[2], v2: km[4] ? +km[4] : +km[3], key
-      });
-    });
-  }
-  const book = m[1], c = +m[2], v = +m[3];
-  const ranges = _commentaryIndex[book];
-  if (!ranges) return null;
-  const hit = ranges.find(r =>
-    (c > r.c1 || (c === r.c1 && v >= r.v1)) && (c < r.c2 || (c === r.c2 && v <= r.v2)));
-  return hit ? { key: hit.key, entry: COMMENTARY[hit.key] } : null;
-}
-/* Same block shapes the retired Illumination panel rendered -- headings,
-   lists, note callouts, paging for a long entry -- just without the
-   bulb-toggle chrome, since the popup's own <details> disclosure already
-   opens and closes this section. */
-function renderCommentary(hit, foldId) {
-  const c = hit.entry;
-  const pages = [[]];
-  c.blocks.forEach(b => {
-    if (b.k === 'pg') pages.push([]);
-    else pages[pages.length - 1].push(b);
-  });
-  let h = '<div class="cmt-title">' + ilEsc(hit.key) + ' &middot; ' + ilEsc(c.title) + '</div>';
-  pages.forEach((blocks, i) => {
-    h += '<div class="cmt-page' + (i === 0 ? ' on' : '') + '" data-pg="' + i + '">';
-    blocks.forEach(b => {
-      if (b.k === 'h') h += '<h4>' + cmtText(b.t) + '</h4>';
-      else if (b.k === 'ul') h += '<ul>' + b.items.map(x => '<li>' + cmtText(x) + '</li>').join('') + '</ul>';
-      else if (b.k === 'note') h += '<div class="cmt-note"><p>' + cmtText(b.t) + '</p></div>';
-      else h += '<p>' + cmtText(b.t) + '</p>';
-    });
-    h += '</div>';
-  });
-  if (pages.length > 1) {
-    h += '<div class="cmt-pager">';
-    for (let i = 0; i < pages.length; i++) {
-      h += '<button class="cmt-pg' + (i === 0 ? ' on' : '') + '" onclick="cmtFoldPage(\'' +
-           foldId + '\',' + i + ')">' + (i + 1) + '</button>';
-    }
-    h += '<span class="cmt-pg-of">' + pages.length + ' pages</span></div>';
-  }
-  return h;
-}
-function cmtFoldPage(foldId, n) {
-  const p = document.getElementById(foldId);
-  if (!p) return;
-  p.querySelectorAll('.cmt-page').forEach(el => el.classList.toggle('on', Number(el.dataset.pg) === n));
-  p.querySelectorAll('.cmt-pg').forEach((el, i) => el.classList.toggle('on', i === n));
-}
-function cmtId(key) { return 'cmt-' + key.replace(/[^A-Za-z0-9]+/g, '-'); }
-/* Commentary text is authored in markdown, so **emphasis** has to become bold
-   rather than showing its asterisks. Escaping happens FIRST and the markers
-   are converted after, so nothing in the source can inject markup -- only the
-   two asterisk pairs this line looks for ever become a tag. Bold first, then
-   italic -- the other order would let the italic rule eat one asterisk from
-   each side of a **bold** run and leave the markers showing. */
-function cmtText(s) {
-  return ilEsc(s)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
-}
-
-/* ---- Thayer's lazy loader ----------------------------------------------- */
-let _thayerPromise = null;
-function ensureThayer() {
-  if (typeof window.THAYER !== 'undefined') return Promise.resolve(window.THAYER);
-  if (_thayerPromise) return _thayerPromise;
-  _thayerPromise = new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = 'data/thayer.js'; s.async = true;
-    s.onload = () => resolve(window.THAYER);
-    s.onerror = () => { _thayerPromise = null; reject(new Error('thayer load failed')); };
-    document.head.appendChild(s);
-  });
-  return _thayerPromise;
-}
-function renderThayer(text) {
-  if (!text) return '';
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const body = text.split('\n').filter(l => l.trim())
-    .map((l, i) => `<p class="th-p${i === 0 ? ' th-lead' : ''}">${esc(l)}</p>`).join('');
-  return `<div class="th-body">${body}</div>`;
-}
-function fillThayerPlaceholders() {
-  const T = window.THAYER; if (!T) return;
-  document.querySelectorAll('.th-block.th-pending').forEach(el => {
-    const entry = T[el.getAttribute('data-num')];
-    if (entry) { el.classList.remove('th-pending'); el.innerHTML = renderThayer(entry); }
-    else { const det = el.closest('details.def-fold'); (det || el).remove(); }
-  });
-}
-function thayerFailed() {
-  document.querySelectorAll('.th-block.th-pending .th-loading').forEach(el => {
-    el.textContent = "Thayer's could not be loaded.";
-  });
-}
-/* Warm the Thayer cache once the app is idle, so the first word tap usually
-   renders inline rather than showing the loading placeholder. */
-if ('requestIdleCallback' in window) requestIdleCallback(() => ensureThayer(), { timeout: 5000 });
-else setTimeout(() => ensureThayer(), 3000);
-
-function buildSenseAccordion(sense, num, partIdx, senseIdx) {
-  const itemId = 'sense-' + num + '-' + partIdx + '-' + senseIdx;
-  const preview = sense.text || (sense.subsenses[0] ? sense.subsenses[0].text : '');
-  const subHtml = renderSubsenses(sense.subsenses);
-  return `<div class="as-sense-item" id="${itemId}">
-    <div class="as-sense-head" onclick="toggleSense('${itemId}')">
-      ${sense.num ? `<span class="as-num">${sense.num}</span>` : ''}
-      <span class="as-preview">${preview}</span>
-      <span class="as-chevron">&#9656;</span>
-    </div>
-    <div class="as-sense-body">${sense.text && sense.subsenses.length ? `<div class="as-subsense">${sense.text}</div>` : ''}${subHtml}</div>
-  </div>`;
-}
-function renderSubsenses(subsenses) {
-  if (!subsenses || !subsenses.length) return '';
-  return subsenses.map(s => `
-    <div class="as-subsense"><span class="as-subnum">${s.num}</span>${s.text}${renderSubsenses(s.subsenses)}</div>
-  `).join('');
-}
-function toggleSense(itemId) {
-  document.getElementById(itemId).classList.toggle('open');
-}
-
-function buildCrossRefHtml(num) {
-  const occ = OCCURRENCE_INDEX[num] || [];
-  if (occ.length <= 1) return ''; // only occurs here, nothing to cross-reference
-  if (occ.length > CROSSREF_MAX) {
-    return `<div class="def-section"><div class="def-label">Other occurrences</div>
-      <div class="def-text">This is a common word &mdash; it appears ${occ.length} times across the New Testament, so individual links aren't shown here.</div></div>`;
-  }
-  // dedupe by chapter+heading, keep count per location
-  const seen = {};
-  const order = [];
-  occ.forEach(o => {
-    const key = o.chapterIdx + ':' + o.heading;
-    if (!seen[key]) { seen[key] = { ...o, count: 0 }; order.push(key); }
-    seen[key].count++;
-  });
-  const items = order.map(key => {
-    const o = seen[key];
-    const countLabel = o.count > 1 ? ` (${o.count}&times;)` : '';
-    return `<div class="crossref-item" onclick="closeDef(); jumpToSection(${o.chapterIdx});">
-      ${o.ref} &middot; ${o.heading}${countLabel}
-    </div>`;
-  }).join('');
-  return `<div class="def-section"><details class="xref-fold"><summary>Other occurrences (${occ.length})<span class="fold-caret">&#8250;</span></summary><div class="crossref-list">${items}</div></details></div>`;
-}
-function closeDef() { document.getElementById('defOverlay').classList.remove('open'); }
-
-/* ---- section keys across translations -------------------------------------
-   Bookmarks and notes were keyed "chapterIdx:sectionIdx" -- an index into
-   CHAPTERS, which is the Mak corpus and nothing else. That was fine while Mak
-   was the only thing you could bookmark. It stops being fine the moment the
-   Illumination can be: its chapter 5 section 2 and Mak's chapter 5 section 2
-   both want the key "5:2", and one silently overwrites the other.
-
-   Keying on the REFERENCE rather than the index also survives the corpus being
-   rebuilt -- the same reasoning that put favourites on a verse reference after
-   PROMISES grew 329 -> 2,022, and highlights on their Greek token. An index is
-   never a name. */
+/* Saved sections are scoped to their original translation. */
 function secKey(tx, ref, sectionIdx) { return tx + '|' + ref + '|' + sectionIdx; }
 
 /* Saved lists are built by string concatenation, so a reference going into an
@@ -2992,20 +2437,13 @@ function jsq(s) {
   return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
 }
 
-/* Saved items from different translations sit in one list, so each says where
-   it came from. Mak is unlabelled: it is the house translation and the default. */
-/* 'book' is not a translation, but it is what a saved mark carries in the same
-   field, and the badge is the thing that tells a reader which text they were in
-   when they made it. */
-const TX_LABEL = { illum: 'Illumination', kjv: 'KJV', dev: 'Devotional', book: 'Your book' };
+// Retain the source of older notes and highlights in My Stuff.
+const TX_LABEL = { jesus: 'The Jesus Bible', kjv: 'KJV', dev: 'The Thirteenth Disciple',
+                   book: 'Your book', mak: 'Mak (archived)', illum: 'Illumination (archived)' };
 function txBadge(tx) {
   return TX_LABEL[tx] ? ' <span class="si-tx">' + TX_LABEL[tx] + '</span>' : '';
 }
 
-/* Repaint whichever reader is on screen. Mak rebuilds from CHAPTERS; the
-   Illumination and KJV share the verse reader and rebuild from their own nav
-   index. Called after a saved item is removed from the library panel, so the
-   icon in the text stops claiming the item still exists. */
 function refreshReader() {
   /* An open book is a reader too, and it can be standing behind My Stuff while
      a mark made in it is removed. Repainting its marks is cheap and does not
@@ -3014,35 +2452,7 @@ function refreshReader() {
   if (isDevTx(currentTx)) return;                       // the devotional has no sections
   if (isVerseTx(currentTx)) {
     const sel = document.getElementById('chapterSelect');
-    if (sel && sel.value !== '') loadIllum(sel.value);
-  } else {
-    loadChapter(currentChapterIdx);
-  }
-}
-
-/* One-time migration of bookmarks and notes saved under the old scheme. Every
-   old record already carries the ref it was made against, so nothing has to be
-   guessed; CHAPTERS is only consulted if that field is somehow absent. */
-function migrateSectionKeys() {
-  const OLD = /^(\d+):(\d+)$/;
-  let n = 0;
-  const fix = list => list.forEach(x => {
-    const m = OLD.exec(x.key || '');
-    if (!m) return;
-    const ref = x.ref || (CHAPTERS[+m[1]] && CHAPTERS[+m[1]].ref);
-    if (!ref) return;                        // unresolvable: leave it alone
-    x.tx = 'mak';
-    x.ref = ref;
-    x.sectionIdx = +m[2];
-    x.key = secKey('mak', ref, +m[2]);
-    n++;
-  });
-  fix(bookmarks);
-  fix(notes);
-  if (n) {
-    saveStore('bookmarks', bookmarks);
-    saveStore('notes', notes);
-    console.info('section keys migrated to translation-aware form: ' + n);
+    if (sel && sel.value !== '') loadIllum(sel.value, true);
   }
 }
 
@@ -3063,51 +2473,22 @@ function toggleBookmark(tx, ref, sectionIdx, heading) {
   return existing < 0;                       // true if it is now bookmarked
 }
 
-/* Saved items name a translation and a reference, not an index, so getting back
-   to one may mean switching translation first. switchTranslation navigates by
-   lastRef, so setting it before the switch lands in the right place. */
-/* Kept for the two places that are Mak by nature and hold a real index: the
-   history list and the Greek cross-references. Neither can point anywhere else. */
-function jumpToSection(chapterIdx) {
-  if (currentTx !== 'mak') switchTranslation('mak');
-  loadChapter(chapterIdx);
-  sv('bible');
-  closeLibraryOnPick();
-}
-
-/* Landing on the right chapter is not the same as landing on the thing you
-   tapped -- a chapter can be a hundred sections long. `target` names the exact
-   element: a Mak word by its stable key, an Illumination verse by its
-   reference, or a section by its index. It is held rather than applied because
-   the chapter has to render first, and switchTranslation renders on its own
-   schedule. */
 let pendingScroll = null;
-
 function jumpToRef(tx, ref, target) {
-  tx = tx || 'mak';
-  sv('bible');
-  closeLibraryOnPick();          /* the saved lists live in that panel */
-  lastRef = ref;
-  pendingScroll = target || null;
-  if (tx !== currentTx) {
-    switchTranslation(tx);
-  } else if (isVerseTx(tx)) {
-    const at = navIndexForRef(tx, ref);
-    if (at >= 0) loadIllum(at);
-  } else {
-    const at = makIndexForRef(ref);
-    if (at >= 0) loadChapter(at);
+  // Old word and section positions belong to a different edition. Follow
+  // the chapter reference and, for grouped verses, its first verse only.
+  if (!isVerseTx(tx)) {
+    tx = navIndexForRef('jesus', ref) >= 0 ? 'jesus' : 'kjv';
+    const v = target && target.vref && target.vref.match(/^\d+:\d+/);
+    target = v ? { vref: v[0] } : null;
   }
-  /* Long enough for a translation switch to finish building its chapter. The
-     smooth scroll loadChapter/loadIllum start is overridden by this one. */
+  if (navIndexForRef(tx, ref) < 0) return;
+  sv('bible');
+  switchTranslation(tx, ref);
+  pendingScroll = target;
   setTimeout(applyPendingScroll, 320);
 }
 
-/* One place that knows how to get back to a saved thing, used by both the
-   library panel and My Stuff so the two can never drift apart. Each store
-   answers "where was this?" differently: a highlight in the Illumination knows
-   its verse reference, a highlight in Mak knows its word, a favourite knows a
-   promise, a journal entry knows a date. */
 function goSaved(store, i) {
   const rec = msList(store)[i];
   if (!rec) return;
@@ -3119,16 +2500,15 @@ function goSaved(store, i) {
   }
   switch (store) {
     case 'highlights':
-      jumpToRef(rec.tx, rec.ref,
-        rec.vref ? { vref: rec.vref, sec: rec.sectionIdx }
-                 : { wordKey: rec.key, sec: rec.sectionIdx });
+      jumpToRef(rec.tx, rec.ref || JESUS[rec.chapterIdx]?.ref,
+                { vref: rec.vref, sec: rec.sectionIdx });
       break;
     case 'bookmarks':
     case 'notes':
-      jumpToRef(rec.tx, rec.ref, { sec: rec.sectionIdx });
+      jumpToRef(rec.tx, rec.ref || JESUS[rec.chapterIdx]?.ref, { sec: rec.sectionIdx });
       break;
     case 'history':
-      jumpToSection(rec.chapterIdx);
+      jumpToRef(rec.tx, rec.ref || JESUS[rec.chapterIdx]?.ref);
       break;
     case 'favorites':
       jumpToFavorite(rec.reference);
@@ -3158,12 +2538,6 @@ function applyPendingScroll() {
   pendingScroll = null;
   if (!t) return;
   let el = null;
-  if (t.wordKey) {
-    /* Attribute selectors choke on the | and : in a stable key, and CSS.escape
-       is not everywhere. Scanning the units is cheap and cannot misparse. */
-    el = [...document.querySelectorAll('#sectionsContainer .unit')]
-           .find(u => u.dataset.wordKey === t.wordKey) || null;
-  }
   if (!el && t.vref) {
     el = [...document.querySelectorAll('#sectionsContainer .illum-v')]
            .find(p => p.dataset.vref === t.vref) || null;
@@ -3172,7 +2546,7 @@ function applyPendingScroll() {
     el = document.querySelector('#sectionsContainer [data-sec="' + t.sec + '"]');
   }
   if (!el) return;
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  revealPassage(el);
   /* Say which one. Landing mid-chapter with nothing marked leaves the reader
      hunting for the thing they just tapped. */
   el.classList.add('ms-flash');
@@ -3203,8 +2577,6 @@ function removeBookmark(i) {
 }
 
 /* ---- Notes ---- */
-/* Takes a translation and a reference rather than an index, so the same modal
-   serves the Mak sections, the Illumination and the KJV. */
 /* bookId is passed only by an uploaded book, which has to key on its id (stable)
    while reading as its name (what the reader recognises). Everywhere else the
    reference is both, and it stays undefined. */
@@ -3420,65 +2792,12 @@ function removeNote(i) {
 }
 
 /* ---- Highlights ---- */
-/* ---- stable highlight keys ------------------------------------------------
-   Highlights used to be keyed "chapterIdx:sectionIdx:wordIdx" -- pure position.
-   Every text fix reorders units inside a section, so after an update position
-   47 is a different word and the reader's highlight silently slides onto it.
-   Harmless while it is one person's localStorage; unfixable once accounts exist,
-   because the old positions are gone.
-
-   The fix leans on a property this data provably has: a section's Greek
-   MULTISET never changes (verified 0 of 260 chapters across ~250 edits). So the
-   Greek token plus which occurrence of it this is within the section identifies
-   a word uniquely AND survives any reordering. The chapter is identified by its
-   ref string rather than its index, so inserting a chapter cannot shift it. */
-function stableKey(chapterIdx, sectionIdx, grk, nth) {
-  return CHAPTERS[chapterIdx].ref + '|' + sectionIdx + '|' + grk + '|' + nth;
-}
-
-/* One-time migration of highlights saved under the old positional scheme.
-   Resolves each old key against the CURRENT text; anything that no longer
-   resolves is dropped rather than left pointing at the wrong word. */
-function migrateHighlightKeys() {
-  const OLD = /^(\d+):(\d+):(\d+)$/;
-  let changed = 0, lost = 0;
-  highlights = highlights.filter(h => {
-    const m = OLD.exec(h.key || '');
-    if (!m) return true;                       // already migrated
-    const c = +m[1], s = +m[2], w = +m[3];
-    const sec = CHAPTERS[c] && CHAPTERS[c].sections[s];
-    if (!sec || !sec.words[w]) { lost++; return false; }
-    const grk = sec.words[w][1];
-    if (!grk) { lost++; return false; }
-    let nth = 0;
-    for (let i = 0; i <= w; i++) if (sec.words[i][1] === grk) nth++;
-    h.key = stableKey(c, s, grk, nth);
-    changed++;
-    return true;
-  });
-  if (changed || lost) {
-    saveStore('highlights', highlights);
-    console.info('highlights migrated to stable keys: ' + changed +
-                 (lost ? ', ' + lost + ' dropped (no longer resolvable)' : ''));
-  }
-}
-
 function toggleHighlightMode() {
   highlightMode = !highlightMode;
   document.body.classList.toggle('highlight-mode', highlightMode);
   document.getElementById('hlBtn').classList.toggle('active', highlightMode);
   const bh = document.getElementById('bkHl');
   if (bh) bh.classList.toggle('active', highlightMode);
-}
-function toggleHighlight(wordKey, chapterIdx, sectionIdx, heading, eng, grk) {
-  const existingIdx = highlights.findIndex(h => h.key === wordKey);
-  if (existingIdx >= 0) {
-    highlights.splice(existingIdx, 1);
-  } else {
-    highlights.unshift({ key: wordKey, chapterIdx, sectionIdx, ref: CHAPTERS[chapterIdx].ref, heading, eng, grk });  // newest first
-  }
-  saveStore('highlights', highlights);
-  renderHighlightsTab();
 }
 function renderHighlightsTab() {
   const el = document.getElementById('highlightsList');
@@ -3504,370 +2823,6 @@ function removeHighlight(i) {
   renderHighlightsTab();
 }
 
-function buildSection(section, chapterIdx, sectionIdx) {
-  const secDiv = document.createElement('div');
-  secDiv.className = 'section';
-  /* A saved item names a section; this is what it scrolls to. */
-  secDiv.dataset.sec = sectionIdx;
-
-  const headRow = document.createElement('div');
-  headRow.className = 'section-heading-row';
-
-  const h = document.createElement('div');
-  h.className = 'section-heading';
-  h.textContent = section.heading;
-  headRow.appendChild(h);
-
-  const actions = document.createElement('div');
-  actions.className = 'sec-actions';
-
-  const chRef = CHAPTERS[chapterIdx].ref;
-  const bmKey = secKey('mak', chRef, sectionIdx);
-  const isBookmarked = bookmarks.some(b => b.key === bmKey);
-  const hasNote = notes.some(n => n.key === bmKey);
-
-  const bmBtn = document.createElement('button');
-  bmBtn.className = 'sec-action-btn' + (isBookmarked ? ' active' : '');
-  bmBtn.innerHTML = isBookmarked ? '&#128278;' : '&#128278;\uFE0E';
-  bmBtn.title = 'bookmark this section';
-  bmBtn.onclick = () => {
-    const on = toggleBookmark('mak', chRef, sectionIdx, section.heading);
-    bmBtn.classList.toggle('active', on);
-  };
-  actions.appendChild(bmBtn);
-
-  const noteBtn = document.createElement('button');
-  noteBtn.className = 'sec-action-btn' + (hasNote ? ' active' : '');
-  noteBtn.innerHTML = '&#128221;';
-  noteBtn.title = 'add a note';
-  noteBtn.onclick = () => openNoteModal('mak', chRef, sectionIdx, section.heading);
-  actions.appendChild(noteBtn);
-
-  headRow.appendChild(actions);
-  secDiv.appendChild(headRow);
-
-  const row = document.createElement('div');
-  row.className = 'word-row';
-
-  let colorIdx = 0;
-  const grkSeen = {};          // how many times each Greek token has appeared in this section
-  section.words.forEach((triple, wordIdx) => {
-    const eng = triple[0], grk = triple[1], tag = triple[2];
-    /* A unit with neither English nor Greek has nothing to show. The filler
-       branch below would still emit a span carrying two non-breaking spaces,
-       and .unit's margin+padding turns that into an unexplained gap in the
-       text. These appear as the by-product of placement repairs: when a
-       filler's English moves onto the Greek word beside it, apply_plan cannot
-       delete the emptied unit because it asserts the unit count. Skipping at
-       render keeps the data untouched, leaves every stableKey and the colour
-       cycle identical (empty units are grk === "" and never consume a colour),
-       and covers any future one. */
-    if (eng === "" && grk === "") return;
-    const unit = document.createElement('span');
-    unit.className = 'unit';
-
-    const engEl = document.createElement('span');
-    const grkEl = document.createElement('span');
-    grkEl.className = 'grk';
-    const tagEl = document.createElement('span');
-    tagEl.className = 'tag';
-
-    if (grk === "") {
-      engEl.className = 'eng filler';
-      engEl.textContent = eng;
-      grkEl.classList.add('empty');
-      grkEl.textContent = '\u00A0';
-      tagEl.classList.add('empty');
-      tagEl.textContent = '\u00A0';
-    } else {
-      const color = PALETTE[colorIdx % PALETTE.length];
-      colorIdx++;
-      engEl.className = 'eng';
-      engEl.style.color = color;
-      engEl.textContent = eng;
-      grkEl.style.color = color;
-      grkEl.textContent = grk;
-      tagEl.textContent = tag;
-
-      unit.classList.add('clickable');
-      const nth = (grkSeen[grk] = (grkSeen[grk] || 0) + 1);
-      const wordKey = stableKey(chapterIdx, sectionIdx, grk, nth);
-      unit.dataset.wordKey = wordKey;
-      if (highlights.some(hl => hl.key === wordKey)) unit.classList.add('highlighted');
-
-      unit.addEventListener('click', () => {
-        /* Read mode hides the Greek and the tags, so opening a lexicon entry
-           there would be answering a question the reader cannot see they asked.
-           Highlighting is different: it is about the English, which read mode
-           is showing at its best. So the lexicon stays off and the highlighter
-           stays on. */
-        if (readMode && !highlightMode) return;
-        if (highlightMode) {
-          toggleHighlight(wordKey, chapterIdx, sectionIdx, section.heading, eng, grk);
-          unit.classList.toggle('highlighted');
-        } else {
-          const verseRef = unit.dataset.verse ? `${chRef}:${unit.dataset.verse}` : null;
-          showDefinition(eng, grk, tag, verseRef);
-        }
-      });
-    }
-
-    unit.appendChild(engEl);
-    unit.appendChild(grkEl);
-    unit.appendChild(tagEl);
-    row.appendChild(unit);
-  });
-
-  secDiv.appendChild(row);
-  return secDiv;
-}
-
-/* ---- Verse numbers (all 27 NT books, Mak translation only) ----
-   Runs AFTER buildSection, on its finished DOM, rather than inside it -- the
-   render logic above is untouched, this only reads its output and inserts a
-   marker span. Pulled from MAK_VERSES (data/mak_verses.js), keyed by book
-   name then chapter number, each a flat per-chapter array of one verse
-   number per word-unit -- computed by tools/verse_align.py matching each
-   unit's Greek against MorphGNT. Silently does nothing if that file isn't
-   loaded or the current translation isn't Mak. */
-function makVersesFor(ref) {
-  const m = /^(.+) (\d+)$/.exec(ref);
-  if (!m || typeof MAK_VERSES === 'undefined') return null;
-  const book = MAK_VERSES[m[1]];
-  return book ? book[m[2]] : null;
-}
-function makInjectVerseMarkers(idx) {
-  if (currentTx !== 'mak') return;
-  const chapter = CHAPTERS[idx];
-  const verses = makVersesFor(chapter.ref);
-  if (!verses) return;
-
-  const secDivs = document.getElementById('sectionsContainer').querySelectorAll('.section');
-  let offset = 0, prevVerse = null;
-  chapter.sections.forEach((sec, sIdx) => {
-    const row = secDivs[sIdx].querySelector('.word-row');
-    const unitEls = row.querySelectorAll('.unit');
-    let domI = 0;
-    sec.words.forEach((triple, wIdx) => {
-      if (triple[0] === "" && triple[1] === "") return;  // buildSection skips these too
-      const v = verses[offset + wIdx];
-      if (v !== prevVerse) {
-        const marker = document.createElement('span');
-        marker.className = 'mak-verse-num';
-        marker.textContent = v;
-        marker.onclick = (ev) => makVerseClick(chapter.ref, Number(v), ev);
-        row.insertBefore(marker, unitEls[domI]);
-        prevVerse = v;
-      }
-      /* Stashed on the unit so a click can tell showDefinition which verse
-         it's in, for the "weust" source -- verse-keyed commentary, not a
-         flat per-word dictionary like the other three sources. */
-      unitEls[domI].dataset.verse = v;
-      domI++;
-    });
-    offset += sec.words.length;
-  });
-}
-/* ---- introduction, shown above Matthew 1 only -----------------------------
-   The word-count table is built from data/wordcounts.js, which is GENERATED
-   from the corpus and checked against MorphGNT at build time -- it is not typed
-   by hand, so it cannot drift from what the app actually contains. If a Greek
-   word were ever added or lost, the "matches" column would say so. */
-let introOpen = false;
-
-function renderIntro(idx) {
-  const el = document.getElementById('bibleIntro');
-  if (!el) return;
-  if (idx !== 'intro') { el.innerHTML = ''; return; }   // its own destination
-
-  const g = WORDCOUNTS.reduce((a, r) => a + r[1], 0);
-  const s = WORDCOUNTS.reduce((a, r) => a + r[2], 0);
-  const e = WORDCOUNTS.reduce((a, r) => a + r[3], 0);
-  const allMatch = WORDCOUNTS.every(r => r[1] === r[2]);
-  const n = x => x.toLocaleString('en-US');
-  /* Counted, not written down -- same rule the Options pages follow. A section
-     total typed into the prose is correct until the next book is reworked. */
-  const secs = CHAPTERS.reduce((a, c) => a + c.sections.length, 0);
-  const books = WORDCOUNTS.length;
-
-  el.innerHTML = `
-    <div class="intro">
-      <h2>The Mak Translation</h2>
-      <div class="intro-sub">An interlinear New Testament &middot; every English word anchored to its Greek word</div>
-
-      <p>This is a word-for-word English New Testament laid over the Greek
-      text of the <strong>SBLGNT</strong>. It is built on one rule: <strong>every English
-      word sits on the specific Greek word it came from.</strong> Tap any Greek word and
-      the popup tells you what <em>that word</em> means &mdash; not what the sentence
-      roughly means.</p>
-
-      <p>The English is arranged to read naturally rather than to copy Greek word
-      order. Doing that safely is the hard part, because reordering the English
-      can quietly leave a label sitting on the wrong Greek word. Every one of the
-      ${n(secs)} sections has been read through, and the Greek was checked after every
-      change: <strong>no Greek word has been added, removed, or moved between
-      chapters.</strong></p>
-
-      <p>The table below is the proof, and it is generated from the text you are
-      reading, not written by hand. For each book it compares the Greek words in
-      this app against the Greek words in the SBLGNT source. English needs more
-      words than Greek to say the same thing &mdash; about
-      <strong>${(e / g).toFixed(2)}&times;</strong> as many &mdash; which is why that
-      column is larger. The Greek column is the one that must match, and it does,
-      in all ${books} books.</p>
-
-      <button class="intro-toggle" onclick="toggleIntroTable()">
-        ${introOpen ? '&minus; hide the word counts' : '+ show the word counts for all ' + books + ' books'}
-      </button>
-
-      <div class="intro-table-wrap" style="display:${introOpen ? 'block' : 'none'}">
-        <table>
-          <thead><tr><th>Book</th><th>Greek here</th><th>Greek in SBLGNT</th><th>English</th><th>Matches</th></tr></thead>
-          <tbody>
-            ${WORDCOUNTS.map(r => `<tr>
-              <td>${r[0]}</td><td>${n(r[1])}</td><td>${n(r[2])}</td><td>${n(r[3])}</td>
-              <td class="${r[1] === r[2] ? 'ok' : ''}">${r[1] === r[2] ? '&#10003;' : '&#10007;'}</td></tr>`).join('')}
-          </tbody>
-          <tfoot><tr><td>All ${books} books</td><td>${n(g)}</td><td>${n(s)}</td><td>${n(e)}</td>
-            <td class="${allMatch ? 'ok' : ''}">${allMatch ? '&#10003;' : '&#10007;'}</td></tr></tfoot>
-        </table>
-      </div>
-
-      <p style="margin-top:18px;">Built with the <strong>latest LLMs</strong>,
-      working against the SBLGNT, MorphGNT, Strong's, Thayer's and Abbott&ndash;Smith. As
-      those models improve, the text can be revised again &mdash; the checks that protect
-      the Greek are automated and re-runnable.</p>
-
-      <p><strong>Everything here is open source.</strong> The app, the translations, the
-      lexicons, the hymnal, the tools that assembled every file, and the full commit
-      history recording every correction and the reason for it. Nothing is held back, so
-      anything on this page can be verified rather than taken on trust &mdash;
-      <a href="https://github.com/EveryPromiseBible/Every-Promise-Bible" target="_blank"
-      rel="noopener">read it here</a>.</p>
-    </div>`;
-}
-
-function toggleIntroTable() {
-  introOpen = !introOpen;
-  renderIntro(currentChapterIdx);
-}
-
-/* Previous/next at the foot of a chapter. 'intro' is treated as a destination
-   in the sequence rather than a special case bolted on: it precedes Matthew 1
-   and has nothing before it, which is exactly how populateSelect already
-   presents it. Revelation 22 is the end of the line and gets no next. */
-function renderChapterNav(idx) {
-  const nav = document.getElementById('chapterNav');
-  if (!nav) return;
-
-  const prev = idx === 'intro' ? null : (idx === 0 ? 'intro' : idx - 1);
-  const next = idx === 'intro' ? 0 : (idx + 1 < CHAPTERS.length ? idx + 1 : null);
-
-  const label = i => i === 'intro' ? 'Introduction' : CHAPTERS[i].ref;
-  const arg   = i => i === 'intro' ? "'intro'" : i;
-
-  const btn = (i, dir, arrow) =>
-    i === null
-      ? '<span class="chap-nav-btn ' + dir + ' empty"></span>'
-      : `<button class="chap-nav-btn ${dir}" onclick="loadChapter(${arg(i)})">
-           <span class="cn-dir">${arrow}</span>
-           <span class="cn-ref">${label(i)}</span>
-         </button>`;
-
-  nav.innerHTML = btn(prev, 'prev', '&#8592; previous') +
-                  btn(next, 'next', 'next &#8594;');
-}
-
-function loadChapter(idx, skipHistory, skipScrollTop) {
-  const container = document.getElementById('sectionsContainer');
-  document.getElementById('chapterSelect').value = idx;
-  syncChapterPickerLabel();
-
-  if (idx === 'intro') {
-    currentChapterIdx = 'intro';
-    document.getElementById('chapterTitle').textContent = 'Introduction';
-    container.innerHTML = '';
-    renderIntro('intro');
-    renderChapterNav('intro');
-    window.scrollTo({top:0, behavior:'smooth'});
-    return;
-  }
-
-  idx = Number(idx);                       // the <select> hands back a string
-  currentChapterIdx = idx;
-  /* Recorded here rather than in the click handlers so every route into a
-     chapter counts — the select, a bookmark jump, a history jump, or init.
-     Deliberately after the 'intro' early-return above: the introduction is not
-     a chapter and should not fill the list. skipHistory is set for the random
-     chapter the app lands on at startup -- a landing the reader did not choose
-     should not flood the History tab on every visit. */
-  if (!skipHistory) recordHistory(idx);
-  const chapter = CHAPTERS[idx];
-  document.getElementById('chapterTitle').textContent = chapter.ref;
-  lastRef = chapter.ref;                   // so a switch can follow the reader here
-  renderIntro(idx);
-  container.innerHTML = '';
-  chapter.sections.forEach((s, sIdx) => container.appendChild(buildSection(s, idx, sIdx)));
-  makInjectVerseMarkers(idx);
-  renderChapterNav(idx);
-  /* Skipped when a follow-up scroll (to a specific verse, or back to top as
-     its own fallback -- see makScrollToVerse) is about to run right after this:
-     two competing smooth scrolls racing is exactly what left readers stranded
-     at the chapter top instead of the verse they asked for. */
-  if (!skipScrollTop) window.scrollTo({top:0, behavior:'smooth'});
-}
-function toggleMode() {
-  readMode = !readMode;
-  document.body.classList.toggle('read-mode', readMode);
-  document.getElementById('modeSwitch').classList.toggle('on', readMode);
-  document.getElementById('studyLabel').classList.toggle('active', !readMode);
-  document.getElementById('readLabel').classList.toggle('active', readMode);
-}
-
-/* ---- Expositor's Translation: inline annotations over the KJV -------------
-   In-memory only, same as readMode/highlightMode -- no reason to persist a
-   display preference across sessions that the other modes don't either.
-
-   EXP_LAUNCHED gates the switch itself, not the feature -- everything above
-   (data, rendering, toggleExpMode) is fully wired and can be exercised right
-   now from the console. Flip this to true (and it alone) when ready to make
-   the switch visible to readers; nothing else needs to change. */
-const EXP_LAUNCHED = false;
-let expMode = false;
-function toggleExpMode() {
-  expMode = !expMode;
-  document.body.classList.toggle('exp-mode', expMode);
-  document.getElementById('expModeSwitch').classList.toggle('on', expMode);
-  document.getElementById('expOffLabel').classList.toggle('active', !expMode);
-  document.getElementById('expOnLabel').classList.toggle('active', expMode);
-}
-
-/* Renders an EXP_INLINE string: KJV wording interleaved with (parenthetical
-   annotations). Escapes both, and wraps the verse wording in .exp-verse and
-   the parenthetical spans in .exp-note -- CSS decides how each looks (and
-   whether .exp-note is visible), so this same markup is built once whether
-   or not the reader has the switch on. Only top-level parens are treated as
-   annotation boundaries; nothing in this dataset nests a paren inside a
-   paren (bracketed cross-references use square brackets). */
-function expAnnotateHTML(raw) {
-  let html = '', depth = 0, buf = '';
-  for (const ch of String(raw)) {
-    if (ch === '(') {
-      if (depth === 0) { if (buf) html += '<span class="exp-verse">' + ilEsc(buf) + '</span>'; buf = ''; }
-      else buf += ch;
-      depth++;
-    } else if (ch === ')') {
-      depth--;
-      if (depth === 0) { html += '<span class="exp-note">(' + ilEsc(buf) + ')</span>'; buf = ''; }
-      else buf += ch;
-    } else {
-      buf += ch;
-    }
-  }
-  html += depth > 0 ? '<span class="exp-note">(' + ilEsc(buf) + ')</span>'
-                     : (buf ? '<span class="exp-verse">' + ilEsc(buf) + '</span>' : '');
-  return html;
-}
 /* Once a choice is made the panel has done its job. On a phone it is stacked
    above the text and would otherwise sit between the reader and what they just
    asked for, so it closes and reopens only from the books button.
@@ -3931,77 +2886,15 @@ function sv(name) {
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-/* ================= Illumination Translation (tx.02) =================
-   A separate reading path, deliberately not threaded through the study
-   renderer. buildSection() walks section.words as [english, greek, tag]
-   triples; the Illumination is a thought-for-thought paraphrase with no
-   word-level Greek alignment, so routing it through that code would mean
-   inventing alignment data. This renders text only.
-
-   Navigation is book-first: each book's Synopsis is its own destination
-   sitting above that book's chapter 1, mirroring how the Mak Introduction
-   already sits above Matthew 1 rather than inside it. */
-let currentTx = 'mak';
+/* The two Bibles share a verse reader. Only the KJV has topic outlines. */
+let currentTx = null;
 let ILLUM_NAV = [];
-
-/* The Illumination and the KJV share a data shape, so they share a reader.
-   Mak keeps its own path because its sections are Greek-aligned word triples.
-   The per-book Synopsis (author, date, purpose, themes, outline) lives on
-   the KJV, not the Illumination: it is reference material about the text,
-   and the KJV is the unedited text a reference page belongs beside. The
-   Illumination carries none of its own -- it has its own whole-translation
-   Introduction instead (buildIllumIntro), and its chapters already lead with
-   a heading per section, so a second layer of book-level reference would be
-   redundant with the paraphrase itself. */
 const CORPUS = {
-  illum: { get books(){ return ILLUMINATION_BOOKS; }, get chapters(){ return ILLUMINATION; },
-           intros: null,
-           label: 'The Illumination Translation · 66 books' },
-  kjv:   { get books(){ return KJV_BOOKS; }, get chapters(){ return KJV; },
-           get intros(){ return ILLUMINATION_INTROS; },
-           label: 'The Authorized Version, 1769 · 66 books' }
+  jesus: { books: JESUS_BOOKS, chapters: JESUS, intros: null, label: 'The Jesus Bible' },
+  kjv: { books: KJV_BOOKS, chapters: KJV, intros: KJV_INTROS, label: 'King James Version' }
 };
 const NAV_CACHE = {};
-function isVerseTx(tx) { return tx === 'illum' || tx === 'kjv'; }
-/* The Jesus Bible (VoiceOfJesus/STATUS.md: the KJV text recast so Jesus
-   narrates His own gospel and His own letters in first person -- Mark,
-   Romans, and Galatians so far) is not its own translation any more. It
-   lives entirely as an optional overlay on the KJV reader: see
-   jesusChapterForRef/toggleKjvJesus/kjvJesusOn below, and the currentTx
-   === 'kjv' branch in buildIllumChapter. JESUS_BOOKS/JESUS/JESUS_INTROS
-   (data/jesus.js) are unchanged; only how a reader reaches them is. */
-function jesusChapterForRef(ref) {
-  return (typeof JESUS !== 'undefined' && JESUS.find(c => c.ref === ref)) || null;
-}
-let kjvJesusOn = false;
-function toggleKjvJesus() {
-  kjvJesusOn = !kjvJesusOn;
-  document.getElementById('kjvJesusDot').classList.toggle('on', kjvJesusOn);
-  /* ilChapter may currently BE the Jesus Bible chapter (see buildIllumChapter),
-     so re-derive the real KJV chapter from its ref rather than re-feeding
-     whatever's already showing back into itself. */
-  if (!ilChapter) return;
-  const base = corpus().chapters.find(c => c.ref === ilChapter.ref);
-  if (base) document.getElementById('sectionsContainer').innerHTML = buildIllumChapter(base);
-}
-/* Shown only on a KJV chapter the Jesus Bible also covers; null ref (the
-   Synopsis reference page, or any other translation) hides it. Called from
-   loadIllum on every destination, not from switchTranslation, since
-   coverage is per-chapter, not per-translation.
-
-   2026-09-24: Chris's call -- pulled the dot out of the KJV toolbar
-   entirely (`has` forced false below), so it never shows and can't be
-   toggled on. Nothing else changed: jesusChapterForRef, toggleKjvJesus,
-   kjvJesusOn, the currentTx==='kjv' branch in buildIllumChapter, and
-   data/jesus.js are all still here and still work -- restoring the dot
-   is one line (delete the `&& false`) if it's ever wanted back. */
-function updateKjvJesusDot(ref) {
-  const dot = document.getElementById('kjvJesusDot');
-  if (!dot) return;
-  const has = currentTx === 'kjv' && !!ref && !!jesusChapterForRef(ref) && false;
-  dot.style.display = has ? '' : 'none';
-  dot.classList.toggle('on', has && kjvJesusOn);
-}
+function isVerseTx(tx) { return tx === 'jesus' || tx === 'kjv'; }
 function corpus() { return CORPUS[currentTx]; }
 
 function ilEsc(s) {
@@ -4009,19 +2902,6 @@ function ilEsc(s) {
 }
 /* Poetry keeps its line breaks; prose has none to keep. */
 function ilText(s) { return ilEsc(s).replace(/\n/g, '<br>'); }
-/* Bolds every standalone "Jesus" or "Jesus Christ" in the Illumination
-   Translation's own reading text, so the name stands out on the page --
-   Illumination only, not KJV, not devotionals, not comments (those all
-   go through plain ilText, never this). Alternation tries "Jesus Christ"
-   first so the whole phrase bolds as one unit rather than leaving
-   "Christ" un-bolded next to a bolded "Jesus". */
-function ilBoldJesus(escapedHtml) {
-  return escapedHtml.replace(/\b(Jesus Christ|Jesus)\b/g, '<strong>$1</strong>');
-}
-
-/* Built for a named corpus rather than the active one, because search now
-   indexes every translation at once and must be able to work out a destination
-   in a corpus the reader is not currently in. */
 function navFor(tx) {
   if (NAV_CACHE[tx]) return NAV_CACHE[tx];
   const c = CORPUS[tx], nav = [], hasSyn = !!c.intros;
@@ -4040,11 +2920,8 @@ function illumLabel(d) {
   return d.book + ' — Synopsis';
 }
 
-/* 1,255 destinations is too many for one dropdown, and HTML will not nest an
-   optgroup inside an optgroup -- so the testament is its own small select and
-   the chapter list is filtered to it. The Mak Translation is New Testament
-   only, so the control is hidden there: there is nothing to divide. */
-let illumTestament = 'OT';
+// The testament filter is visible only for the whole Bible.
+let illumTestament = 'NT';
 
 function testamentOf(book) {
   const b = corpus().books.find(x => x.name === book);
@@ -4054,13 +2931,7 @@ function testamentOf(book) {
 function populateIllumSelect() {
   buildIllumNav();
   const sel = document.getElementById('chapterSelect');
-  /* Above the books and outside any optgroup, so it stays reachable whichever
-     testament is filtered. This is the whole-translation Introduction page
-     (buildIllumIntro), which only the Illumination has. The KJV instead gets
-     a per-book Synopsis entry before each book (driven by corpus().intros
-     below, via hasSyn in navFor) -- not a whole-translation page, so it
-     doesn't belong here either. */
-  let out = (currentTx === 'illum') ? '<option value="intro">Introduction</option>' : '';
+  let out = '';
   let current = null;
   ILLUM_NAV.forEach((d, i) => {
     if (testamentOf(d.book) !== illumTestament) return;
@@ -4078,72 +2949,12 @@ function populateIllumSelect() {
 /* Switching testament lands on that testament's first book rather than leaving
    the reader on a chapter the list no longer shows. */
 function setTestament(t) {
+  if (currentTx !== 'kjv') return;
+  document.getElementById('testamentSelect').value = t;
   illumTestament = t;
   populateIllumSelect();
   const first = ILLUM_NAV.findIndex(d => testamentOf(d.book) === t);
   if (first >= 0) loadIllum(first);
-}
-
-/* The Illumination's own introduction -- the counterpart to the Mak Introduction
-   that sits above Matthew 1. It describes the whole translation, so like Mak's it
-   is a destination in the chapter list rather than a page in Options: a reader
-   wondering what they are reading is in the translation, not in the settings.
-
-   Deliberately NOT an entry in ILLUM_NAV. Bookmarks, notes and highlights key on
-   the nav index, so inserting a destination at position 0 would silently
-   re-point every saved mark in the corpus. Mak has the same shape for the same
-   reason -- 'intro' is a value the loader recognises, not a row in the array.
-
-   Every figure is counted from the loaded corpus, never written down. */
-function buildIllumIntro() {
-  const n = x => x.toLocaleString('en-US');
-  const chapters = ILLUMINATION.length;
-  const sections = ILLUMINATION.reduce((a, c) => a + c.sections.length, 0);
-  const blocks   = ILLUMINATION.reduce((a, c) =>
-                     a + c.sections.reduce((m, s) => m + s.verses.length, 0), 0);
-  const books    = ILLUMINATION_BOOKS.length;
-
-  return `
-    <div class="intro">
-      <h2>The Illumination Translation</h2>
-      <div class="intro-sub">The whole Bible &middot; retold thought by thought</div>
-
-      <p>A different job from the interlinear. Where Mak is anchored to the Greek
-      word by word, the Illumination is <strong>free prose</strong> &mdash; a loose,
-      thought-for-thought paraphrase of the whole Bible in original modern English,
-      composed from the public-domain 1769 Authorized Version.</p>
-
-      <p>It is built for the reader who finds older translations hard going: long
-      passages with no signposts, sentences whose shape has drifted out of modern
-      English. So it is <strong>organised by subject.</strong> Every chapter carries
-      a title, every section a heading, and the verses are grouped into blocks of a
-      single thought rather than chopped into numbered fragments &mdash; you read a
-      paragraph, not a list.</p>
-
-      <p>Looking for a book's author, date, purpose, themes and full outline?
-      That reference material sits in the <strong>King James Version</strong>
-      instead, one synopsis above each book's first chapter &mdash; this
-      translation is the paraphrase itself, not the reference page about it.</p>
-
-      <div class="intro-table-wrap">
-        <table>
-          <tbody>
-            <tr><td>Books</td><td>${n(books)}</td></tr>
-            <tr><td>Chapters</td><td>${n(chapters)}</td></tr>
-            <tr><td>Sections, each with its own heading</td><td>${n(sections)}</td></tr>
-            <tr><td>Verse blocks</td><td>${n(blocks)}</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p style="margin-top:18px;"><strong>Worth knowing about its text.</strong>
-      Because it was composed from the 1769 Authorized Version, it follows the Greek
-      text the King James translators used. The Mak interlinear follows the SBLGNT,
-      a modern critical edition. The two differ in a handful of well-known places,
-      so a verse can read slightly differently here than it does in the interlinear.
-      That is a difference of underlying manuscripts, not of anyone's carelessness
-      &mdash; and having both means you can see exactly where they part.</p>
-    </div>`;
 }
 
 /* The synopsis is set as a reference page rather than an article: dense
@@ -4175,14 +2986,6 @@ function buildIllumSynopsis(book) {
   return h + '</div></div>';
 }
 
-/* Grace Commentary lookup/render (commentaryVerseLookup, renderCommentary,
-   cmtFoldPage, cmtId, cmtText) now lives with the Weust helpers above, since
-   both are verse-keyed commentary sections in the word popup rather than an
-   Illumination reading-view feature. */
-
-/* The chapter currently on screen. The Illumination reader builds HTML strings
-   rather than DOM nodes, so its click handlers arrive as onclick attributes
-   carrying only indices; this is what those indices index into. */
 let ilChapter = null;
 
 /* A verse highlight is keyed on the verse REFERENCE, never on its text or its
@@ -4190,16 +2993,8 @@ let ilChapter = null;
    reference did not move once. */
 function ilVerseKey(tx, chRef, vRef) { return tx + '|' + chRef + '|' + vRef; }
 
-/* ---- KJV chapter navigation, built from the book's own Synopsis outline --
-   ILLUMINATION_INTROS[book] carries a real analytical outline (Roman numeral
-   -> letter -> number), each line ending in its own verse range -- e.g.
-   Genesis: "I. Creation and the first world, 1-11" -> "A. The making of the
-   universe, 1:1-2:3" -> "1. Light, sky, sea and dry land, 1:1-13". KJV only,
-   not the Illumination: KJV stores one verse per array entry and can be
-   regrouped to any boundary; the Illumination already fuses several verses
-   into one prose paragraph per section, so its existing boundaries can't be
-   resliced to a different (outline-derived) one without rewriting that
-   prose, which is a different job than this. */
+/* The KJV topic ranges come from each book's synopsis in KJV_INTROS.
+   Retain the hierarchy above each range so a reader can follow the argument. */
 
 /* Psalms' own SYNOPSIS says plainly it is "a categorised index... the
    entries do not constitute a developing argument" -- a reference list, not
@@ -4245,7 +3040,7 @@ let _synLeavesCache = {};
 function synopsisLeaves(book) {
   if (SYN_EXCLUDE_BOOKS.has(book)) return null;
   if (book in _synLeavesCache) return _synLeavesCache[book];
-  const fields = (typeof ILLUMINATION_INTROS !== 'undefined') ? ILLUMINATION_INTROS[book] : null;
+  const fields = KJV_INTROS[book];
   const syn = fields && fields.find(f => f.label === 'SYNOPSIS' && f.kind === 'outline');
   if (!syn) { _synLeavesCache[book] = null; return null; }
   const items = [];
@@ -4267,50 +3062,17 @@ function synopsisLeaves(book) {
   return _synLeavesCache[book];
 }
 
-/* One verse <p>, factored out of buildIllumChapter so the synopsis-driven
-   grouping below and the plain fallback render an identical verse element --
-   same highlight class, same Expositor's lookup, same click handlers. si/vi
-   still index the real (single, for KJV) section and its real verse array,
-   so highlighting and everything keyed off them keeps working exactly as
-   before; only the visual grouping around them is new. */
 function renderIllumVerseP(v, si, vi, ch, book) {
-  const key = book + ' ' + v[0];
   const hl = highlights.some(x => x.key === ilVerseKey(currentTx, ch.ref, v[0]));
-  const expRaw = (currentTx === 'kjv' && typeof EXP_INLINE !== 'undefined') ? EXP_INLINE[key] : null;
-  const defText = (currentTx === 'illum' && typeof ILLUM_DEFS !== 'undefined') ?
-    (ILLUM_DEFS[ch.ref] && ILLUM_DEFS[ch.ref][v[0]]) : null;
-  /* The bulb sits INLINE at the end of the verse it explains, not on its own
-     line below -- Chris's call, after the <details>-per-block version (right
-     under the paragraph) read as detached from the text it was about. So it's
-     a plain clickable span inside the same <p>, not a <details>/<summary> --
-     those are block-level and can't live inside a <p> at all. The definition
-     body is still its own block underneath when opened (prose has to wrap),
-     toggled via illumDefToggle rather than native <details> disclosure. */
-  let h = '<p class="illum-v' + (hl ? ' il-hl' : '') + '"' +
-       ' data-vref="' + ilEsc(v[0]) + '" data-sec="' + si + '"' +
-       ' onclick="ilHighlightVerse(this,' + si + ',' + vi + ',event)">' +
-       '<span class="illum-ref" onclick="illumRefClick(this,\'' + ilEsc(ch.ref) + '\',event)">' +
-         ilEsc(v[0]) + '</span> ' +
-       (expRaw ? expAnnotateHTML(expRaw) : (currentTx === 'illum' ? ilBoldJesus(ilText(v[1])) : ilText(v[1]))) +
-       (defText ? ' <span class="illum-def-bulb" onclick="illumDefToggle(this,event)">\u{1F4A1}</span>' : '') +
-       '</p>';
-  if (defText) {
-    /* Wrapped in .illum-block so the bulb can light the verse AND its
-       definition as one lit block, not just reveal a plain paragraph
-       underneath -- Chris's call, see illumDefToggle. */
-    h = '<div class="illum-block">' + h +
-        '<p class="illum-def-body" hidden>' + ilEsc(defText) + '</p></div>';
-  }
-  return h;
-}
-function illumDefToggle(bulb, ev) {
-  if (ev) ev.stopPropagation();
-  const body = bulb.closest('p').nextElementSibling;
-  if (!body || !body.classList.contains('illum-def-body')) return;
-  body.hidden = !body.hidden;
-  bulb.classList.toggle('on', !body.hidden);
-  const block = bulb.closest('.illum-block');
-  if (block) block.classList.toggle('lit', !body.hidden);
+  const other = currentTx === 'jesus' ? 'kjv' : 'jesus';
+  const ref = testamentOf(book) === 'NT'
+    ? '<button class="illum-ref" title="Open in ' + CORPUS[other].label +
+      '" onclick="compareVerse(this,event)">' + ilEsc(v[0]) + '</button>'
+    : '<span class="illum-ref">' + ilEsc(v[0]) + '</span>';
+  return '<p class="illum-v' + (hl ? ' il-hl' : '') + '"' +
+    ' data-vref="' + ilEsc(v[0]) + '" data-sec="' + si + '"' +
+    ' onclick="ilHighlightVerse(this,' + si + ',' + vi + ',event)">' +
+    ref + ' ' + ilText(v[1]) + '</p>';
 }
 
 /* Returns the chapter's HTML built from the outline, or null to signal "no
@@ -4384,27 +3146,14 @@ function buildIllumChapter(ch) {
   let h = '';
   const book = bookOf(ch.ref);
 
-  /* KJV only (see buildKjvSynopsisChapter): the book's own Synopsis outline
-     replaces the (always-empty, for KJV) section heading with a real,
-     clickable breakdown of the chapter. Returns null when there is nothing
-     usable to build from -- no outline, or this chapter falls outside every
-     leaf's range -- and the chapter renders exactly as it always has.
-
-     The Synopsis is a KJV reference-page feature -- it does not apply to the
-     Jesus Bible overlay. When the dot is on, skip it entirely and fall
-     through to the plain section renderer below using the Jesus Bible's own
-     chapter (its own headings, no outline, no folds) instead of the KJV's. */
-  const jesusCh = (currentTx === 'kjv' && kjvJesusOn) ? jesusChapterForRef(ch.ref) : null;
-  const src = jesusCh || ch;
-  ilChapter = src;
-  if (src.title) h += '<div class="illum-chap-title">' + ilEsc(src.title) + '</div>';
-
-  if (currentTx === 'kjv' && !jesusCh) {
+  ilChapter = ch;
+  if (ch.title) h += '<div class="illum-chap-title">' + ilEsc(ch.title) + '</div>';
+  if (currentTx === 'kjv') {
     const synH = buildKjvSynopsisChapter(ch, book);
     if (synH !== null) return h + synH;
   }
 
-  src.sections.forEach((s, si) => {
+  ch.sections.forEach((s, si) => {
     if (s.heading) {
       const sk = secKey(currentTx, ch.ref, si);
       const bm = bookmarks.some(b => b.key === sk);
@@ -4424,7 +3173,7 @@ function buildIllumChapter(ch) {
   return h;
 }
 
-/* ---- Illumination / KJV: bookmarks, notes, verse highlights ----------------
+/* ---- Bible bookmarks, notes and verse highlights -----------------------
    These repaint the one element they changed instead of rebuilding the
    chapter. Rebuilding would work, but loadIllum scrolls to the top, and losing
    your place because you bookmarked something is a bad trade. */
@@ -4467,41 +3216,19 @@ function ilHighlightVerse(el, si, vi, ev) {
 function renderIllumNav(i) {
   const nav = document.getElementById('chapterNav');
   if (!nav) return;
-  /* 'intro' sits before the first book and has nothing before it, matching how
-     renderChapterNav already treats the Mak Introduction. Whole-translation
-     Introduction, not the per-book Synopsis/intro entries in nav -- only the
-     Illumination has one of those. */
-  const hasIntro = currentTx === 'illum';
-  const prev = i === 'intro' ? null : (i > 0 ? i - 1 : (hasIntro ? 'intro' : null));
-  const next = i === 'intro' ? 0 : (i + 1 < ILLUM_NAV.length ? i + 1 : null);
-  const label = j => j === 'intro' ? 'Introduction' : illumLabel(ILLUM_NAV[j]);
-  const arg   = j => j === 'intro' ? "'intro'" : j;
+  const prev = i > 0 ? i - 1 : null;
+  const next = i + 1 < ILLUM_NAV.length ? i + 1 : null;
+  const label = j => illumLabel(ILLUM_NAV[j]);
   const btn = (j, dir, arrow) =>
     j === null
       ? '<span class="chap-nav-btn ' + dir + ' empty"></span>'
-      : '<button class="chap-nav-btn ' + dir + '" onclick="loadIllum(' + arg(j) + ')">' +
+      : '<button class="chap-nav-btn ' + dir + '" onclick="loadIllum(' + j + ')">' +
         '<span class="cn-dir">' + arrow + '</span>' +
         '<span class="cn-ref">' + ilEsc(label(j)) + '</span></button>';
   nav.innerHTML = btn(prev, 'prev', '&#8592; previous') + btn(next, 'next', 'next &#8594;');
 }
 
 function loadIllum(i, skipScrollTop) {
-  /* Its own destination, ahead of Number() so the string survives. Not a nav
-     entry -- see buildIllumIntro on why inserting one would re-point saved marks. */
-  if (i === 'intro') {
-    document.getElementById('chapterSelect').value = 'intro';
-    syncChapterPickerLabel();
-    document.getElementById('chapterTitle').textContent = 'Introduction';
-    document.body.classList.remove('il-syn-page');
-    const el = document.getElementById('bibleIntro');
-    if (el) el.innerHTML = buildIllumIntro();
-    document.getElementById('sectionsContainer').innerHTML = '';
-    ilChapter = null;            // an introduction has no sections to act on
-    updateKjvJesusDot(null);
-    renderIllumNav('intro');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
-  }
   i = Number(i);
   const d = ILLUM_NAV[i];
   if (!d) return;
@@ -4520,6 +3247,7 @@ function loadIllum(i, skipScrollTop) {
   /* Remember the place for a later switch. A synopsis has no chapter of its own,
      so it stands in for chapter 1 of its book. */
   lastRef = d.type === 'ch' ? corpus().chapters[d.ci].ref : d.book + ' 1';
+  document.body.classList.toggle('verse-jump-active', d.type === 'ch' && t === 'NT');
   const intro = document.getElementById('bibleIntro');
   const body  = document.getElementById('sectionsContainer');
   /* The synopsis carries its own book head, so the shared chapter title above
@@ -4529,11 +3257,10 @@ function loadIllum(i, skipScrollTop) {
     if (intro) intro.innerHTML = buildIllumSynopsis(d.book);
     body.innerHTML = '';
     ilChapter = null;            // a synopsis has no sections to act on
-    updateKjvJesusDot(null);
   } else {
     if (intro) intro.innerHTML = '';
     body.innerHTML = buildIllumChapter(corpus().chapters[d.ci]);
-    updateKjvJesusDot(corpus().chapters[d.ci].ref);
+    recordHistory(currentTx, lastRef);
   }
   renderIllumNav(i);
   /* Skipped when a follow-up scroll (to a specific verse, or back to top as
@@ -4544,11 +3271,6 @@ function loadIllum(i, skipScrollTop) {
 }
 
 /* ================= The Thirteenth Disciple (dv.01) =================
-   A devotional narrative, not a translation: 31 days of prose rather than
-   books and verses. It gets its own small reader for the same reason the
-   Illumination got one -- routing it through a renderer that expects chapters
-   and verse numbers would mean inventing structure the text does not have.
-
    Destination 0 is the front matter, which carries the author's note on how
    the book is built. It sits above Day 1 the way a book's Synopsis sits above
    its chapter 1. */
@@ -4624,6 +3346,7 @@ function renderDevNav(i) {
 function loadDev(i) {
   i = Number(i);
   if (i < 0 || i > DEVOTIONAL.days.length) return;
+  ilChapter = null;
   document.getElementById('chapterSelect').value = i;
   document.getElementById('chapterTitle').textContent = devLabel(i);
   const intro = document.getElementById('bibleIntro');
@@ -4638,29 +3361,9 @@ function loadDev(i) {
 function navSelect(v) {
   if (isDevTx(currentTx)) loadDev(v);
   else if (isVerseTx(currentTx)) loadIllum(v);
-  else loadChapter(v);
 }
 
-/* ================= book -> chapter picker =================
-   Replaces the flat "Book 12" dropdown (1000+ entries for the two whole-Bible
-   translations) with two short taps: pick a book, then pick a chapter number
-   off a grid. Reuses the SAME underlying navigation as the old dropdown --
-   navSelect(value) -- so bookmarks, history, and every other feature keyed on
-   a nav index or CHAPTERS index need no changes at all; only how a reader
-   arrives at that value is different. Mak has no CORPUS entry (see navFor),
-   so its book list is derived here by grouping CHAPTERS, rather than reusing
-   corpus().books directly. */
 function navPickerBooks() {
-  if (currentTx === 'mak') {
-    const map = {}, books = [];
-    CHAPTERS.forEach((c, i) => {
-      const name = bookOf(c.ref);
-      if (!map[name]) { map[name] = { name, testament: 'NT', entries: [] }; books.push(map[name]); }
-      const num = map[name].entries.length + 1;
-      map[name].entries.push({ value: String(i), label: String(num) });
-    });
-    return { hasIntro: true, books };
-  }
   const nav = navFor(currentTx);
   const map = {}, books = [];
   nav.forEach((d, i) => {
@@ -4676,9 +3379,7 @@ function navPickerBooks() {
       map[d.book].entries.push({ value: String(i), label: String(num) });
     }
   });
-  /* hasIntro here means the whole-translation Introduction page, distinct
-     from the per-book entries pushed above -- only the Illumination has one. */
-  return { hasIntro: currentTx === 'illum', books };
+  return { books };
 }
 
 let navPickerData = null;
@@ -4698,21 +3399,7 @@ function navPickerRenderBooks() {
   document.getElementById('navPickerTitle').textContent = 'Books';
   const body = document.getElementById('navPickerBody');
   let h = '';
-  if (navPickerData.hasIntro) {
-    h += '<button class="nav-picker-book-row" onclick="navPickerPick(\'intro\')"><span>Introduction</span></button>';
-  }
-  /* Only worth a section header when the list actually spans both -- Mak is
-     New Testament only and would otherwise show a single "New Testament"
-     label over every row for no reason. */
-  const showTestamentHeads = navPickerData.books.some(b => b.testament === 'OT') &&
-                              navPickerData.books.some(b => b.testament === 'NT');
-  let lastTestament = null;
   navPickerData.books.forEach((b, bi) => {
-    if (showTestamentHeads && b.testament !== lastTestament) {
-      lastTestament = b.testament;
-      h += '<div class="nav-picker-testament-head">' +
-           (b.testament === 'OT' ? 'Old Testament' : 'New Testament') + '</div>';
-    }
     h += '<button class="nav-picker-book-row" onclick="navPickerRenderChapters(' + bi + ')">' +
          '<span>' + ilEsc(b.name) + '</span><span class="chev">&#8250;</span></button>';
   });
@@ -4754,12 +3441,7 @@ function syncChapterPickerLabel() {
   btn.textContent = opt ? opt.text : '';
 }
 
-/* ================= carrying the reader's place across a switch =================
-   All three verse translations label a chapter the same way -- "Book N" -- so a
-   place travels as that ref, plus the verse currently at the top of the screen
-   where the target has verses to land on. Mak carries no verse numbers, so it
-   takes the chapter only; the devotional has no chapter/verse structure at all,
-   so it keeps its own place and neither reads nor disturbs this one. */
+/* The two Bibles share the same New Testament references. */
 let lastRef = null, lastVerse = null;
 
 /* The ref span reads "1:1-2", so the verse is what follows the colon. */
@@ -4770,16 +3452,24 @@ function verseNumOf(el) {
 
 /* Whatever the reader is actually looking at, not wherever the chapter began. */
 function topVerseNum() {
-  const els = document.querySelectorAll('#sectionsContainer .illum-v .illum-ref');
+  const els = [...document.querySelectorAll('#sectionsContainer .illum-v .illum-ref')]
+    .filter(el => el.getClientRects().length);
   for (let i = 0; i < els.length; i++) {
     if (els[i].getBoundingClientRect().bottom > 90) return verseNumOf(els[i]);
   }
   return els.length ? verseNumOf(els[els.length - 1]) : null;
 }
 
-/* Verse numbering differs between translations -- the Illumination groups verses
-   into blocks -- so land on the first verse that reaches the one we came from
-   rather than requiring an exact match. */
+// A target verse may be inside a collapsed KJV topic.
+function revealPassage(el, flash = false) {
+  const topic = el.closest('details.syn-fold');
+  if (topic) topic.open = true;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (flash) {
+    el.classList.add('search-landed');
+    setTimeout(() => el.classList.remove('search-landed'), 2200);
+  }
+}
 function scrollToVerse(n) {
   /* loadIllum skips its own scroll-to-top for this call's sake (see
      skipScrollTop there), so a missing verse falls back to it here instead --
@@ -4790,7 +3480,7 @@ function scrollToVerse(n) {
     const v = verseNumOf(p.querySelector('.illum-ref'));
     return v !== null && v >= n;
   });
-  if (hit) hit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (hit) revealPassage(hit, true);
   else window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -4799,203 +3489,56 @@ function navIndexForRef(tx, ref) {
   const nav = navFor(tx), chs = CORPUS[tx].chapters;
   return nav.findIndex(d => d.type === 'ch' && chs[d.ci].ref === ref);
 }
-function makIndexForRef(ref) {
-  return ref ? CHAPTERS.findIndex(c => c.ref === ref) : -1;
+function compareVerse(el, ev) {
+  ev.stopPropagation();
+  if (ilChapter) switchTranslation(currentTx === 'jesus' ? 'kjv' : 'jesus', ilChapter.ref, verseNumOf(el));
 }
 
-/* Mak's own version of topVerseNum()/scrollToVerse(), so switching AWAY FROM
-   or INTO the Mak translation carries the reader's verse across too, now that
-   Mak has verse numbers at all. Reads/targets .mak-verse-num markers rather
-   than .illum-ref -- the two translations paginate differently (Illumination
-   groups several verses into one block; Mak marks every single verse), so
-   each side needs its own reader and its own "close enough" scroll target. */
-function makTopVerseNum() {
-  const els = document.querySelectorAll('#sectionsContainer .mak-verse-num');
-  for (let i = 0; i < els.length; i++) {
-    if (els[i].getBoundingClientRect().bottom > 90) return Number(els[i].textContent);
-  }
-  return els.length ? Number(els[els.length - 1].textContent) : null;
-}
-function makScrollToVerse(n) {
-  /* loadChapter skips its own scroll-to-top for this call's sake (see
-     skipScrollTop there), so a missing verse falls back to it here instead --
-     one scroll happens either way, never two competing ones. */
-  if (!n) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-  const els = [...document.querySelectorAll('#sectionsContainer .mak-verse-num')];
-  const hit = els.find(el => Number(el.textContent) >= n);
-  if (hit) hit.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  else window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-/* ---- Verse-number jump: tap a verse ref, then choose which OTHER
-   translation to land on there -- a quick way to flip between any two of the
-   three and compare them. Bypasses switchTranslation's own top-of-viewport
-   capture: the reader tapped one specific verse, not whichever one is
-   scrolled to the top right now, so that verse is forced through as the
-   target instead. Illumination and KJV share the same .illum-ref markup, so
-   both get this; Mak gets its own separate markers because it paginates
-   differently (see makScrollToVerse). Mak has no Old Testament, so it drops
-   out of the candidate list on an OT reference rather than landing nowhere --
-   which leaves only one candidate there, and the jump happens immediately
-   with no popup, same as before this had a choice to offer. */
-const VERSE_JUMP_LABEL = { illum: 'Illumination', kjv: 'King James Version', mak: 'Mak Translation' };
-
-function verseJumpCandidates(chRef, from) {
-  const nt = testamentOf(bookOf(chRef)) === 'NT';
-  return ['illum', 'kjv', 'mak'].filter(tx => tx !== from && (tx !== 'mak' || nt));
-}
-
-function illumRefClick(el, chRef, ev) {
-  if (ev) ev.stopPropagation();
-  if (currentTx !== 'illum' && currentTx !== 'kjv') return;
-  const candidates = verseJumpCandidates(chRef, currentTx);
-  if (!candidates.length) return;
-  const v = verseNumOf(el);
-  if (candidates.length === 1) { switchTranslation(candidates[0], chRef, v); return; }
-  openVerseJumpPopup(el, chRef, v, candidates);
-}
-function makVerseClick(chRef, v, ev) {
-  if (ev) ev.stopPropagation();
-  if (currentTx !== 'mak') return;
-  openVerseJumpPopup(ev.target, chRef, v, ['illum', 'kjv']);
-}
-
-let verseJumpOutsideHandler = null;
-function openVerseJumpPopup(anchorEl, chRef, v, candidates) {
-  closeVerseJumpPopup();
-  const pop = document.getElementById('verseJumpPopup');
-  pop.innerHTML = candidates.map(tx =>
-    '<button onclick="verseJumpPick(\'' + tx + '\',\'' + jsq(chRef) + '\',' + v + ')">' +
-    ilEsc(VERSE_JUMP_LABEL[tx]) + '</button>').join('');
-  pop.hidden = false;
-  const r = anchorEl.getBoundingClientRect();
-  const w = pop.offsetWidth || 170;
-  pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
-  pop.style.top = (r.bottom + 6) + 'px';
-  verseJumpOutsideHandler = () => closeVerseJumpPopup();
-  setTimeout(() => document.addEventListener('click', verseJumpOutsideHandler, { once: true }), 0);
-}
-function verseJumpPick(tx, chRef, v) {
-  closeVerseJumpPopup();
-  switchTranslation(tx, chRef, v);
-}
-function closeVerseJumpPopup() {
-  const pop = document.getElementById('verseJumpPopup');
-  if (pop) pop.hidden = true;
-  if (verseJumpOutsideHandler) { document.removeEventListener('click', verseJumpOutsideHandler); verseJumpOutsideHandler = null; }
+function openBibleHome() {
+  sv('bible');
+  switchTranslation('jesus', 'Matthew 1');
 }
 
 function switchTranslation(tx, forceRef, forceVerse) {
-  if (tx === currentTx) return;
-  /* Read the place BEFORE anything moves -- unless the caller already knows
-     exactly which verse to land on (a click on one specific verse number, see
-     illumRefClick/makVerseClick below). That click's own verse wins over
-     whatever happens to be scrolled to the top of the screen right now. */
+  if (!isVerseTx(tx) && !isDevTx(tx)) return;
+  if (tx === currentTx && !forceRef) { closeLibraryOnPick(); return; }
   if (forceRef) {
     lastRef = forceRef;
     lastVerse = forceVerse || null;
   } else if (isVerseTx(currentTx)) {
-    const v = topVerseNum();
-    if (v) lastVerse = v;
-  } else if (currentTx === 'mak') {
-    const v = makTopVerseNum();
-    if (v) lastVerse = v;
+    lastVerse = topVerseNum();
   }
   currentTx = tx;
-  ['mak', 'illum', 'kjv', 'dev'].forEach(k =>
-    document.getElementById('txcard-' + k)?.classList.toggle('active', tx === k));
-  /* The Illumination carries no Greek alignment, so the study switch has
-     nothing to act on there -- force read mode rather than leaving a dead
-     control. The KJV is the exception: its switch is kept live (see below)
-     because it doubles as the unpublished notes switch. */
-  document.body.classList.toggle('illum-active', tx === 'illum');
-  /* Scopes the verse-number jump-popup affordance to the two translations
-     that render through buildIllumChapter and carry .illum-ref markup. Mak's
-     own markers get their own always-on hover style (.mak-verse-num), so it
-     needs no entry here. */
-  document.body.classList.toggle('verse-jump-active', tx === 'illum' || tx === 'kjv');
-  document.body.classList.toggle('dev-active', isDevTx(tx));
-  /* Mak is New Testament only, so a testament filter there would be a control
-     with nothing to do. Shown only for the whole-Bible translations. */
-  document.getElementById('testamentSelect').style.display = isVerseTx(tx) ? '' : 'none';
-  /* The book/chapter picker covers Mak, Illumination and the KJV -- the three
-     translations with actual books and chapters. The devotional's own flat
-     day list keeps the native dropdown; there is no book structure to pick
-     from there. */
-  document.getElementById('chapterSelect').style.display = isDevTx(tx) ? '' : 'none';
-  document.getElementById('chapterPickerBtn').style.display = isDevTx(tx) ? 'none' : '';
-  /* Expositor's annotations exist only over the KJV. Leaving in whatever state
-     the reader last set it, same as read-mode does across a translation swap --
-     only the switch's visibility changes here, not expMode itself. Gated on
-     EXP_LAUNCHED as well, unpublished for now -- see the note above expMode. */
-  document.getElementById('expToggleWrap').style.display = (EXP_LAUNCHED && tx === 'kjv') ? '' : 'none';
-  /* On the KJV the dot stands in for the study/read switch; every other
-     translation keeps the ordinary labeled switch. Per-chapter Jesus Bible
-     coverage sets the dot's own visibility -- see updateKjvJesusDot, called
-     from loadIllum below, not here. */
-  document.getElementById('modeToggleWrap').style.display = (tx === 'kjv') ? 'none' : '';
-  if (!isDevTx(tx)) syncChapterPickerLabel();
-  if (isDevTx(tx)) {
-    if (!readMode) toggleMode();
+  const dev = isDevTx(tx);
+  ['jesus', 'kjv', 'dev'].forEach(k => {
+    const card = document.getElementById('txcard-' + k);
+    card.classList.toggle('active', tx === k);
+    card.setAttribute('aria-pressed', String(tx === k));
+  });
+  document.getElementById('readerSource').textContent = dev ? TX_LABEL.dev : corpus().label;
+  document.body.classList.toggle('dev-active', dev);
+  document.body.classList.toggle('kjv-active', tx === 'kjv');
+  document.body.classList.remove('il-syn-page', 'verse-jump-active');
+  document.getElementById('testamentSelect').style.display = tx === 'kjv' ? '' : 'none';
+  document.getElementById('chapterSelect').style.display = dev ? '' : 'none';
+  document.getElementById('chapterPickerBtn').style.display = dev ? 'none' : '';
+  document.getElementById('hlBtn').style.display = dev ? 'none' : '';
+  closeLibraryOnPick();
+  if (dev) {
     populateDevSelect();
     loadDev(0);
-  } else if (isVerseTx(tx)) {
-    if (tx === 'illum' && !readMode) toggleMode();
-    if (tx === 'kjv' && expMode !== readMode) toggleExpMode();
-    buildIllumNav();
-    /* Follow the reader's place if that chapter exists here. loadIllum moves the
-       testament filter itself when the destination is in the other testament. */
-    const at = navIndexForRef(tx, lastRef);
-    if (at >= 0) {
-      populateIllumSelect();
-      loadIllum(at, true);
-      setTimeout(() => scrollToVerse(lastVerse), 80);
-    } else {
-      document.getElementById('testamentSelect').value = illumTestament;
-      populateIllumSelect();
-      const first = ILLUM_NAV.findIndex(d => testamentOf(d.book) === illumTestament);
-      loadIllum(first >= 0 ? first : 0);
-    }
-  } else {
-    /* Mak is the only translation with Greek alignment, and that alignment is
-       the reason to open it. Arriving from any other source leaves read mode
-       switched on -- forced there, since nothing else has anything to align --
-       which lands the reader in the one view that hides what they came for.
-       Study is this translation's home state, so it is set rather than
-       inherited. */
-    if (readMode) toggleMode();
-    populateSelect();
-    const at = makIndexForRef(lastRef);
-    if (at >= 0) {
-      loadChapter(at, true, true);
-      setTimeout(() => makScrollToVerse(lastVerse), 80);
-    } else {
-      /* Mak is New Testament only, so an Old Testament place has no counterpart
-         here. Land on its opening rather than refusing the switch -- but KEEP
-         the remembered place, so switching back returns the reader to where
-         they actually were instead of stranding them at the fallback. */
-      const keep = lastRef;
-      loadChapter(0, true);
-      lastRef = keep;
-    }
+    return;
   }
-  closeLibraryOnPick();
+  const at = navIndexForRef(tx, lastRef);
+  illumTestament = at < 0 ? 'NT' : testamentOf(bookOf(lastRef));
+  document.getElementById('testamentSelect').value = illumTestament;
+  populateIllumSelect();
+  loadIllum(at < 0 ? 0 : at, true);
+  scrollToVerse(at < 0 ? null : lastVerse);
 }
 
-/* ================= scripture search =================
-   Searches whatever translation is active, because the two hold different
-   text and a reader looking at one expects results from it. The index is
-   built once, on first search, and reused -- the Illumination alone is
-   ~3.8M characters and there is no reason to walk it on every keystroke. */
-/* One index over everything the library holds -- all three translations and the
-   devotional -- so a search finds a phrase wherever it lives rather than only in
-   whatever happened to be open. Each row carries the source it came from, and
-   following a result switches to that source on the way. Built once, lazily:
-   ~41,000 rows, and no reason to walk them before the reader asks. */
+/* Search both Bibles and the devotional on demand. */
 let SEARCH_ALL = null;
-
-/* Which source groups the reader has folded shut. Remembered, because the point
-   of folding the KJV away is not having to do it again on the next search. */
 let SEARCH_COLLAPSED = (() => {
   try { return JSON.parse(localStorage.getItem('ep-search-collapsed')) || {}; }
   catch (e) { return {}; }
@@ -5010,9 +3553,8 @@ function toggleSearchSource(tx) {
 }
 
 const SEARCH_SOURCES = [
-  { tx: 'mak',   label: 'Mak Translation' },
-  { tx: 'illum', label: 'Illumination Translation' },
-  { tx: 'kjv',   label: 'King James Version' },
+  { tx: 'jesus', label: CORPUS.jesus.label },
+  { tx: 'kjv',   label: CORPUS.kjv.label },
   { tx: 'dev',   label: 'The Thirteenth Disciple' }
 ];
 
@@ -5030,26 +3572,7 @@ function buildSearchIndex() {
   if (SEARCH_ALL) return SEARCH_ALL;
   const rows = [];
 
-  /* Mak: Greek-aligned word triples, so a section is the unit. */
-  CHAPTERS.forEach((ch, ci) => {
-    const book = bookOf(ch.ref);
-    ch.sections.forEach((s, si) => {
-      const t = s.words.map(w => w[0]).filter(Boolean).join(' ').replace(/\s+/g, ' ');
-      rows.push({ src: 'mak', book: book, ref: ch.ref + (s.heading ? ' · ' + s.heading : ''),
-                  text: t, go: ci, sec: si });
-    });
-  });
-
-  /* The two verse translations. The KJV also carries a synopsis for every
-     book, which is real text a reader may well be looking for -- the themes,
-     the outline, the key words -- so it is indexed alongside the chapters
-     and lands on the synopsis page. */
-  /* Walked in NAVIGATION order, so each book's synopsis is followed by that
-     book's chapters. Indexing all 66 synopses first and all the chapters after
-     would put a book under two separate headings, and -- worse -- a common word
-     would fill the display cap with synopsis entries before a single verse
-     appeared. Canonical order keeps a book's material together. */
-  ['illum', 'kjv'].forEach(tx => {
+  Object.keys(CORPUS).forEach(tx => {
     const nav = navFor(tx), intros = CORPUS[tx].intros;
     nav.forEach((d, i) => {
       if (d.type === 'syn') {
@@ -5090,9 +3613,9 @@ function openSearch() {
   const i = document.getElementById('searchInput');
   i.value = '';
   document.getElementById('searchResults').innerHTML =
-    '<div class="search-empty">Type a word or a phrase. Results jump straight to the passage.</div>';
+    '<div class="search-empty">Type a word, a phrase or a reference such as John 3:16.</div>';
   document.getElementById('searchScope').textContent =
-    'searching every translation, every synopsis, and the devotional';
+    'The Jesus Bible, King James Version and The Thirteenth Disciple';
   setTimeout(() => i.focus(), 30);
 }
 function closeSearch() { document.getElementById('searchOverlay').classList.remove('open'); }
@@ -5119,7 +3642,7 @@ function runSearch() {
   const PER_SOURCE = 60;
   const all = [];
   for (let i = 0; i < rows.length; i++) {
-    if (rows[i].lc.indexOf(lc) !== -1) all.push(rows[i]);
+    if (rows[i].lc.includes(lc) || rows[i].ref.toLowerCase() === lc) all.push(rows[i]);
   }
   if (!all.length) {
     box.innerHTML = '<div class="search-empty">Nothing found for &ldquo;' + shEsc(q) + '&rdquo;.</div>';
@@ -5185,13 +3708,12 @@ function goToHit(n) {
   const h = SEARCH_HITS[n];
   if (!h) return;
   closeSearch();
-  /* A result may live in a source the reader is not currently in, so follow it
-     there first. switchTranslation lands on that source's opening page; the
-     load immediately below moves it on to the passage itself. */
-  if (h.src !== currentTx) switchTranslation(h.src);
-  if (h.src === 'dev') loadDev(h.go);
-  else if (isVerseTx(h.src)) loadIllum(h.go);
-  else loadChapter(h.go);
+  if (isVerseTx(h.src) && h.mark) {
+    switchTranslation(h.src, CORPUS[h.src].chapters[navFor(h.src)[h.go].ci].ref);
+  } else {
+    switchTranslation(h.src);
+    navSelect(h.go);
+  }
   /* after the chapter renders */
   setTimeout(() => {
     let el = null;
@@ -5206,17 +3728,13 @@ function goToHit(n) {
       el = [...document.querySelectorAll('#sectionsContainer .illum-ref')]
              .find(e => e.textContent.trim() === h.mark);
       if (el) el = el.parentElement;
-    } else {
-      el = document.querySelectorAll('#sectionsContainer .section')[h.sec];
     }
     if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    el.classList.add('search-landed');
-    setTimeout(() => el.classList.remove('search-landed'), 2200);
+    revealPassage(el, true);
   }, 60);
 }
 
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDef(); closeSearch(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSearch(); } });
 
 /* ================= your books =================
    A reader can add their own EPUB. Three decisions worth stating:
@@ -5800,11 +4318,7 @@ function analyticsConsentInit() {
   if (ok) loadClarity();
 }
 
-/* Some steps do a thing rather than describe it -- flip a switch, tap a word,
-   open a dictionary -- and doing it takes time the reader is meant to watch.
-   Every one of those is scheduled through tourAfter, which drops the action if
-   the reader has already moved on. Without that, a fast clicker gets the mode
-   flipping on a later step, or a popup opening over the hymnal. */
+/* Stop the previous demo when the reader advances the tour. */
 let tourTimers = [];
 function tourClearTimers() { tourTimers.forEach(clearTimeout); tourTimers = []; }
 
@@ -5829,12 +4343,9 @@ function tourGo(fn) {
 
 const TOUR = [
   { title: 'Every Promise Bible',
-    /* The words are Chris's, exactly as he wrote them. The only change here is
-       where the paragraphs break and which two names carry a colour. */
-    body: '<p>The Every Promise Bible is built on two translations of its own, doing opposite jobs. The <b class="t-il">Illumination</b> is a paraphrase, made for easy reading — the whole Bible retold thought by thought, so it reads in paragraphs like an ordinary book instead of numbered verses. <b class="t-mak">Mak</b> is a word-for-word deep dive into the Greek — every English word anchored to the one Greek word it renders, with nothing in it the Greek does not carry. If you are curious about a word&rsquo;s meaning you can tap it, and it will bring you that word from a range of Greek dictionaries.</p>' +
-          '<p>They rest on different Greek, too. The Illumination follows the <b>Textus Receptus</b>, the text behind the King James. Mak follows the <b>SBLGNT</b>, a modern critical edition. This was done purposely, so you can see the differences in the text.</p>' +
-          '<p class="tour-lead">Let&rsquo;s take a look at where they are located.</p>',
-    go: () => { sv('bible'); } },
+    body: '<p>Start with <b>The Jesus Bible</b>, a retelling of the New Testament in the first person, with Jesus as narrator.</p>' +
+          '<p>Tap a verse number to read the same passage in the <b>King James Version</b>. Tap it again to return.</p>',
+    go: openBibleHome },
 
   { title: 'The Book Button',
     spot: '#libBtn',
@@ -5845,117 +4356,15 @@ const TOUR = [
       const lib = document.getElementById('library');
       if (lib.classList.contains('open')) toggleLibrary(); } },
 
-  { title: 'Your Translations',
-    spot: '#library .lib-group',
-    body: 'Three translations and a devotional, each on its own card. Tap any card to switch — whatever chapter you are reading is carried across, so you land on the same passage in the new text. Let us go through them.',
-    go: () => { sv('bible');
-      const lib = document.getElementById('library');
-      if (!lib.classList.contains('open')) toggleLibrary(); } },
-
-  { title: 'tx.01 — The Mak Translation',
-    tint: 'var(--orange)',
-    spot: '#txcard-mak',
-    body: 'The word-for-word New Testament. Each word is a small stack: the English, the Greek word it came from, and that word&rsquo;s reference number with its grammar. Tap the word and four dictionaries open behind it — <b>Strong&rsquo;s</b>, <b>Thayer&rsquo;s</b>, <b>Abbott&ndash;Smith</b>, and a <b>word picture</b> in plain English. Words in italic were added for English and have no Greek behind them, so you can always see what came from the text and what did not.',
-    go: () => { switchTranslation('mak'); loadChapter(0, true); } },
-
-  { title: 'Study and Read',
-    tint: 'var(--orange)',
-    spot: '.mode-toggle',
-    /* This step is about how the words themselves look, so blurring them out
-       while describing them defeats it. The whole SHEET comes out of the blur,
-       not just the words: lifting the text alone leaves it floating on the
-       dimmed page behind, which reads as a rendering fault rather than as a
-       page being shown. */
-    show: '.bible-main',
-    body: 'In <b>study</b> the Greek and its parsing sit under every word, and tapping a word opens the dictionaries. Flip to <b>read</b> and all of that drops away, leaving plain English to read straight through. Watch the switch.',
-    /* Flips it back and forth while the reader is looking at it. Reading that
-       the Greek "drops away" is not the same as seeing a page of it go, and one
-       flip is easy to miss if you happened to be reading the card at the time.
-       Slow on purpose: the point is to see the page in each state, not to watch
-       a switch blink. */
+  { title: 'Your Library',
+    spot: '#tab-library',
+    body: '<p><b>The Jesus Bible</b> opens at Matthew 1. The chapter button lets you choose any New Testament book and chapter.</p>' +
+          '<p>In the <b>King James Version</b>, expand a topic to read the verses together. Use the testament menu to reach the Old Testament.</p>' +
+          '<p><b>The Thirteenth Disciple</b> follows the life of Jesus in 31 daily readings.</p>',
     go: () => {
-      if (currentTx !== 'mak') switchTranslation('mak');
-      if (readMode) toggleMode();               // start in study, whatever came before
-      tourModeCycle(0);
+      sv('bible');
+      if (!document.getElementById('library').classList.contains('open')) toggleLibrary();
     } },
-
-  { title: 'Tap a Word',
-    tint: 'var(--orange)',
-    spot: '.def-card',
-    below: '.def-card',
-    body: 'Here is an example of what a word opens when it&rsquo;s clicked. <b>Charis</b> — grace — as four sources have it, each on its own. Here is <b>Strong&rsquo;s</b>, and then <b>Thayer&rsquo;s</b> on the same word. <b>Abbott&ndash;Smith</b> is there too, and a <b>word picture</b> that says in plain English what the word is getting at. Any word in Mak does this.',
-    go: () => { tourWordDemo(); } },
-
-  { title: 'tx.02 — The Illumination',
-    tint: 'var(--yellow)',
-    spot: '#txcard-illum',
-    body: 'The whole Bible, all 66 books, retold thought by thought. Every chapter has a title, every section a heading, and the verses are grouped into blocks of a single thought — so you can follow along with the writer every time he changes his train of thought, and gain a greater understanding of what he&rsquo;s saying.',
-    go: () => { switchTranslation('illum'); loadIllum(navIndexForRef('illum', 'John 15')); } },
-
-  { title: 'Every Block Has a Bulb',
-    tint: 'var(--yellow)',
-    spot: '.illum-block.lit',
-    below: '.illum-block.lit',
-    body: 'Every block in the Illumination carries its own bulb. Tap it, and a plain explanation of what the passage is saying lights up right inside the block — nothing added, no interpretation, just what the words themselves are saying, for wherever a passage needs walking through. This is separate from the <b>Grace Commentary</b> coming up next, which lives under Mak&rsquo;s words instead and reads a passage through the lens of grace.',
-    go: () => { tourIllumDemo(); } },
-
-  { title: 'The Grace Commentary',
-    tint: 'var(--yellow)',
-    spot: '.cmt-fold',
-    body: 'Tap a word in Mak, and where a note exists for that passage, a &ldquo;grace commentary&rdquo; tab appears alongside the lexicons &mdash; watch it show up now, right under Thayer&rsquo;s. Tap that tab and the note opens: a running commentary, built from personal notes, rewritten, out of the sermons and writings of <b>Martin Luther</b>, <b>Charles Spurgeon</b>, <b>George M&uuml;ller</b>, <b>Joseph Prince</b>, <b>Martyn Lloyd-Jones</b>, <b>John Bunyan</b> and <b>John Newton</b> &mdash; often explaining the Hebrew or Greek behind the verse, through the lens of grace.',
-    go: () => {
-      /* Clear first, immediately: if an earlier word popup is still open
-         (the reader tapped one, or a previous tour run left one behind), its
-         old fold is still sitting in the DOM, already open -- and hiding the
-         overlay alone is not enough, because the tour's own spotlight search
-         still finds that old .cmt-fold and un-hides its ancestor to light it
-         up. Emptying the card is what actually removes it, so there is
-         nothing for the spotlight to find until this step's own click
-         creates a fresh one. */
-      if (typeof closeDef === 'function') closeDef();
-      const _defCard = document.getElementById('defCard');
-      if (_defCard) _defCard.innerHTML = '';
-      if (currentTx !== 'mak') switchTranslation('mak');
-      if (readMode) toggleMode();
-      const at = (typeof makIndexForRef === 'function') ? makIndexForRef('John 15') : -1;
-      if (at >= 0) loadChapter(at, true);
-      /* Beat one: tap the word, so the popup -- lexicons, then the grace
-         commentary tab beneath them -- is what the reader sees appear.
-         Beat two, several seconds later so the closed tab is actually seen
-         and not just flashed past: tap the tab itself to open the note. Same
-         pacing philosophy as the Strong's/Thayer's demo above -- under three
-         seconds and the reader sees something happen, not what it was. */
-      setTimeout(() => {
-        const units = [...document.querySelectorAll('#sectionsContainer .unit.clickable')];
-        const pick = units.find(u => ['1', '2', '3', '4'].includes(u.dataset.verse || ''));
-        if (pick) pick.click();
-        setTimeout(() => {
-          const fold = document.querySelector('.cmt-fold');
-          /* 'start' rather than 'center': the tab is one summary line, and
-             centering it would just pull whatever Strong's (open by default)
-             happens to be showing up around it. Pinning it to the top of the
-             card is what actually reads as "here is the new tab," and it is
-             still closed at this point -- nothing but the label is visible. */
-          if (fold) fold.scrollIntoView({ block: 'start' });
-          setTimeout(() => {
-            if (fold) { fold.open = true; fold.scrollIntoView({ block: 'start' }); }
-          }, 2600);
-        }, 300);
-      }, 320);
-    } },
-
-  { title: 'tx.03 — The King James Version',
-    tint: '#1a6fa8',
-    spot: '#txcard-kjv',
-    body: 'The Authorized Version of 1769, unedited. It is here so the older wording is always one tap away — and so the Illumination can be read against the text it was made from. Each book also opens with a synopsis of its own: author, date, purpose, themes and a full outline you can tap through to follow the writer&rsquo;s train of thought chapter by chapter.',
-    go: () => { switchTranslation('kjv'); } },
-
-  { title: 'dv.01 — The Thirteenth Disciple',
-    tint: '#7a5c2e',
-    spot: '#txcard-dev',
-    body: '<p>Thirty-one days from the Jordan to the Ascension, walked beside a thirteenth disciple who is never named. He is not a doctrine. He is a witness — and he is your place on the road.</p>' +
-          '<p>Every miracle, teaching and resurrection appearance in it is drawn from Scripture, with the four Gospels harmonised so that no account contradicts another, the references at the head of each day, and Christ&rsquo;s words kept as close to the record as they can be.</p>',
-    go: () => { switchTranslation('dev'); } },
 
   { title: 'Your Own Books',
     tint: '#1a8c6f',
@@ -5968,9 +4377,8 @@ const TOUR = [
 
   { title: 'Search Everything at Once',
     spot: '#searchBtn',
-    body: '<p>One search covers all three translations, the devotional and the hymnal. Every result says which source it came from, and following one takes you straight to that verse.</p>' +
-          '<p>If you ever have a verse on your mind that you need to find quickly, and then want to refer to the Greek behind it, you can do that seamlessly from here.</p>',
-    go: () => { sv('bible'); } },
+    body: 'Find a word or phrase in both Bibles and the devotional. Try <b>John 3:16</b> to compare the two readings.',
+    go: () => { sv('bible'); closeLibraryOnPick(); } },
 
   { title: 'The Promises',
     /* Three different things are pointed at over this step's run, so the
@@ -5981,7 +4389,7 @@ const TOUR = [
        corner and back down again is three jumps for one step. While the tab is
        the thing being pressed the card stays where it was. */
     below: 'section.view.tour-focus',
-    body: 'Over five thousand promises, each one a verse with <b>fifteen meditations</b> written on it. A different verse opens the app every day, and you can filter the whole collection by <b>how you actually feel</b> — waiting, anxious, grateful, broken — and read only what speaks to that. The heart keeps one; <b>meditate</b> opens what has been written on it, and you can add your own.',
+    body: 'Choose a promise, then tap Meditate to read the reflections or add one of your own.',
     go: () => { tourPromisesDemo(); } },
 
   { title: 'The Hymnal',
@@ -6006,13 +4414,13 @@ const TOUR = [
     go: () => { tourJournalDemo(); } },
 
   { title: 'That Is the Tour',
-    body: '<p>Every time you come to this site, it opens on the book of <b>Romans</b> — a great place to start if you have never read the Bible before. You can run this tour again any time from <b>☰ &rarr; Take the tour</b>.</p>' +
+    body: '<p>Use the home button to return to <b>The Jesus Bible</b> at Matthew 1.</p>' +
           '<p class="tour-lead">Anything broken, anything missing, anything you would like added:<br>' +
           '<a href="mailto:everypromiseapp@gmail.com">everypromiseapp@gmail.com</a></p>' +
           '<p class="tour-lead">One last thing: this site uses Microsoft Clarity to see anonymous visit ' +
           'data — which pages get read and how long a visit lasts. No accounts, no personal info, ' +
           'and nothing you write is ever part of it. Hit OK to continue.</p>',
-    go: () => { sv('bible'); if (currentTx !== 'illum') switchTranslation('illum'); } }
+    go: openBibleHome }
 ];
 
 let tourAt = -1;
@@ -6050,69 +4458,8 @@ function tourTraps(el) {
   return out;
 }
 
-/* The step that shows what a word opens. It does the whole thing for real --
-   finds an actual word in an actual chapter, opens the popup the same way a tap
-   would, and opens the first dictionary inside it, because a popup with three
-   closed folds does not show anybody what a definition looks like.
-
-   charis is the word chosen: it is in John 1, it is the word the whole
-   translation is built around, and every source has a full entry for it. If it
-   cannot be found the step falls back to the first word on the page rather than
-   opening an empty popup. */
-/* Three round trips between study and read, then it settles. An even count
-   starting from study ends in study, which is where the next step needs it.
-   Each flip re-schedules the next one rather than all six being queued at
-   once, so the chain simply stops the moment the reader moves on -- tourAfter
-   drops a pending action once the step has changed, and nothing after it is
-   ever queued. */
-const TOUR_MODE_FLIPS = 6, TOUR_MODE_FIRST = 1800, TOUR_MODE_GAP = 2500;
-
-function tourModeCycle(n) {
-  if (n >= TOUR_MODE_FLIPS) {
-    if (readMode) tourAfter(TOUR_MODE_GAP, () => toggleMode());   // never leave it in read
-    return;
-  }
-  tourAfter(n === 0 ? TOUR_MODE_FIRST : TOUR_MODE_GAP, () => {
-    toggleMode();
-    tourModeCycle(n + 1);
-  });
-}
-
-/* Paced to be watched, at the same unhurried rate as the mode switch on the
-   step before it. Each beat needs long enough to register as its own event:
-   a word is picked out, then it is tapped and four sources come up, then one
-   of them opens. Run quickly the three of them read as a single flicker. */
-/* The long gap is between the two sources: Strong's opens, and it has to stay
-   open long enough to actually be read -- definition, derivation, how the King
-   James renders it, how often it occurs -- before Thayer's takes its place. At
-   under three seconds the reader saw it swap, not what it said. Next is there
-   throughout for anyone who has seen enough. */
-const TOUR_TAP_MARK = 1200, TOUR_TAP_OPEN = 4200,
-      TOUR_TAP_FOLD = 7600, TOUR_TAP_FOLD2 = 17800;
-
-/* Where the word has to sit, held as an absolute document position rather than
-   re-derived each time. Over six seconds several things move the page -- the
-   chapter's own scroll-to-top settling, the popup opening, a <details> being
-   toggled inside a scrollable card -- and any of them can carry the word off
-   screen. Computing the target once and re-asserting it at each beat is the
-   only version of this that stays put. */
-let tourWordTop = null;
-
-/* Which step owns the marks currently on screen. */
 let tourMarkStep = -1;
 function tourMark(el) { if (el) { el.classList.add('tour-tapped'); tourMarkStep = tourAt; } }
-
-function tourWordHold(smooth) {
-  const w = document.querySelector('.tour-tapped');
-  if (!w) return;
-  if (tourWordTop === null) {
-    /* Low on the screen on purpose: the popup fills the top and the card sits
-       under it, so the middle is the one place the word would be hidden by the
-       thing it just opened. */
-    tourWordTop = Math.max(0, scrollY + w.getBoundingClientRect().top - innerHeight * 0.84);
-  }
-  window.scrollTo({ top: tourWordTop, behavior: smooth ? 'smooth' : 'auto' });
-}
 
 /* The promises step, walked the same way the word step is: the tab is picked
    out and pressed, the verse comes up, meditate is pressed, and the meditations
@@ -6221,86 +4568,6 @@ function tourJournalDemo() {
   tourAfter(TOUR_JR_BACK, () => {
     if (typeof jrShowMain === 'function') jrShowMain();
     tourFocus(document.querySelector('.jr-panel'));
-  });
-}
-
-function tourWordDemo() {
-  if (currentTx !== 'mak') switchTranslation('mak');
-  if (readMode) toggleMode();                      // the words have to be tappable
-  const at = (typeof makIndexForRef === 'function') ? makIndexForRef('John 1') : -1;
-  if (at >= 0) loadChapter(at, true);
-
-  tourWordTop = null;                              // this run computes its own
-
-  /* Done in beats, because the beats are the point. A reader shown the finished
-     state -- a popup, already open, with a definition already unfolded -- has
-     not been shown anything happening. So: the word is found and marked where
-     it sits in the chapter; it is tapped and the four sources come up as a
-     list; Strong's opens; and then Thayer's, on the same word, so the reader
-     sees that the sources are different takes rather than one entry under four
-     names. */
-  tourAfter(TOUR_TAP_MARK, () => {
-    const units = [...document.querySelectorAll('#sectionsContainer .unit.clickable')];
-    if (!units.length) return;
-    const pick = units.find(u => /χάρι/.test(u.dataset.wordKey || '')) || units[0];
-    tourMark(pick);
-    tourWordHold(true);
-  });
-
-  tourAfter(TOUR_TAP_OPEN, () => {
-    const pick = document.querySelector('.tour-tapped');
-    if (!pick) return;
-    tourWordHold(false);                           // hold it against the reflow
-    pick.click();                                  // the reader's own gesture
-    const ov = document.getElementById('defOverlay');
-    if (ov) ov.classList.add('tour-shift');        // out from under the card
-  });
-
-  /* The entry rises in from 16px above, so measuring it the instant it opens
-     places the card 16px too high -- against the ring rather than clear of it.
-     Measured again once the animation has settled. */
-  tourAfter(TOUR_TAP_OPEN + 520, () => tourPlaceBelow('.def-card'));
-
-  tourAfter(TOUR_TAP_FOLD,  () => tourOpenSource(/strong/i));
-  tourAfter(TOUR_TAP_FOLD2, () => tourOpenSource(/thayer/i));
-}
-
-/* Opened by clicking its own summary rather than by setting .open, so it goes
-   through the same path a reader's tap does and the exclusive accordion behaves
-   as it would for them -- the previous source closes as this one opens, which
-   is the part that shows they are separate entries. */
-function tourOpenSource(re) {
-  const folds = [...document.querySelectorAll('#defCard details.def-fold > summary')];
-  const want = folds.find(s => re.test(s.textContent));
-  if (want && !want.parentElement.open) want.click();
-  tourWordHold(false);                             // the reflow moves the page
-}
-
-/* The Illumination's own bulb, demoed the same two-beat way as the Mak word
-   step above: the bulb is marked where it sits in the chapter, held on screen,
-   then tapped after a pause long enough to read as a deliberate gesture. The
-   step's `spot` targets the LIT block rather than the bulb itself -- same
-   reasoning as `spot: '.def-card'` on the word step -- so tourAfter's
-   re-resolve (it always re-runs tourSpot once the timed action fires) is what
-   actually rings it, once the block exists to ring. */
-const TOUR_IL_MARK = 1200, TOUR_IL_OPEN = 3400;
-function tourIllumDemo() {
-  if (currentTx !== 'illum') switchTranslation('illum');
-  const at = (typeof navIndexForRef === 'function') ? navIndexForRef('illum', 'John 15') : -1;
-  if (at >= 0) loadIllum(at);
-  tourWordTop = null;                              // this run computes its own
-
-  tourAfter(TOUR_IL_MARK, () => {
-    const bulb = document.querySelector('.illum-def-bulb');
-    if (!bulb) return;
-    tourMark(bulb);
-    tourWordHold(true);
-  });
-
-  tourAfter(TOUR_IL_OPEN, () => {
-    const bulb = document.querySelector('.tour-tapped');
-    if (bulb) { bulb.click(); bulb.classList.remove('tour-tapped'); }
-    tourWordHold(false);
   });
 }
 
@@ -6433,19 +4700,8 @@ function tourPlaceBelow(sel) {
   card.style.top = Math.max(12, Math.min(want, window.innerHeight - h - 14)) + 'px';
 }
 
-function tourClearModal() {
-  const ov = document.getElementById('defOverlay');
-  if (!ov) return;
-  /* tour-shift always comes off; the one step that wants it puts it back when
-     it opens the popup. The popup itself only closes if the step arriving is
-     not the step that owns it. */
-  ov.classList.remove('tour-shift');
-  if (!TOUR[tourAt] || TOUR[tourAt].spot !== '.def-card') ov.classList.remove('open');
-}
-
 function tourPaint() {
   const s = TOUR[tourAt];
-  tourClearModal();
   tourSpot(s.spot, s.show);
   setTimeout(() => {
     if (TOUR[tourAt] !== s) return;
@@ -6528,8 +4784,6 @@ function tourEnd() {
   tourClearTimers();
   document.getElementById('tour').classList.remove('on');
   document.getElementById('tourBackdrop').classList.remove('on');
-  const ov = document.getElementById('defOverlay');
-  if (ov) ov.classList.remove('open', 'tour-shift');
   document.querySelectorAll('.tour-tapped, .tour-focus')
     .forEach(e => e.classList.remove('tour-tapped', 'tour-focus'));
   tourMarkStep = -1;
@@ -6551,42 +4805,9 @@ function tourMaybeAutoStart() {
   if (!seen) setTimeout(tourStart, 900);
 }
 
-populateSelect();
-/* currentTx starts as 'mak' and switchTranslation('mak') is never called for
-   that starting state (it is already current), so the picker-vs-native-select
-   visibility set inside switchTranslation never runs for it -- set the same
-   starting state here once. */
-document.getElementById('chapterSelect').style.display = 'none';
-document.getElementById('chapterPickerBtn').style.display = '';
-migrateHighlightKeys();        // must run before any section is built
-migrateSectionKeys();          // likewise: bookmark/note keys are read at build time
 renderMoods();                 // restore any saved mood before the first verse
 loadVerse(anchorIdx());        // set up Promises (2 Corinthians 1:20) for when it is opened
-/* readMode is flipped by toggleMode(), which also repaints its own controls.
-   A landing sets the translation directly, so the controls are brought into
-   agreement here rather than left showing whatever the markup shipped with. */
-function syncModeUI() {
-  document.body.classList.toggle('read-mode', readMode);
-  document.getElementById('modeSwitch').classList.toggle('on', readMode);
-  document.getElementById('studyLabel').classList.toggle('active', !readMode);
-  document.getElementById('readLabel').classList.toggle('active', readMode);
-}
-
-/* The app opens somewhere different every visit -- Mak, the Illumination, or
-   the KJV, plus a chance of a hymn or a promise -- via the same draw the dice
-   button uses (randomizeSomewhere, below). Briefly replaced with a fixed
-   Romans-8 landing at Chris's request (see CHANGELOG 2026-09-11); reverted
-   back to the random landing per his follow-up ask. */
-
-/* The dice button, where "listen" (rendered, never wired) used to sit. Also
-   the app's own landing (called once at startup, below), so the surprise on
-   first open and the surprise on a later tap are the exact same draw.
-   Weighted the same way scripture used to win the old draw: most taps land
-   on a chapter, a hymn or a promise are where a reader wanders. A scripture
-   draw then picks uniformly across all three translations, including the
-   KJV -- the old pool left it out because landing on its synopsis page left
-   the reader without a loaded chapter; here a reader who dislikes the draw
-   just taps again. */
+/* The dice button still offers a surprise, independently of startup. */
 const RANDOM_POOL = [
   { dest: 'scripture', weight: 5 },
   { dest: 'hymn',      weight: 2 },
@@ -6613,17 +4834,8 @@ function randomizeSomewhere() {
     return;
   }
 
-  const tx = ['illum', 'mak', 'kjv'][Math.floor(Math.random() * 3)];
   sv('bible');
-  switchTranslation(tx);
-  if (tx === 'mak') {
-    loadChapter(Math.floor(Math.random() * CHAPTERS.length), true);   // skipHistory
-  } else {
-    const chapters = [];
-    navFor(tx).forEach((d, i) => { if (d.type === 'ch') chapters.push(i); });
-    loadIllum(chapters[Math.floor(Math.random() * chapters.length)]);
-  }
-  syncModeUI();
+  switchTranslation('jesus', JESUS[Math.floor(Math.random() * JESUS.length)].ref);
 }
 
 /* ================= Journal: calendar, reading plans, notes =================
@@ -6689,11 +4901,8 @@ function jrSpread(list, days) {
   return out;
 }
 
-/* Chapter indices for the named books, WITHIN a given translation's chapter
-   list. Every plan names the translation it reads from, because they do not
-   cover the same ground: the Mak translation is the New Testament only, while
-   the Illumination and the KJV carry all 66 books. A Psalms plan is therefore
-   impossible against Mak and ordinary against the Illumination. */
+/* Plans keep their original IDs and schedules. NT readings open in The
+   Jesus Bible. Psalms readings use the KJV. */
 function jrIdxOfBooks(chapters, names) {
   const set = new Set(names), out = [];
   for (let i = 0; i < chapters.length; i++) {
@@ -6704,7 +4913,6 @@ function jrIdxOfBooks(chapters, names) {
 }
 
 function jrChapters(tx) {
-  if (tx === 'mak') return typeof CHAPTERS !== 'undefined' ? CHAPTERS : [];
   const c = typeof CORPUS !== 'undefined' ? CORPUS[tx] : null;
   return (c && c.chapters) || [];
 }
@@ -6715,28 +4923,25 @@ function jrRefOf(tx, ci) {
 
 let JR_PLANS = [];
 function jrBuildPlans() {
-  const nt = CHAPTERS.map((c, i) => i);
-  const gospels = jrIdxOfBooks(CHAPTERS, ['Matthew', 'Mark', 'Luke', 'John']);
-  const paul = jrIdxOfBooks(CHAPTERS, ['Romans', '1 Corinthians', '2 Corinthians',
+  const nt = JESUS.map((c, i) => i);
+  const gospels = jrIdxOfBooks(JESUS, ['Matthew', 'Mark', 'Luke', 'John']);
+  const paul = jrIdxOfBooks(JESUS, ['Romans', '1 Corinthians', '2 Corinthians',
     'Galatians', 'Ephesians', 'Philippians', 'Colossians', '1 Thessalonians',
     '2 Thessalonians', '1 Timothy', '2 Timothy', 'Titus', 'Philemon']);
 
   JR_PLANS = [
     { id: 'none',    name: 'No plan',                   tx: null,  days: 0,   sched: null },
-    { id: 'year',    name: 'New Testament in a year',   tx: 'mak', days: 365, sched: jrSpread(nt, 365) },
-    { id: 'ninety',  name: 'New Testament in 90 days',  tx: 'mak', days: 90,  sched: jrSpread(nt, 90) },
-    { id: 'gospels', name: 'The Gospels in 30 days',    tx: 'mak', days: 30,  sched: jrSpread(gospels, 30) },
-    { id: 'paul',    name: "Paul's letters in 60 days", tx: 'mak', days: 60,  sched: jrSpread(paul, 60) }
+    { id: 'year',    name: 'New Testament in a year',   tx: 'jesus', days: 365, sched: jrSpread(nt, 365) },
+    { id: 'ninety',  name: 'New Testament in 90 days',  tx: 'jesus', days: 90,  sched: jrSpread(nt, 90) },
+    { id: 'gospels', name: 'The Gospels in 30 days',    tx: 'jesus', days: 30,  sched: jrSpread(gospels, 30) },
+    { id: 'paul',    name: "Paul's letters in 60 days", tx: 'jesus', days: 60,  sched: jrSpread(paul, 60) }
   ];
 
-  /* The Psalms, read in the Illumination. Guarded rather than assumed: if that
-     data file is ever absent the rest of the Journal must still work, so the
-     plans are appended only when the Psalms are actually found. */
-  const psalms = jrIdxOfBooks(jrChapters('illum'), ['Psalms', 'Psalm']);
+  const psalms = jrIdxOfBooks(jrChapters('kjv'), ['Psalms', 'Psalm']);
   if (psalms.length) {
     JR_PLANS.push(
-      { id: 'psalmday', name: 'A psalm a day',        tx: 'illum', days: psalms.length, sched: jrSpread(psalms, psalms.length) },
-      { id: 'psalms30', name: 'The Psalms in 30 days', tx: 'illum', days: 30,           sched: jrSpread(psalms, 30) }
+      { id: 'psalmday', name: 'A psalm a day',        tx: 'kjv', days: psalms.length, sched: jrSpread(psalms, psalms.length) },
+      { id: 'psalms30', name: 'The Psalms in 30 days', tx: 'kjv', days: 30,           sched: jrSpread(psalms, 30) }
     );
   }
 }
@@ -7024,28 +5229,13 @@ function jrShowMain() {
     document.getElementById('jrMain').style.display = '';
   }
 }
-/* Open one chapter of a plan's reading.
+/* Resolve a plan's chapter to its reader destination by reference. */
 
-   A reading is (translation, chapter index), and the two translations are
-   opened by different functions. Mak takes an index straight into CHAPTERS.
-   The Illumination and KJV go through loadIllum, which does NOT take a chapter
-   index -- it takes a position in that translation's NAVIGATION list, and the
-   KJV's nav interleaves a synopsis entry before each book. Psalms 1 is
-   chapter 478 but nav position 497, so passing the chapter index would quietly
-   open the wrong text. The nav is searched for the entry that owns the chapter
-   instead of the offset being computed, so added or removed synopses cannot
-   break it.
-
-   Switch translation first in either case: the reader may have been anywhere,
-   and loading into a pane that is not on screen renders nothing. */
 function jrOpen(tx, ci) {
-  if (typeof switchTranslation === 'function') switchTranslation(tx);
+  const ref = jrRefOf(tx, ci);
+  if (!ref) return;
   sv('bible');
-  if (tx === 'mak') { loadChapter(ci); return; }
-  const nav = navFor(tx);
-  for (let i = 0; i < nav.length; i++) {
-    if (nav[i].type === 'ch' && nav[i].ci === ci) { loadIllum(i); return; }
-  }
+  switchTranslation(tx, ref);
 }
 
 /* Debounced autosave. Writing on every keystroke would serialise the whole
@@ -7118,12 +5308,8 @@ function jrSetPlan() {
 }
 
 function jrInit() {
-  if (typeof CHAPTERS === 'undefined' || !CHAPTERS.length) return;
   jrBuildPlans();
   const cfg = jrCfg();
-  /* A stored plan can outlive its data -- the Psalms plans exist only while the
-     Illumination is loaded. Fall back rather than leaving the select showing a
-     plan that silently schedules nothing. */
   if (!JR_PLANS.some(p => p.id === cfg.id)) cfg.id = 'none';
   document.getElementById('jrPlan').innerHTML =
     JR_PLANS.map(p => '<option value="' + p.id + '"' +
@@ -7397,7 +5583,7 @@ function msLabelFor(store, rec) {
       return { title: ilEsc(rec.ref || ''),
                sub: (Array.isArray(rec.list) ? rec.list.length + ' written' : '') };
     case 'history':
-      return { title: ilEsc(rec.ref || ''), sub: '' };
+      return { title: ilEsc(rec.ref || '') + txBadge(rec.tx), sub: '' };
     case 'moods':
       return { title: ilEsc(String(rec)), sub: '' };
     default:
@@ -7563,21 +5749,7 @@ function msInit() {
     .catch(() => {});
 }
 
-/* ================= Options =================
-   Night mode, reading size, reading font, and what this project is.
-
-   PALETTE IS NOT EDITED. PROJECT.md is explicit that the 36 colours must never
-   be reordered, resaturated or shortened -- adjacent ones are deliberately
-   distinct, and that distinctness is what lets a reader match an English word
-   to the Greek beneath it. But they were chosen to sit on white ("muted,
-   desaturated, mid-dark, legible on white at 0.85em") and on a dark page
-   #1a6fa8 is very nearly invisible.
-
-   So the night variant is DERIVED rather than authored: each colour is taken to
-   HSL and its LIGHTNESS raised, with hue and saturation untouched. Hue is what
-   makes two adjacent entries tell apart, and hue does not move -- so the array's
-   ordering, length and mutual distinctness all survive by construction, and
-   there is still exactly one source of truth for the colours. */
+/* ================= Options ================= */
 
 const OPT_STORE = 'settings';
 const OPT_SIZES = [['s','Small',0.92], ['m','Normal',1], ['l','Large',1.14], ['xl','Larger',1.3]];
@@ -7766,8 +5938,7 @@ function optBody(id) {
     return '<div class="opt-sample" id="optSample">For the whole law is brought to its fullness in one sentence.</div>' +
            '<div class="opt-row"><span class="opt-lab">Size</span><span class="opt-seg" id="optSize"></span></div>' +
            '<div class="opt-row"><span class="opt-lab">Font</span><span class="opt-seg" id="optFont"></span></div>' +
-           '<p class="opt-note">Applies to the scripture, the hymns and the devotional &mdash; not to the ' +
-           'navigation or the Greek tags, which stay legible at their own size.</p>';
+           '<p class="opt-note">Applies to scripture, hymns and the devotional.</p>';
   }
   if (id === 'sources') return optSourcesHtml();
   return optAboutHtml();
@@ -7796,31 +5967,11 @@ function optFacts(rows) {
 
 function optAboutHtml() {
   return '<div class="opt-about">' +
-    '<p><b>Every Promise</b> is a Bible you can actually read, with the original Greek ' +
-    'one tap away. Most Bibles make you choose: either the wording is easy to follow and ' +
-    'some of the richness of the original goes, or it is strictly literal and very hard ' +
-    'to read. This one does not choose.</p>' +
-
-    '<p>That is two jobs, and both are required. It has to be <b>easy to read</b> &mdash; ' +
-    'can you follow it without stopping? And every English word in the interlinear has to ' +
-    '<b>honestly describe the Greek word beneath it</b>. A beautiful sentence with the ' +
-    'wrong word under it is a broken product, not a stylistic quibble.</p>' +
-
-    '<p>What that means in practice: tap any word in the interlinear and four sources open ' +
-    'on <i>that</i> word &mdash; Strong&rsquo;s, Thayer&rsquo;s, Abbott-Smith, and a word ' +
-    'picture in plain English saying what the word is getting at. Not the verse, not ' +
-    'something near it. The word you touched.</p>' +
-
+    '<p><b>The Jesus Bible</b> retells the New Testament in the first person, with Jesus as narrator. It is a devotional adaptation of the King James Version.</p>' +
+    '<p>Tap a New Testament verse number to compare the wording in the other Bible. In the King James Version, open a topic heading to see the passage in context.</p>' +
     optFacts([
-      ['Whole Bible', optCount(() => ILLUMINATION.length) + ' chapters, all ' +
-                      optCount(() => ILLUMINATION_BOOKS.length) + ' books, retold thought by thought'],
-      ['Interlinear', optCount(() => CHAPTERS.length) + ' chapters &mdash; the New Testament, ' +
-                      'word for word from the Greek'],
-      ['King James', 'The Authorized Version of 1769, unedited'],
-      ['Grace Commentary', optCount(() => Object.keys(COMMENTARY).length) +
-                      ' notes &mdash; tap a word in the Mak, and where one exists a ' +
-                      '&ldquo;grace commentary&rdquo; tab appears alongside the lexicons; ' +
-                      'tap that tab to open it'],
+      ['The Jesus Bible', JESUS_BOOKS.length + ' books, ' + JESUS.length + ' chapters'],
+      ['King James Version', KJV_BOOKS.length + ' books, ' + KJV.length + ' chapters'],
       ['Promises', optCount(() => PROMISES.length) + ' verses, fifteen meditations written on each'],
       ['Hymnal', optCount(() => hyAll().length) + ' hymns, whole texts rather than the two or ' +
                       'three verses that usually survive'],
@@ -7828,34 +5979,9 @@ function optAboutHtml() {
       ['Your own books', 'Add any EPUB and mark it exactly the way you mark the Bible']
     ]) +
 
-    '<p>One search covers all three translations, the book synopses and the devotional at ' +
-    'once, and every result says which source it came from.</p>' +
-
-    '<h3>Everything here is open source</h3>' +
-    '<p>Not part of it &mdash; <b>all</b> of it. The app you are reading this in. Both ' +
-    'translations. The Greek, the morphology and both lexicons. The Grace Commentary. The ' +
-    'hymnal. The promises and the meditations. The tools that assembled every one of those ' +
-    'files. And the whole commit history, which records every correction ever made to the ' +
-    'text and the reason it was made.</p>' +
-    '<p>Anyone can read it, copy it, check it, correct it, or build something else out ' +
-    'of it. Nothing is held back and nothing is hidden behind an account.</p>' +
-    '<p>Two licences, because the two halves are different things. The <b>code</b> is ' +
-    'MIT &mdash; do what you like with it. The <b>translation and data</b> are CC BY-SA 4.0: ' +
-    'free to share and adapt, with attribution, and anything built on it stays as free. ' +
-    'That is required rather than chosen, since the Greek morphology it rests on carries ' +
-    'ShareAlike itself.</p>' +
-    '<h3>How it was made</h3>' +
-    '<p>The Mak Translation, the Illumination, the Grace Commentary and The Thirteenth ' +
-    'Disciple were written by the project team working with the <b>latest LLMs</b>, ' +
-    'against the SBLGNT, MorphGNT, Strong&rsquo;s, Thayer&rsquo;s and ' +
-    'Abbott-Smith. The work spans many sessions and successive model versions, and as those ' +
-    'models improve the text can be revised again &mdash; the checks that protect the Greek ' +
-    'are automated and re-runnable.</p>' +
-    '<p>Being open is the point rather than a gesture. A translation that asks you to ' +
-    'trust it should let you check it, and the Greek here is verified against its source ' +
-    'mechanically &mdash; word counts compared book by book &mdash; rather than asserted. ' +
-    'You do not have to take that on faith either; the check is in the repository with ' +
-    'everything else.</p>' +
+    '<p>Search both Bibles, the book outlines and The Thirteenth Disciple together.</p>' +
+    '<h3>About the project</h3>' +
+    '<p>The project team used AI tools to help prepare The Jesus Bible and The Thirteenth Disciple. The code, manuscripts and revision history are available in the project repository.</p>' +
     '<p><a href="https://github.com/EveryPromiseBible/Every-Promise-Bible" target="_blank" ' +
     'rel="noopener">github.com/EveryPromiseBible/Every-Promise-Bible</a></p>' +
 
@@ -7875,23 +6001,12 @@ function optAboutHtml() {
 
 function optSourcesHtml() {
   const rows = [
-    ['Greek text', 'SBLGNT, ed. Michael W. Holmes', 'CC BY 4.0'],
-    ['Morphology', 'MorphGNT SBLGNT', 'CC BY-SA 3.0'],
-    ['Lexicon', 'Strong&rsquo;s / Thayer&rsquo;s', 'Public domain'],
-    ['Lexicon', 'Abbott-Smith, <i>Manual Greek Lexicon</i>', 'Public domain'],
+    ['The Jesus Bible', 'First-person adaptation of the King James New Testament', 'Every Promise'],
     ['Hymns', 'The Christian Hymn Book, Cincinnati 1870', 'Public domain'],
     ['King James', 'Authorized Version, 1769', 'Public domain'],
-    ['Translation', 'The Mak Translation and the Illumination', 'CC BY-SA 4.0'],
-    ['Commentary', 'The Grace Commentary', 'CC BY-SA 4.0']
+    ['Devotional', 'The Thirteenth Disciple', 'Every Promise']
   ];
   return '<div class="opt-about">' +
-         '<p>This is built on freely licensed scholarly work.</p>' +
-         '<div class="opt-facts">' +
-         '<b>Credit</b><span>The Grace Commentary was developed with personal sermon notes ' +
-         'and writings from Martin Luther, Charles Spurgeon, George M&uuml;ller, Joseph ' +
-         'Prince, Martyn Lloyd-Jones, John Bunyan and John Newton. Every note is original ' +
-         'writing; none of their wording is quoted.</span>' +
-         '</div>' +
          '<div class="opt-facts">' +
          rows.map(r => '<b>' + r[0] + '</b><span>' + r[1] + ' &mdash; ' + r[2] + '</span>').join('') +
          '</div>' +
@@ -8188,7 +6303,7 @@ booksRender();                 /* the reader's own shelf, if they have one */
 installInit();                  /* hide the badges if it is already installed */
 updatesBadgeRefresh();          /* the bell's unread dot */
 analyticsConsentInit();         /* loads Clarity only if already consented */
-randomizeSomewhere();           /* land somewhere different every visit -- same draw as the dice button */
+openBibleHome();
 jrInit();
 msInit();
 if (window.innerWidth > 1000) document.getElementById('library').classList.add('open');

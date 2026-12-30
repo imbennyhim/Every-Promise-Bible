@@ -2,27 +2,21 @@
 
 ## What this is
 
-The KJV text of the books Wuest covered (see `Weust/STATUS.md`), recast so that
-Jesus is narrating His own gospel and His own letters in the first person —
-the same idea as Elmer Towns' *The Bible by Jesus*, but built the opposite way:
-Towns freely paraphrases; this keeps the actual KJV wording and shifts only
-what person/voice requires. **No text of Towns' book is reproduced or
-paraphrased anywhere here** — his chapters were read only to understand the
-technique (how he decides what stays third-person and what becomes "I"),
-exactly as the Weust files are informed by Wuest's word selection without
-quoting his prose.
+The Jesus Bible is a devotional adaptation of the KJV in which Jesus narrates in the first person.
+The local draft covers Matthew through Revelation, with 27 books, 260 chapters and 7,957 verses.
+The manuscripts and the web reader share the verse order and references of `data/kjv.js`.
+Each book file is a JSON list of objects with `label` and `text` fields.
 
-Each file is `[{ "label": "Book C:V", "text": "..." }, ...]`, one entry per
-verse, full coverage of the book — this is a retext of the whole book, not a
-commentary on selected verses.
+The local review on 2026-12-30 checked all verse labels and compared selected passages in every book
+with the narrative choices in Elmer Towns and Lee Fredrickson’s *The Bible by Jesus*. The EPUB
+groups verses into paragraphs. Word overlap helped locate passages for review. Exact verse boundaries,
+who is speaking, and the wording of quotations were evaluated against the KJV. This is an editorial
+draft. The comparison does not certify every interpretive choice.
 
-**Status: the 16 books Kenneth Wuest covered are complete.** All 16 are drafted, verified against
-`KJV.json`, wired into `data/jesus.js`, live-tested, and audited against Towns. Past that scope,
-the user has asked to extend the project book by book into the rest of the New Testament,
-starting with 1 Corinthians — same process, same rules, each new book gets its own "Epistle
-rules" section below same as the original 16. See the Progress table below.
+The history below records earlier decisions. The current review and integration notes take precedence
+where an older entry describes partial coverage or a previous revision.
 
-## The rules (apply to every remaining book)
+## Gospel narration rules
 
 1. **Narrator's "he/him/his/[Name]" for Jesus becomes "I/me/my."** Verb
    conjugation follows: `saith`→`say`, `hath`→`have`, `doth`→`do`, `is`→`am`,
@@ -62,40 +56,55 @@ rules" section below same as the original 16. See the Progress table below.
    as the title** rather than merged to "I" — these are instructions for
    what someone else should go say, not Jesus's own narration.
 
-## Progress
+## New Testament review · 2026-12-30
 
-| Book | Verses | Status |
+| Book | Verses | Review |
 |---|---:|---|
-| Mark | 678 | done |
-| Romans | 433 | done |
-| Galatians | 149 | done |
-| Ephesians | 155 | done |
-| Philippians | 104 | done |
-| Colossians | 95 | done |
-| Titus | 46 | done |
-| Hebrews | 303 | done |
-| 1 Timothy | 113 | done |
-| 2 Timothy | 83 | done |
-| 1 Peter | 105 | done |
-| 2 Peter | 61 | done |
-| 1 John | 105 | done |
-| 2 John | 13 | done |
-| 3 John | 14 | done |
-| Jude | 25 | done |
-| 1 Corinthians | 437 | done |
-| 2 Corinthians | 257 | done |
-| Acts | 1007 | done |
-| 1 Thessalonians | 89 | done |
-| 2 Thessalonians | 47 | done |
-| James | 108 | done |
-| Philemon | 25 | done |
-| Revelation | 404 | done |
+| Matthew | 1,071 | New draft |
+| Mark | 678 | 4 revisions |
+| Luke | 1,151 | New draft |
+| John | 879 | New draft |
+| Acts | 1,007 | 54 revisions |
+| Romans | 433 | Retained |
+| 1 Corinthians | 437 | Retained |
+| 2 Corinthians | 257 | Retained |
+| Galatians | 149 | Retained |
+| Ephesians | 155 | Retained |
+| Philippians | 104 | Retained |
+| Colossians | 95 | Retained |
+| 1 Thessalonians | 89 | Retained |
+| 2 Thessalonians | 47 | Retained |
+| 1 Timothy | 113 | 2 revisions |
+| 2 Timothy | 83 | 1 revision |
+| Titus | 46 | Retained |
+| Philemon | 25 | 1 revision |
+| Hebrews | 303 | Retained |
+| James | 108 | 1 revision |
+| 1 Peter | 105 | Retained |
+| 2 Peter | 61 | Retained |
+| 1 John | 105 | Retained |
+| 2 John | 13 | Retained |
+| 3 John | 14 | Retained |
+| Jude | 25 | Retained |
+| Revelation | 404 | Retained |
 
-**All 16 books Wuest covered are done.** 1 Corinthians, 2 Corinthians, and Acts are the first books
-added beyond that original scope, at the user's request, covering the rest of the New Testament book
-by book. Acts is the longest book in the project and the first non-epistle extension — see "Narrative
-rules (Acts)" below for how its genre (third-person historical narrative, not first-person epistles)
-required a new distinction the epistle rules never needed.
+- **Matthew, Luke and John** add 3,101 verses. Narration follows the Mark convention. The angels,
+  the disciples, the Father and other quoted speakers retain their words. Luke 1:1–4 is framed as
+  Luke’s dedication. John 17 preserves the prayer after the narrative introduction. Chapter
+  sections follow the existing Illumination boundaries and titles, with KJV verses inside.
+- **Mark** includes Jesus among the travelers in 1:21 and 9:9. In 2:15 the KJV’s “his house”
+  avoids assigning the house to Jesus. Compare Luke 5:29. At 10:47 only the narrator’s reference
+  changes. Bartimaeus still calls Jesus by name.
+- **Acts** corrects 1:4 and 53 travel verses. In 16:10, 20:5–15, 21:1–18 and the voyage in
+  chapters 27–28, the writer’s “we” can include Paul, the writer and fellow travelers.
+  Jesus narrates their journey in the third person. A speaker inside the story still uses
+  the first person, including the girl in 16:17 and Paul in the storm. This supersedes the
+  earlier travel decisions in the Acts history.
+- **1 Timothy 1:12–13, 2 Timothy 2:4 and James 1:5** clarify speaker and verb agreement.
+  **Philemon 1:18** identifies Onesimus and Paul separately and retains the conditional debt.
+  The unused Titus and Philemon introductions were brought into agreement with their texts.
+
+## Earlier editorial decisions
 
 ## Epistle rules (1 & 2 Thessalonians) — the first genuinely co-authored letters, and the Corinthians "narrow to one" lesson confirmed for a real trio
 
@@ -1564,52 +1573,13 @@ directly), but the side-by-side KJV comparison caught two real issues:
    Father's grace" for consistency; re-verified against `KJV.json` (1007/1007 verses, all 28 chapters
    still match) and re-tested live (2,378 loads, zero errors).
 
-## Verification run on Mark
+## Current reader integration
 
-- 678/678 verses present, chapter-by-chapter counts match `KJV.json` exactly.
-- Every surviving instance of the name "Jesus" (6 total) and of third-person
-  "himself" (11 total) in the output was checked and is another speaker's
-  words about Him, not a missed narrator reference.
+The local reader opens The Jesus Bible at Matthew 1. It has its own library card and saved
+marks. Tapping a New Testament verse number switches between the two Bibles. The KJV still
+covers all 66 books and opens the matching topic when one is available. The Jesus Bible
+uses the manuscript section headings. The book introductions remain in JESUS_INTROS.
 
-## Site integration — no longer its own translation; a KJV overlay instead
-
-Originally shipped as **"The Jesus Bible,"** a fourth translation card (tx.04)
-alongside Mak/Illumination/KJV. The user asked to remove that card and fold
-its content into the KJV reader instead, reached by the small dot beside the
-chapter title (`#kjvJesusDot`, `toggleKjvJesus()`) that was previously an
-unused stand-in for the study/read switch on the KJV (see the shelved
-Expositor's Translation notes below — that dot's old wiring to `toggleMode`/
-`expMode` has been removed; it is fully independent now).
-
-The dot appears only on a KJV chapter the Jesus Bible also covers (checked
-per chapter via `jesusChapterForRef(ref)` against `JESUS`, called from
-`loadIllum` — `updateKjvJesusDot`). Toggling it on swaps which verse text
-`buildKjvSynopsisChapter` slices into the Synopsis outline-fold navigation:
-the Jesus Bible's chapter (flattened across its own headed sections, which
-this function ignores) instead of the plain KJV's. The outline's own
-headings (Roman numeral / letter / number, from `ILLUMINATION_INTROS`'s
-SYNOPSIS field) are unaffected either way — only the wording inside each
-fold changes. Falls back to plain KJV wherever no Jesus Bible chapter exists
-for that reference, whatever the toggle's state.
-
-`data/jesus.js` (`JESUS_BOOKS`, `JESUS`, `JESUS_INTROS`) is untouched by this
-change — only how a reader reaches it. `JESUS_INTROS` (the short per-book
-intros in Jesus's own voice, e.g. *"I sent Mark..."*) is no longer rendered
-anywhere: it had lived on the Jesus Bible's own per-book page, which no
-longer exists now that Jesus isn't a `currentTx` value. Left as valid,
-unused data rather than deleted, in case it gets a new home later; not
-resurrected here since it wasn't part of what was asked. `CORPUS.jesus`,
-`isVerseTx`'s jesus branch, and every `currentTx === 'jesus'` conditional
-across `switchTranslation`/`illumLabel`/`navPickerBooks` were removed as
-dead code once the card went away.
-
-Coverage is still partial by design (3 of 66 books): the "jump to this verse
-in another translation" popup, search indexing, and reading-plan generation
-remain untouched.
-
-Each Jesus Bible chapter is still broken into headed sections in its own
-data (reusing the Illumination's own section headings and verse-range
-boundaries for Mark, Romans, and Galatians) — that structure just isn't what
-renders when viewed through the KJV dot, since `buildKjvSynopsisChapter`
-always imposes its own outline-based grouping regardless of the input
-chapter's own sections.
+Run `python -B tools/check_jesus.py` from the site root to verify book order, chapter coverage,
+section contents, verse references, and agreement between the manuscripts and the reader.
+The private comparison materials are outside the publishing repository.

@@ -36,7 +36,7 @@
  * or when you want a clean slate.
  */
 
-const CACHE_VERSION = 'every-promise-v7';
+const CACHE_VERSION = 'every-promise-v8';
 
 /* Cheapest reliable "is this a different file?" signal the host gives us.
  * GitHub Pages sends a strong ETag, so that is the usual answer; the other two
@@ -58,14 +58,18 @@ function announceUpdate(url) {
     .then(cs => cs.forEach(c => c.postMessage({ type: 'content-updated', url })));
 }
 
-/* The shell only. data/*.js is deliberately NOT precached: those files total
- * ~15 MB raw (Thayer's alone is ~5 MB), and precaching them would make the very
- * first visit slower than it is today. index.html loads most via <script src>,
- * and Thayer's is fetched on first word tap; either way they land in the cache
- * through the runtime path below -- same download, just not duplicated up front. */
+/* Cache the active reader scripts at install too. On a first visit they
+ * finish loading before this worker controls the page. */
+const READER = [
+  '/data/jesus.js?nt=27',
+  '/data/kjv.js',
+  '/data/kjv-intros.js',
+  '/data/devotional.js',
+  '/data/promises.js',
+  '/data/hymns.js',
+  '/data/quotes.js'
+];
 const SHELL = [
-  '/',
-  '/index.html',
   '/manifest.json',
   '/fonts/fonts.css',
   '/icons/icon-192.png',
@@ -78,6 +82,11 @@ const SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
+      .then(async cache => {
+        // A new shell and its scripts need to be usable together offline.
+        await cache.addAll(['/', '/index.html', ...READER]);
+        return cache;
+      })
       /* addAll is atomic -- one 404 fails the whole install and leaves the old
        * worker in place. Add individually so a single missing icon cannot
        * block the install outright. */
@@ -94,7 +103,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(k => k !== CACHE_VERSION).map(k => caches.delete(k))
+        keys.filter(k => k.startsWith('every-promise-') && k !== CACHE_VERSION).map(k => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
