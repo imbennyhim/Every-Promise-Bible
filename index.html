@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every Promise</title>
-<meta name="description" content="Read The Jesus Bible, a first-person retelling of the New Testament, alongside the King James Version and The Thirteenth Disciple.">
+<meta name="description" content="Read The Jesus Bible, a first-person retelling of the New Testament, Psalms and Proverbs, alongside the King James Version and The Thirteenth Disciple.">
 
 <!-- installable web app: manifest, icons, and the iOS-only equivalents -->
 <link rel="manifest" href="manifest.json">
@@ -1588,6 +1588,9 @@ main .actions,.qt-actions{justify-content:center}
 .reading-actions button:not(.choose-ref){min-width:44px;min-height:44px}
 body.focus :is(.reading-actions,.reader-source){display:none!important}
 .reading-paragraph{margin:0}
+.picker-group{padding:16px 12px 5px;font:600 13px var(--sans);color:var(--sword)}
+.picker-group:first-child{padding-top:5px}
+.psalm-title{display:block;font-size:.84em;font-style:italic;line-height:1.35;color:var(--gray);margin-bottom:.5em}
 .verse-start{white-space:nowrap}
 html [data-tx=jesus] .illum-ref{position:relative}
 html [data-tx=jesus] .illum-ref:after{content:"";position:absolute;inset:-5px -3px}
@@ -1731,7 +1734,7 @@ html .chapter-head-row{flex-direction:column}
 <button class="jump" onclick="sv('promises')"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.8 13C-2 6 7 0 12 7c5-7 14-1 8.2 6Z"/></svg><span>How are you feeling today?<small>Find a promise for your mood</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 <button class="jump" onclick="randomizeSomewhere()"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q5 0 5 5v10q0 5-5 5H7q-5 0-5-5V7q0-5 5-5ZM7 7h.1M7 17h.1M12 12h.1M17 7h.1M17 17h.1"/></svg><span>Surprise me<small></small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </div></div></section>
-<section class="view" id="view-shelf"><div class="library-page"><div class="eyebrow">Every Promise</div><h1>Library</h1><button class="jump" onclick="selectBook('jesus')"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V5q0-2 2-2h12v18H7q-4-2 0-4h12M10 8h5M12.5 6v7"/></svg><span>The Jesus Bible<small>New Testament</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="jump" onclick="selectBook('kjv')"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14"/></svg><span>King James Version<small>Old and New Testaments</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="jump" onclick="selectBook('dev')"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span>The Thirteenth Disciple<small>31 daily readings</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="jump" onclick="sv('hymns')"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V6l11-3v11M9 16q-4-3-6 1t5 2q1-1 1-3M20 14q-4-3-6 1t5 2q1-1 1-3"/></svg><span>Hymns<small></small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="jump" onclick="sv('quotes')"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7v8l-5 5H3l3-6H3Zm11 0h7v8l-5 5h-2l3-6h-3Z"/></svg><span>Quotes<small></small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="jump" onclick="showBooks()"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16M7 4v16M11 6v14M15 4l6 15"/></svg><span>My books<small>Read or add an EPUB</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></section><main>
+<section class="view" id="view-shelf"><div class="library-page"><div class="eyebrow">Every Promise</div><h1>Library</h1><button class="jump" onclick="selectBook('jesus')"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V5q0-2 2-2h12v18H7q-4-2 0-4h12M10 8h5M12.5 6v7"/></svg><span>The Jesus Bible<small>New Testament, Psalms and Proverbs</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="jump" onclick="selectBook('kjv')"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14"/></svg><span>King James Version<small>Old and New Testaments</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="jump" onclick="selectBook('dev')"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span>The Thirteenth Disciple<small>31 daily readings</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="jump" onclick="sv('hymns')"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V6l11-3v11M9 16q-4-3-6 1t5 2q1-1 1-3M20 14q-4-3-6 1t5 2q1-1 1-3"/></svg><span>Hymns<small></small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="jump" onclick="sv('quotes')"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7v8l-5 5H3l3-6H3Zm11 0h7v8l-5 5h-2l3-6h-3Z"/></svg><span>Quotes<small></small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="jump" onclick="showBooks()"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16M7 4v16M11 6v14M15 4l6 15"/></svg><span>My books<small>Read or add an EPUB</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></section><main>
   <section class="view active" id="view-promises">
     <div class="promise-head">
       <div class="kicker"><span class="dot"></span><span id="kickerLabel">Verse of the day</span></div>
@@ -1795,7 +1798,7 @@ html .chapter-head-row{flex-direction:column}
           <div class="lib-grid lib-grid-tx">
             <button class="lib-card" id="txcard-jesus" onclick="switchTranslation('jesus')">
               <span class="lswatch" style="display:block;background:var(--orange)"></span>
-              <span class="lcode" style="display:block">New Testament</span><span class="lname">The Jesus Bible</span>
+              <span class="lcode" style="display:block">New Testament, Psalms and Proverbs</span><span class="lname">The Jesus Bible</span>
             </button>
             <button class="lib-card" id="txcard-kjv" onclick="switchTranslation('kjv')">
               <span class="lswatch" style="display:block;background:#1a6fa8"></span>
@@ -2128,7 +2131,7 @@ html .chapter-head-row{flex-direction:column}
     <div class="def-source-block">
       <div class="upd-head">
         <h2>What's Changed</h2>
-        <p>Reader updates and earlier changes to the translations and commentary.</p>
+        <p>See what’s new and tell us what you think.</p>
       </div>
       <div class="upd-list" id="updatesList"></div>
     </div>
@@ -2136,7 +2139,7 @@ html .chapter-head-row{flex-direction:column}
 </div>
 
 
-<script src="data/jesus.js?nt=27"></script>
+<script src="data/jesus.js?books=29"></script>
 <script src="data/kjv.js"></script>
 <script src="data/kjv-intros.js"></script>
 <script src="data/devotional.js"></script>
@@ -2164,6 +2167,27 @@ const REACTIONS_API = 'https://quiet-meadow-1fde.everypromiseapp.workers.dev';
    why we chose it -- newest first. Kept short and hand-picked; this is not
    generated from commit history, so add to it deliberately. */
 const SITE_UPDATES = [
+  {
+    id: 'jesus-bible-psalms-proverbs-2026-12-30',
+    date: 'December 30, 2026',
+    kind: 'feature',
+    ref: 'Psalms and Proverbs in The Jesus Bible',
+    why: 'Tap the chapter title to find all 150 Psalms and 31 chapters of Proverbs. In Psalm 23, hear the Shepherd speak to you. In Psalm 51, hear David ask for mercy. Tap any verse number to compare this devotional retelling with the King James Version.'
+  },
+  {
+    id: 'reading-page-2026-12-30',
+    date: 'December 30, 2026',
+    kind: 'feature',
+    ref: 'A new reading page',
+    why: 'Verses now flow together in paragraphs. Swipe left or right to change chapters. Tap Aa to change the font or size. Tap the four corners beside Aa to hide the controls as you read. On Home, you can pick up your last chapter or meditate on today’s promise. Your journal and reading plans are in My Stuff.'
+  },
+  {
+    id: 'search-share-offline-2026-12-30',
+    date: 'December 30, 2026',
+    kind: 'feature',
+    ref: 'Find a verse and share a promise',
+    why: 'Try searching for John 3:16 or Psalm 23. In Promises, tap Share to send the verse with a link that opens the same promise. Your private meditations stay on your device. Once the Bible has finished downloading, you can keep reading offline.'
+  },
   {
     id: 'jesus-bible-nt-2026-12-30',
     date: 'December 30, 2026',
@@ -3292,6 +3316,7 @@ const CORPUS = {
   jesus: { books: JESUS_BOOKS, chapters: JESUS, intros: null, label: 'The Jesus Bible' },
   kjv: { books: KJV_BOOKS, chapters: KJV, intros: KJV_INTROS, label: 'King James Version' }
 };
+const sharedBooks = new Set(JESUS_BOOKS.map(b => b.name));
 const NAV_CACHE = {};
 function isVerseTx(tx) { return tx === 'jesus' || tx === 'kjv'; }
 function corpus() { return CORPUS[currentTx]; }
@@ -3333,7 +3358,7 @@ function populateIllumSelect() {
   let out = '';
   let current = null;
   ILLUM_NAV.forEach((d, i) => {
-    if (testamentOf(d.book) !== illumTestament) return;
+    if (currentTx === 'kjv' && testamentOf(d.book) !== illumTestament) return;
     if (d.book !== current) {
       if (current !== null) out += '</optgroup>';
       out += '<optgroup label="' + ilEsc(d.book) + '">';
@@ -3466,17 +3491,23 @@ function renderIllumVerseP(v, si, vi, ch, book) {
   const other = currentTx === 'jesus' ? 'kjv' : 'jesus';
   const continuous = currentTx === 'jesus';
   const label = continuous ? v[0].split(':')[1] : v[0];
-  const ref = testamentOf(book) === 'NT'
+  const ref = sharedBooks.has(book)
     ? '<button class="illum-ref" title="Open in ' + CORPUS[other].label +
       '" aria-label="Open verse ' + ilEsc(label) + ' in ' + CORPUS[other].label +
       '" onclick="compareVerse(this,event)">' + ilEsc(label) + '</button>'
     : '<span class="illum-ref">' + ilEsc(v[0]) + '</span>';
   const tag = continuous ? 'span' : 'p';
+  let text = v[1], superscription = '';
+  if (continuous && book === 'Psalms' && v[0].endsWith(':1') && text.includes('\n')) {
+    const end = text.indexOf('\n');
+    superscription = '<span class="psalm-title">' + ilEsc(text.slice(0, end)) + '</span>';
+    text = text.slice(end + 1);
+  }
   return '<' + tag + ' class="illum-v' + (hl ? ' il-hl' : '') + '"' +
     ' data-vref="' + ilEsc(v[0]) + '" data-sec="' + si + '"' +
     ' onclick="ilHighlightVerse(this,' + si + ',' + vi + ',event)">' +
     (continuous
-      ? '<span class="verse-start">' + ref + ilText(v[1]).replace(/^([^\s<]*)/, '$1</span>')
+      ? superscription + '<span class="verse-start">' + ref + ilText(text).replace(/^([^\s<]*)/, '$1</span>')
       : ref + ' ' + ilText(v[1])) + '</' + tag + '> ';
 }
 
@@ -3659,7 +3690,7 @@ function loadIllum(i, skipScrollTop) {
   /* Remember the place for a later switch. A synopsis has no chapter of its own,
      so it stands in for chapter 1 of its book. */
   lastRef = d.type === 'ch' ? corpus().chapters[d.ci].ref : d.book + ' 1';
-  document.body.classList.toggle('verse-jump-active', d.type === 'ch' && t === 'NT');
+  document.body.classList.toggle('verse-jump-active', d.type === 'ch' && sharedBooks.has(d.book));
   const intro = document.getElementById('bibleIntro');
   const body  = document.getElementById('sectionsContainer');
   /* The synopsis carries its own book head, so the shared chapter title above
@@ -3781,7 +3812,7 @@ function navPickerBooks() {
   const nav = navFor(currentTx);
   const map = {}, books = [];
   nav.forEach((d, i) => {
-    if (testamentOf(d.book) !== illumTestament) return;
+    if (currentTx === 'kjv' && testamentOf(d.book) !== illumTestament) return;
     if (!map[d.book]) {
       map[d.book] = { name: d.book, testament: testamentOf(d.book), entries: [] };
       books.push(map[d.book]);
@@ -3793,6 +3824,9 @@ function navPickerBooks() {
       map[d.book].entries.push({ value: String(i), label: String(num) });
     }
   });
+  // Group the two Old Testament books first here only. Stored chapter indices
+  // and the opening chapter of Matthew stay in their original positions.
+  if (currentTx === 'jesus') books.sort((a,b) => Number(a.testament === 'NT') - Number(b.testament === 'NT'));
   return { books };
 }
 
@@ -3814,6 +3848,9 @@ function navPickerRenderBooks() {
   const body = document.getElementById('navPickerBody');
   let h = '';
   navPickerData.books.forEach((b, bi) => {
+    if (currentTx === 'jesus' && navPickerData.books[bi - 1]?.testament !== b.testament) {
+      h += '<div class="picker-group">' + (b.testament === 'OT' ? 'Old Testament' : 'New Testament') + '</div>';
+    }
     h += '<button class="nav-picker-book-row" onclick="navPickerRenderChapters(' + bi + ')">' +
          '<span>' + ilEsc(b.name) + '</span><span class="chev">&#8250;</span></button>';
   });
@@ -3858,7 +3895,7 @@ function syncChapterPickerLabel() {
   btn.insertAdjacentHTML('beforeend', '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
 }
 
-/* The two Bibles share the same New Testament references. */
+/* Compare only books present in both editions. */
 let lastRef = null, lastVerse = null;
 
 /* The ref span reads "1:1-2", so the verse is what follows the colon. */
@@ -4791,7 +4828,7 @@ function tourGo(fn) {
 
 const FULL_TOUR = [
   { title: 'Every Promise Bible',
-    body: '<p>Start with <b>The Jesus Bible</b>, a retelling of the New Testament in the first person, with Jesus as narrator.</p>' +
+    body: '<p>Start with <b>The Jesus Bible</b>, a KJV devotional retelling of the New Testament, Psalms and Proverbs with Jesus as narrator.</p>' +
           '<p>Tap a verse number to read the same passage in the <b>King James Version</b>. Tap it again to return.</p>',
     go: openBibleHome },
 
@@ -4806,7 +4843,7 @@ const FULL_TOUR = [
 
   { title: 'Your Library',
     spot: '#tab-library',
-    body: '<p><b>The Jesus Bible</b> opens at Matthew 1. The chapter button lets you choose any New Testament book and chapter.</p>' +
+    body: '<p><b>The Jesus Bible</b> opens at Matthew 1. Tap the chapter title to choose Psalms, Proverbs or any New Testament book.</p>' +
           '<p>In the <b>King James Version</b>, expand a topic to read the verses together. Use the testament menu to reach the Old Testament.</p>' +
           '<p><b>The Thirteenth Disciple</b> follows the life of Jesus in 31 daily readings.</p>',
     go: () => {
@@ -5378,7 +5415,7 @@ function jrRefOf(tx, ci) {
 
 let JR_PLANS = [];
 function jrBuildPlans() {
-  const nt = JESUS.map((c, i) => i);
+  const nt = jrIdxOfBooks(JESUS, JESUS_BOOKS.filter(b => b.testament === 'NT').map(b => b.name));
   const gospels = jrIdxOfBooks(JESUS, ['Matthew', 'Mark', 'Luke', 'John']);
   const paul = jrIdxOfBooks(JESUS, ['Romans', '1 Corinthians', '2 Corinthians',
     'Galatians', 'Ephesians', 'Philippians', 'Colossians', '1 Thessalonians',
@@ -6437,8 +6474,8 @@ function optFacts(rows) {
 
 function optAboutHtml() {
   return '<div class="opt-about">' +
-    '<p><b>The Jesus Bible</b> retells the New Testament in the first person, with Jesus as narrator. It is a devotional adaptation of the King James Version.</p>' +
-    '<p>Tap a New Testament verse number to compare the wording in the other Bible. In the King James Version, open a topic heading to see the passage in context.</p>' +
+    '<p><b>The Jesus Bible</b> is a devotional adaptation of the King James Version with Jesus as narrator. It includes the New Testament, Psalms and Proverbs. In the psalms, listen for both the Lord’s words and the prayers of those who speak to him.</p>' +
+    '<p>Tap a verse number in The Jesus Bible to compare its wording with the KJV. Tap the number again to return. In the King James Version, open a topic heading to see the passage in context.</p>' +
     optFacts([
       ['The Jesus Bible', JESUS_BOOKS.length + ' books, ' + JESUS.length + ' chapters'],
       ['King James Version', KJV_BOOKS.length + ' books, ' + KJV.length + ' chapters'],
@@ -6471,7 +6508,7 @@ function optAboutHtml() {
 
 function optSourcesHtml() {
   const rows = [
-    ['The Jesus Bible', 'First-person adaptation of the King James New Testament', 'Every Promise'],
+    ['The Jesus Bible', 'KJV devotional adaptation of the New Testament, Psalms and Proverbs', 'Every Promise'],
     ['Hymns', 'The Christian Hymn Book, Cincinnati 1870', 'Public domain'],
     ['King James', 'Authorized Version, 1769', 'Public domain'],
     ['Devotional', 'The Thirteenth Disciple', 'Every Promise']

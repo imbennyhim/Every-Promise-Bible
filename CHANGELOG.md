@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-30 — Psalms, Proverbs and What’s Changed
+
+Added a KJV-based devotional reading of Psalms and Proverbs to The Jesus Bible. All 3,376 additions have matching KJV references. The reader opens at Matthew 1, shows the two Old Testament books at the top of the picker and supports search, verse comparison and offline reading. Existing New Testament plans still cover 260 chapters. Added reader announcements for these books, the new reading page, search, sharing and offline access.
+
 ## 2026-12-30 - The Reading Page
 
 Kept the sword logo and Matthew 1 as the opening chapter. The Jesus Bible now reads in continuous paragraphs with raised verse numbers that open the matching KJV topic. Added chapter swipes, arrow keys, focus mode and reading controls near the bottom of the screen. Saved font preferences still apply.

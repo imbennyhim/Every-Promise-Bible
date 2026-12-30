@@ -12,6 +12,8 @@
 
 ## Jesus Bible · 2026-12-30
 
+- [x] Add Psalms and Proverbs to The Jesus Bible, verify all 11,333 verse references and update the reader’s What’s Changed panel.
+
 - [x] Complete the local New Testament draft, compare speaker choices book by book, and check the manuscripts against all 7,957 reader verses. See `VoiceOfJesus/STATUS.md`.
 - [x] Set The Jesus Bible as the default. Keep the KJV topic outlines and The Thirteenth Disciple. Retire Mak and Illumination from the reader while retaining saved entries.
 - [x] Repair chapter and verse search, promise sharing and phone navigation. Verified at 320 px and offline.

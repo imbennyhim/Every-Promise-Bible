@@ -3,7 +3,7 @@
 ## What this is
 
 The Jesus Bible is a devotional adaptation of the KJV in which Jesus narrates in the first person.
-The local draft covers Matthew through Revelation, with 27 books, 260 chapters and 7,957 verses.
+The draft covers the New Testament, Psalms and Proverbs, with 29 books, 441 chapters and 11,333 verses.
 The manuscripts and the web reader share the verse order and references of `data/kjv.js`.
 Each book file is a JSON list of objects with `label` and `text` fields.
 
@@ -15,6 +15,27 @@ draft. The comparison does not certify every interpretive choice.
 
 The history below records earlier decisions. The current review and integration notes take precedence
 where an older entry describes partial coverage or a previous revision.
+
+## Psalms and Proverbs · 2026-12-30
+
+The text comes from the project’s KJV. I consulted the introductions and selected passages
+of the Towns and Fredrickson EPUB for its treatment of speakers. The wording here follows
+the KJV register and its verse divisions. This is Every Promise’s devotional draft.
+
+- Psalms has 150 psalms and 2,461 verses. In Psalm 23 the Shepherd addresses the reader.
+  In Psalm 51 David asks for forgiveness. The captives in Psalm 137 speak their own lament.
+  The Lord often introduces a prayer and the worshipper continues in the KJV wording.
+  Superscriptions stay with verse 1. Psalm 119 has 22 eight-verse sections with Hebrew headings.
+- Proverbs has 31 chapters and 915 verses. Instruction often addresses the reader directly.
+  Proverbs 8 retains personified Wisdom, chapter 30 identifies Agur and chapter 31 opens
+  with the words of Lemuel’s mother. Many individual sayings already work as direct instruction.
+- For comparison, 737 verse entries in Psalms and 116 in Proverbs differ from the KJV,
+  including narration and formatting. The remaining prayers, sayings and quotations retain
+  the KJV text. The editorial review sampled speaker transitions. The automated checks verify
+  references, headings and manuscript agreement, not the interpretation of every verse.
+- The two books follow Revelation in the data so New Testament chapter indices remain stable.
+  The Jesus Bible picker groups them under Old Testament. The KJV keeps its testament selector.
+  Existing Psalms reading plans still open the KJV, with verse links to the devotional reading.
 
 ## Gospel narration rules
 
