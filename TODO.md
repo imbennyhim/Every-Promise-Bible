@@ -10,6 +10,10 @@
 ---
 
 
+## Reader layout · 2026-12-30
+
+- [x] Fit the existing five navigation tabs into the desktop reader panel and the mobile bottom bar. Add text settings, a testament picker and three ribbon bookmarks. Check phone, tablet and desktop widths and offline reloading.
+
 ## Jesus Bible · 2026-12-30
 
 - [x] Add Psalms and Proverbs to The Jesus Bible, verify all 11,333 verse references and update the reader’s What’s Changed panel.

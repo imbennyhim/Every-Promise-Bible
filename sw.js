@@ -36,7 +36,7 @@
  * or when you want a clean slate.
  */
 
-const CACHE_VERSION = 'every-promise-v10';
+const CACHE_VERSION = 'every-promise-v11';
 
 /* Cheapest reliable "is this a different file?" signal the host gives us.
  * GitHub Pages sends a strong ETag, so that is the usual answer; the other two
@@ -72,6 +72,9 @@ const READER = [
 const SHELL = [
   '/manifest.json',
   '/fonts/fonts.css',
+  '/fonts/ep-sans.woff2',
+  '/fonts/ep-serif.woff2',
+  '/fonts/ep-serif-italic.woff2',
   '/fonts/gentium-plus-400-normal-latin.woff2',
   '/fonts/gentium-plus-400-italic-latin.woff2',
   '/icons/icon-192.png',

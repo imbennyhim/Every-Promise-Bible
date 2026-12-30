@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-30 - Reader layout and ribbon bookmarks
+
+Kept the sword and all five destinations. The reader shows a side panel at widths of 1100 px and up and a bottom tab bar on smaller screens. The chapter picker has separate Old and New Testament tabs. The three-dot menu contains Text Settings, including the optional KJV topic view. Three colored ribbons save a verse or a devotional day on the current device. Existing section bookmarks remain in My Stuff. The offline cache now includes Source Serif 4 and Montserrat. Both font licenses are in fonts/.
+
 ## 2026-12-30 — Psalms, Proverbs and What’s Changed
 
 Added a KJV-based devotional reading of Psalms and Proverbs to The Jesus Bible. All 3,376 additions have matching KJV references. The reader opens at Matthew 1, shows the two Old Testament books at the top of the picker and supports search, verse comparison and offline reading. Existing New Testament plans still cover 260 chapters. Added reader announcements for these books, the new reading page, search, sharing and offline access.
