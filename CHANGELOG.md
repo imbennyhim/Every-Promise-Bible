@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-30 - The Reading Page
+
+Kept the sword logo and Matthew 1 as the opening chapter. The Jesus Bible now reads in continuous paragraphs with raised verse numbers that open the matching KJV topic. Added chapter swipes, arrow keys, focus mode and reading controls near the bottom of the screen. Saved font preferences still apply.
+
+Home offers a daily promise, meditation, the last reading, reading plans, mood choices and Surprise Me. Library includes both Bibles, The Thirteenth Disciple, hymns, quotes and personal books. Journal is under My Stuff. New readers see a three-step welcome and can replay the full tour in Options. The offline cache includes both Latin Gentium Plus styles.
+
 ## 2026-12-30 — Search, sharing and mobile navigation
 
 Direct references open the matching Bible chapter or verse. Promise sharing includes a link to the same promise and falls back to copying or selecting the text. Enlarged phone navigation and adjusted the header for small screens.
