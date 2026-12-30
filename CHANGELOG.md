@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-30 — Search, sharing and mobile navigation
+
+Direct references open the matching Bible chapter or verse. Promise sharing includes a link to the same promise and falls back to copying or selecting the text. Enlarged phone navigation and adjusted the header for small screens.
+
 ## 2026-12-30 — Reader library
 
 The Jesus Bible now opens at Matthew 1. New Testament verse numbers switch between it and the KJV, expanding the matching KJV topic. The existing 66 book synopses are served separately in data/kjv-intros.js. The Thirteenth Disciple and personal EPUB shelf remain. The reader no longer loads Mak, Illumination or their study files. Older saved entries stay in My Stuff and open the corresponding chapter or verse where available. The service worker caches the active texts at installation.

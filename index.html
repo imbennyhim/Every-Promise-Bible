@@ -1058,11 +1058,15 @@
     .bible-toolbar .tool-btn{flex:0 0 auto;}
     /* The bar floats clear of the edge so it reads as one more sheet on the
        field, not as chrome welded to the bottom of the screen. */
-    .bnav{display:flex;justify-content:space-around;position:fixed;left:10px;right:10px;bottom:10px;
-          background:var(--sheet);border:1px solid var(--line);border-radius:999px;
-          box-shadow:var(--lift);padding:9px 6px;z-index:50;}
-    .bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;font-family:var(--mono);font-size:0.6em;color:var(--gray);text-transform:capitalize;}
-    .bnav button.active{color:var(--orange);}
+    .bnav{display:flex;justify-content:space-evenly;position:fixed;left:0;right:0;bottom:0;
+          background:var(--sheet);border-top:1px solid var(--line);
+          box-shadow:var(--lift);padding:4px 2px calc(4px + env(safe-area-inset-bottom));z-index:50;}
+    .bnav button{flex:auto;min-width:44px;min-height:46px;padding:2px 3px;cursor:pointer;
+      background:none;border:none;font:600 clamp(11px,3.1vw,14px) var(--sans);color:var(--ink);}
+    .bnav button.active{color:var(--sword);background:var(--sword-soft);border-radius:10px;}
+    .mood,.mood-clear{min-height:36px;font:500 .82rem var(--sans);}
+    .search-hit .sh-ref,.search-card .search-scope,.lib-card .lcode{font:500 .78rem var(--sans);}
+    .lib-card .lname{font-size:.92rem;}
   }
 
   /* ================= Journal: calendar, reading plans, notes =================
@@ -1393,6 +1397,28 @@
   .ms-stamp.warn{color:var(--orange);}
   .ms-note{border-left:2px solid var(--sword-soft);padding:3px 0 3px 14px;font-size:0.85em;line-height:1.7;color:var(--gray);}
   .ms-note strong{color:var(--ink);font-weight:600;}
+  #shareStatus:not(:empty){margin:16px 0 8px;color:var(--sword);}
+  #shareText{width:100%;font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:10px;}
+  @media(max-width:1000px){
+    header .store-row{margin:0;width:100%;justify-content:center;min-width:0;}
+    header .store{min-width:0;flex:1;justify-content:center;}
+    header .brand-wrap{display:contents;}
+    header .brand{display:flex;flex-direction:row;align-items:center;}
+    header .wordmark{display:block;}
+    header .store-row{order:0;}
+    .bible-toolbar #chapterPickerBtn{flex:1;min-width:0;padding-inline:5px;}
+    body.kjv-active .bible-toolbar #chapterPickerBtn{flex:1 1 44%;}
+    .bible-toolbar .tool-btn{width:clamp(33px,10vw,44px);}
+    .bible-toolbar{gap:4px;}
+    header .logo-circle{width:38px;height:38px;}
+    header .nav-stack{margin-left:auto;}
+    .bnav button{padding-inline:1px;}
+    .bnav{padding-inline:1px;}
+    .mood-pills{gap:5px;}
+    .mood{padding-inline:10px;}
+    #view-promises.shared.active{display:flex;flex-direction:column;}
+    .shared .promise-head{order:1;margin-top:30px;}
+  }
 </style>
 </head>
 <body>
@@ -1483,11 +1509,12 @@
     <div class="ref" id="verseRef"></div>
     <div class="actions">
       <button class="abtn primary" onclick="openMeditate()">meditate</button>
-      <button class="abtn">share</button>
+      <button class="abtn" id="sharePromiseBtn" onclick="sharePromise()">share</button>
       <button class="abtn" onclick="shuffleVerse()">shuffle</button>
       <button class="aicon" id="favBtn" onclick="toggleFav()">&#9825;</button>
     </div>
-
+    <div id="shareStatus" role="status"></div>
+    <textarea id="shareText" aria-label="Promise to copy" rows="5" readonly hidden></textarea>
   </section>
 
   <section class="view" id="view-meditate">
@@ -1821,7 +1848,7 @@
 <div class="overlay" id="searchOverlay" onclick="if(event.target===this) closeSearch()">
   <div class="search-card">
     <div class="search-bar">
-      <input type="search" id="searchInput" placeholder="search a word or phrase&hellip;"
+      <input type="search" id="searchInput" aria-label="Search Scripture" placeholder="Psalm 23, John 3:16 or a phrase"
              autocomplete="off" autocapitalize="off" spellcheck="false"
              oninput="queueSearch()" onkeydown="if(event.key==='Enter'){event.preventDefault();runSearch();}">
       <button class="def-close" onclick="closeSearch()" title="close">&times;</button>
@@ -2208,11 +2235,60 @@ function anchorIdx() {
 }
 function loadVerse(idx) {
   currentIdx = idx;
+  document.getElementById('view-promises').classList.remove('shared');
+  if (document.getElementById('kickerLabel').textContent === 'Shared promise') renderMoods();
+  document.getElementById('shareStatus').textContent = '';
+  document.getElementById('shareText').hidden = true;
   const item = PROMISES[idx];
   document.getElementById('verseText').textContent = item.verse;
   document.getElementById('verseRef').textContent = item.reference;
   fav = isFavorited(item.reference); updateFav();
 }
+// Share only the published promise. Personal meditations and moods stay private.
+async function sharePromise() {
+  const item = PROMISES[currentIdx];
+  const text = item.verse + '\n— ' + item.reference;
+  const url = 'https://everypromisebible.com/#promise=' + encodeURIComponent(item.reference);
+  const status = document.getElementById('shareStatus');
+  const box = document.getElementById('shareText');
+  status.textContent = '';
+  box.hidden = true;
+  if (navigator.share) {
+    try {
+      await navigator.share({title: 'Every Promise', text, url});
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  if (item !== PROMISES[currentIdx]) return;
+  const copy = text + '\n' + url;
+  try {
+    await navigator.clipboard.writeText(copy);
+    if (item === PROMISES[currentIdx]) status.textContent = 'Promise and link copied.';
+  } catch {
+    if (item !== PROMISES[currentIdx]) return;
+    status.textContent = 'Copy the selected promise and link below.';
+    box.value = copy;
+    box.hidden = false;
+    box.focus();
+    box.select();
+  }
+}
+
+function openSharedPromise() {
+  const ref = new URLSearchParams(location.hash.slice(1)).get('promise');
+  if (!ref) return false;
+  const i = PROMISES.findIndex(p => p.reference === ref);
+  if (i < 0) return false;
+  loadVerse(i);
+  document.getElementById('view-promises').classList.add('shared');
+  document.getElementById('kickerLabel').textContent = 'Shared promise';
+  sv('promises');
+  return true;
+}
+window.addEventListener('hashchange', openSharedPromise);
+
 function shuffleVerse() {
   // Must stay inside the mood pool. The old fallback of (n+1) % PROMISES.length
   // stepped to the next promise in the whole corpus, which with a filter on
@@ -3618,7 +3694,7 @@ function openSearch() {
     'The Jesus Bible, King James Version and The Thirteenth Disciple';
   setTimeout(() => i.focus(), 30);
 }
-function closeSearch() { document.getElementById('searchOverlay').classList.remove('open'); }
+function closeSearch() { clearTimeout(searchTimer); document.getElementById('searchOverlay').classList.remove('open'); }
 
 let searchTimer = null;
 function queueSearch() { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 180); }
@@ -3627,23 +3703,49 @@ function shEsc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+// Resolve references from canonical chapter names before scanning prose. This
+// keeps Psalm 23 separate from Psalm 230 and John separate from 1 John.
+function referenceHits(query) {
+  const m = query.match(/^((?:[123]\s*)?[a-z][a-z .]*?)\s*(\d+)(?:\s*:\s*(\d+))?$/i);
+  if (!m) return null;
+  const key = m[1].toLowerCase().replace(/[. ]/g, '');
+  const aliases = {psalm:'psalms', ps:'psalms', psa:'psalms', songofsolomon:'songofsongs',
+    mt:'matthew', matt:'matthew', mk:'mark', lk:'luke', jn:'john', rom:'romans',
+    gen:'genesis', prov:'proverbs', rev:'revelation', '1cor':'1corinthians','2cor':'2corinthians'};
+  const book = KJV_BOOKS.find(b => b.name.toLowerCase().replace(/ /g,'') === (aliases[key] || key));
+  if (!book) return null;
+  const ref = book.name + ' ' + Number(m[2]);
+  const mark = m[3] ? Number(m[2]) + ':' + Number(m[3]) : null;
+  const hits = [];
+  for (const tx of ['jesus','kjv']) {
+    const go = navIndexForRef(tx, ref);
+    if (go < 0) continue;
+    const ch = CORPUS[tx].chapters[navFor(tx)[go].ci];
+    const verses = ch.sections.flatMap(s => s.verses);
+    const verse = mark ? verses.find(v => v[0] === mark) : verses[0];
+    if (!verse) continue;
+    hits.push({src:tx, go, book:book.name, ref:mark ? ref + ':' + Number(m[3]) : ref,
+      mark:mark || undefined, text:verse[1], lc:verse[1].toLowerCase(), chapter:ref});
+  }
+  return hits;
+}
+
 function runSearch() {
+  clearTimeout(searchTimer);
+  SEARCH_HITS = [];
   const q = document.getElementById('searchInput').value.trim();
   const box = document.getElementById('searchResults');
   if (q.length < 2) {
     box.innerHTML = '<div class="search-empty">Keep typing &mdash; two letters or more.</div>';
     return;
   }
-  const rows = buildSearchIndex();
+  const direct = referenceHits(q);
   const lc = q.toLowerCase();
   /* Every row is scanned, so the totals reported are the real ones. Only the
      DISPLAY is capped, and per source -- a single global cap would fill itself
      from whichever translation came first and quietly hide the rest. */
   const PER_SOURCE = 60;
-  const all = [];
-  for (let i = 0; i < rows.length; i++) {
-    if (rows[i].lc.includes(lc) || rows[i].ref.toLowerCase() === lc) all.push(rows[i]);
-  }
+  const all = direct || buildSearchIndex().filter(row => row.lc.includes(lc));
   if (!all.length) {
     box.innerHTML = '<div class="search-empty">Nothing found for &ldquo;' + shEsc(q) + '&rdquo;.</div>';
     return;
@@ -3660,7 +3762,7 @@ function runSearch() {
                                   : (groups === 1 ? 'book' : 'books');
     /* Each source is a foldable group. The header keeps its counts when shut,
        so folding the KJV away still tells you how much is in there. */
-    const shut = SEARCH_COLLAPSED[src.tx] ? ' collapsed' : '';
+    const shut = !direct && SEARCH_COLLAPSED[src.tx] ? ' collapsed' : '';
     html += '<div class="search-group' + shut + '" id="sgroup-' + src.tx + '">' +
             '<div class="search-src" onclick="toggleSearchSource(\'' + src.tx + '\')">' +
             '<span class="ss-name"><span class="ss-chev">&#9662;</span>' + shEsc(src.label) + '</span>' +
@@ -3708,6 +3810,10 @@ function goToHit(n) {
   const h = SEARCH_HITS[n];
   if (!h) return;
   closeSearch();
+  if (h.chapter) {
+    switchTranslation(h.src, h.chapter, h.mark ? Number(h.mark.split(':')[1]) : null);
+    return;
+  }
   if (isVerseTx(h.src) && h.mark) {
     switchTranslation(h.src, CORPUS[h.src].chapters[navFor(h.src)[h.go].ci].ref);
   } else {
@@ -6308,7 +6414,7 @@ jrInit();
 msInit();
 if (window.innerWidth > 1000) document.getElementById('library').classList.add('open');
 /* Last, and only ever on a first visit. */
-tourMaybeAutoStart();
+if (!openSharedPromise()) tourMaybeAutoStart();
 </script>
 
 <script>
