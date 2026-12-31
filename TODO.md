@@ -12,6 +12,8 @@
 
 ## Reader layout · 2026-12-30
 
+- [x] Replace the old meditation screen and unify the remaining views with the Bible reader. Check the side panel, saved meditations, journal, navigation, search and offline loading in browser emulation from 320 to 1366 px.
+
 - [x] Prefer locally available Sentinel and Gotham while retaining the bundled offline fonts.
 - [ ] Connect a licensed webfont kit for everypromisebible.com when available so readers can use Sentinel and Gotham without installing them.
 
