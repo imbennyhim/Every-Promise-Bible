@@ -12,6 +12,9 @@
 
 ## Reader layout · 2026-12-30
 
+- [x] Prefer locally available Sentinel and Gotham while retaining the bundled offline fonts.
+- [ ] Connect a licensed webfont kit for everypromisebible.com when available so readers can use Sentinel and Gotham without installing them.
+
 - [x] Fit the existing five navigation tabs into the desktop reader panel and the mobile bottom bar. Add text settings, a testament picker and three ribbon bookmarks. Check phone, tablet and desktop widths and offline reloading.
 
 ## Jesus Bible · 2026-12-30

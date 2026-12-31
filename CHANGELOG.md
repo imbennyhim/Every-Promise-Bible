@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-30 - Reader font preferences
+
+The reader prefers Sentinel for Scripture and Gotham for menus when available on the device. Source Serif 4 and Montserrat remain available offline. Existing reader settings still apply.
+
 ## 2026-12-30 - Reader layout and ribbon bookmarks
 
 Kept the sword and all five destinations. The reader shows a side panel at widths of 1100 px and up and a bottom tab bar on smaller screens. The chapter picker has separate Old and New Testament tabs. The three-dot menu contains Text Settings, including the optional KJV topic view. Three colored ribbons save a verse or a devotional day on the current device. Existing section bookmarks remain in My Stuff. The offline cache now includes Source Serif 4 and Montserrat. Both font licenses are in fonts/.

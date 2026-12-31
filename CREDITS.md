@@ -9,9 +9,7 @@ was used, under what terms, and — as CC BY requires — **what was changed.**
 |---|---|
 | Code (`tools/`, the app code in `index.html`) | MIT — see [LICENSE](LICENSE) |
 | Translation and data (`data/*.js`), including `commentary.js` | CC BY-SA 4.0 — see [LICENSE-DATA](LICENSE-DATA) |
-
-> **There is no exception.** Every file in this repository is under one of those
-> two licences.
+| Bundled font files in `fonts/` | SIL Open Font License 1.1 |
 
 ## The Grace Commentary
 
@@ -196,8 +194,14 @@ stand in for it.
 
 ## Fonts
 
-Space Grotesk, JetBrains Mono and Gentium Plus, served by Google Fonts under the
-SIL Open Font License. They are linked, not redistributed here.
+The reader prefers Sentinel for Scripture and Gotham for menus when the
+browser has access to those fonts on the device. This repository includes
+neither commercial font.
+
+Every Promise serves Source Serif 4, Montserrat, Space Grotesk, JetBrains Mono
+and Gentium Plus from `fonts/` under the SIL Open Font License. See the
+[Source Serif 4](fonts/sourceserif4-OFL.txt) and
+[Montserrat](fonts/montserrat-OFL.txt) licenses.
 
 ---
 
