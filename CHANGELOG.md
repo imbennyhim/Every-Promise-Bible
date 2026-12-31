@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-31 - The Jesus Bible in modern English
+
+Updated the first-person devotional adaptation across the New Testament, Psalms and Proverbs. The manuscripts and reader keep the same verse references and section boundaries. KJV comparison text and The 13th Disciple are unchanged. The reader and offline cache request the same revised edition.
+
 ## 2026-12-30 - Meditate and shared navigation
 
 Home and Meditate share the same promise layout. On wide screens the reader can open a meditation beside the chapter. The full-page view returns to its starting screen. Personal meditations can be written and reopened from My Stuff. Search, menus, themes, tabs and the footer now follow the reader across Promises, Library, My Stuff, Journal, Options, Hymns, Quotes and EPUB reading. Updated the What’s Changed panel.

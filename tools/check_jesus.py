@@ -1,5 +1,6 @@
 """Check every Jesus Bible manuscript and reader verse against the KJV order."""
 import json
+import re
 from pathlib import Path
 
 
@@ -20,6 +21,21 @@ def require(ok, message):
         raise ValueError(message)
 
 
+OLD_FORMS = re.compile(
+    r"\b(?:ye|thee|thou|thy|thine|thyself|wilt|wast|wert|hast|hath|hadst|laidst|"
+    r"dost|doth|didst|shalt|saith|spake|unto|verily|whosoever|canst|couldst|"
+    r"shouldst|wouldst|mayest|mightest|knowest|sayest|[a-z]+edst|nots|unwashen|betimes|"
+    r"(?:com|giv|go|do|tak|mak|lov|believ|abid|dwell|walk|hear|seek|know)eth)\b",
+    re.IGNORECASE,
+)
+
+
+def check_language(ref, text):
+    match = OLD_FORMS.search(text)
+    if match:
+        raise ValueError(f"{ref} contains an older form or typo: {match.group()}")
+
+
 def main():
     source = read_data("kjv")
     reader = read_data("jesus")
@@ -29,6 +45,8 @@ def main():
     expected = [dict(b, order=i) for i, b in enumerate(books, 1)]
     require(len(nt) == 27 and len(wisdom) == 2 and reader["JESUS_BOOKS"] == expected, "Book list differs")
     require(set(reader["JESUS_INTROS"]) == {b["name"] for b in books}, "Introduction list differs")
+    for book, intro in reader["JESUS_INTROS"].items():
+        check_language(book, intro)
     refs = [f"{b['name']} {n}" for b in books for n in range(1, b["chapters"] + 1)]
     require([c["ref"] for c in reader["JESUS"]] == refs, "Chapter order or coverage differs")
     kjv = {c["ref"]: c for c in source["KJV"]}
@@ -42,11 +60,14 @@ def main():
         if ref == "Psalms 119":
             starts = [s["verses"][0][0] for s in chapter["sections"]]
             require(starts == [f"119:{i}" for i in range(1, 177, 8)], "Psalm 119 stanza boundaries differ")
+        check_language(ref, chapter["title"])
         found = []
         for section in chapter["sections"]:
+            check_language(ref, section["heading"])
             require(section["verses"], f"{ref} has an empty section")
             for label, text in section["verses"]:
                 require(label.startswith(number + ":") and text.strip(), f"Invalid verse in {ref}")
+                check_language(f"{book} {label}", text)
                 found.append(label)
                 texts[book].append({"label": f"{book} {label}", "text": text})
         require(found == expected and len(set(found)) == len(found), f"{ref} references differ")

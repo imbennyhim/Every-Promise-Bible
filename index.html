@@ -2563,7 +2563,7 @@ body[data-view] .upd-kind.feature{color:var(--sword)}
 </div>
 
 
-<script src="data/jesus.js?books=29"></script>
+<script src="data/jesus.js?books=29-modern1"></script>
 <script src="data/kjv.js"></script>
 <script src="data/kjv-intros.js"></script>
 <script src="data/devotional.js"></script>
@@ -2591,6 +2591,13 @@ const REACTIONS_API = 'https://quiet-meadow-1fde.everypromiseapp.workers.dev';
    why we chose it -- newest first. Kept short and hand-picked; this is not
    generated from commit history, so add to it deliberately. */
 const SITE_UPDATES = [
+  {
+    id: 'jesus-modern-2026-12-31',
+    date: 'December 31, 2026',
+    kind: 'feature',
+    ref: 'The Jesus Bible in modern English',
+    why: 'Read the New Testament, Psalms and Proverbs in more familiar language, with Jesus still telling the story. Tap a verse number to compare the passage with the original King James wording.'
+  },
   {
     id: 'meditation-and-navigation-2026-12-30',
     date: 'December 30, 2026',
@@ -5587,7 +5594,7 @@ function tourGo(fn) {
 
 const FULL_TOUR = [
   { title: 'Every Promise Bible',
-    body: '<p>Start with <b>The Jesus Bible</b>, a KJV devotional retelling of the New Testament, Psalms and Proverbs with Jesus as narrator.</p>' +
+    body: '<p>Start with <b>The Jesus Bible</b>, a modern English devotional retelling of the KJV New Testament, Psalms and Proverbs with Jesus as narrator.</p>' +
           '<p>Tap a verse number to read the same passage in the <b>King James Version</b>. Tap it again to return.</p>',
     go: openBibleHome },
 
@@ -7269,7 +7276,7 @@ function optAboutHtml() {
 
 function optSourcesHtml() {
   const rows = [
-    ['The Jesus Bible', 'KJV devotional adaptation of the New Testament, Psalms and Proverbs', 'Every Promise'],
+    ['The Jesus Bible', 'Modern English devotional adaptation of the KJV New Testament, Psalms and Proverbs', 'Every Promise'],
     ['Hymns', 'The Christian Hymn Book, Cincinnati 1870', 'Public domain'],
     ['King James', 'Authorized Version, 1769', 'Public domain'],
     ['Devotional', 'The Thirteenth Disciple', 'Every Promise'],

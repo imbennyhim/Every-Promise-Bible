@@ -10,6 +10,11 @@
 ---
 
 
+## The Jesus Bible · 2026-12-31
+
+- [x] Modernize pronouns, verbs and phrasing in the Jesus Bible reader and manuscripts. Check references, section boundaries, and the separate KJV text.
+- [ ] Continue editorial review for natural wording and speaker changes, especially in quotations and prayers.
+
 ## Reader layout · 2026-12-30
 
 - [x] Replace the old meditation screen and unify the remaining views with the Bible reader. Check the side panel, saved meditations, journal, navigation, search and offline loading in browser emulation from 320 to 1366 px.
