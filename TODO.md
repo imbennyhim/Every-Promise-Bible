@@ -12,8 +12,8 @@
 
 ## The Jesus Bible · 2026-12-31
 
-- [x] Modernize pronouns, verbs and phrasing in the Jesus Bible reader and manuscripts. Check references, section boundaries, and the separate KJV text.
-- [ ] Continue editorial review for natural wording and speaker changes, especially in quotations and prayers.
+- [x] Update archaic pronouns and verbs while preserving King James phrasing in The Jesus Bible. Check references, section boundaries, and the separate KJV text.
+- [ ] Continue editorial review for King James cadence and speaker changes, especially in quotations and prayers.
 
 ## Reader layout · 2026-12-30
 

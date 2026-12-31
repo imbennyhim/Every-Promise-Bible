@@ -1,8 +1,8 @@
 # Voice of Jesus — KJV recast into first-person narration — status
 
-## Modern English revision · 2026-12-31
+## King James phrasing · 2026-12-31
 
-Use contemporary English for The Jesus Bible. Keep Jesus as narrator and distinguish his words from direct quotations, prayers and letters. The KJV remains the separate comparison text. Older references to KJV style below describe the earlier draft.
+Keep the King James cadence of The Jesus Bible. Update archaic forms such as “thee,” “thy,” and “believeth” and adjust grammar where needed. Preserve familiar expressions such as “I say unto you,” “only begotten Son,” and “shall not want.” Keep Jesus as narrator and distinguish his words from direct quotations, prayers and letters. The KJV remains the separate comparison text. The reference for this pass is the first-person text at commit 89147c9.
 
 This revision used an automated language pass and selected passage edits. It is an Every Promise devotional adaptation. The wording has not received a line-by-line editorial review. Run `python tools/check_jesus.py` to check the reader against the manuscripts and KJV references, and to flag older forms that return.
 

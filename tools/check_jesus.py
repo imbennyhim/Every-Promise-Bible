@@ -23,7 +23,7 @@ def require(ok, message):
 
 OLD_FORMS = re.compile(
     r"\b(?:ye|thee|thou|thy|thine|thyself|wilt|wast|wert|hast|hath|hadst|laidst|"
-    r"dost|doth|didst|shalt|saith|spake|unto|verily|whosoever|canst|couldst|"
+    r"dost|doth|didst|shalt|saith|spake|verily|whosoever|canst|couldst|"
     r"shouldst|wouldst|mayest|mightest|knowest|sayest|[a-z]+edst|nots|unwashen|betimes|"
     r"(?:com|giv|go|do|tak|mak|lov|believ|abid|dwell|walk|hear|seek|know)eth)\b",
     re.IGNORECASE,
@@ -77,6 +77,22 @@ def main():
         require(len(manuscript) == len(rows), f"{book} manuscript count differs")
         for row, original in zip(rows, manuscript):
             require(row == original, f"{row['label']} differs from {path.name}")
+    # Guard against paraphrasing the first-person text during language updates.
+    samples = {
+        "John 3:16": (
+            "For God so loved the world, that he gave his only begotten Son, "
+            "that whoever believes in me should not perish, but have everlasting life."
+        ),
+        "John 14:6": (
+            "I say unto him, I am the way, the truth, and the life: "
+            "no man comes unto the Father, but by me."
+        ),
+        "Psalms 23:1": "A Psalm of David.\nI am your shepherd; you shall not want.",
+        "Proverbs 3:5": "Trust in me with all your heart; and lean not unto your own understanding.",
+    }
+    by_ref = {row["label"]: row["text"] for rows in texts.values() for row in rows}
+    for ref, expected_text in samples.items():
+        require(by_ref[ref] == expected_text, f"Review the King James phrasing at {ref}")
     total = sum(map(len, texts.values()))
     require(sum(len(texts[b["name"]]) for b in nt) == 7957, "New Testament count differs")
     require(len(texts["Psalms"]) == 2461 and len(texts["Proverbs"]) == 915, "Wisdom book counts differ")

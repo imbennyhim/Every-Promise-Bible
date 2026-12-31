@@ -1,8 +1,8 @@
 # CHANGELOG
 
-## 2026-12-31 - The Jesus Bible in modern English
+## 2026-12-31 - King James phrasing in The Jesus Bible
 
-Updated the first-person devotional adaptation across the New Testament, Psalms and Proverbs. The manuscripts and reader keep the same verse references and section boundaries. KJV comparison text and The 13th Disciple are unchanged. The reader and offline cache request the same revised edition.
+Restored the phrasing and punctuation from the earlier first-person adaptation across the New Testament, Psalms and Proverbs. Updated archaic pronouns, verbs and selected older words. The manuscripts and reader keep the same verse references and section boundaries. KJV comparison text and The 13th Disciple are unchanged. The reader and offline cache request the same revised edition.
 
 ## 2026-12-30 - Meditate and shared navigation
 

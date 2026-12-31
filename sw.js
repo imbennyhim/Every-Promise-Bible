@@ -36,7 +36,7 @@
  * or when you want a clean slate.
  */
 
-const CACHE_VERSION = 'every-promise-v12';
+const CACHE_VERSION = 'every-promise-v13';
 
 /* Cheapest reliable "is this a different file?" signal the host gives us.
  * GitHub Pages sends a strong ETag, so that is the usual answer; the other two
@@ -61,7 +61,7 @@ function announceUpdate(url) {
 /* Cache the active reader scripts at install too. On a first visit they
  * finish loading before this worker controls the page. */
 const READER = [
-  '/data/jesus.js?books=29-modern1',
+  '/data/jesus.js?books=29-kjv-style',
   '/data/kjv.js',
   '/data/kjv-intros.js',
   '/data/devotional.js',
