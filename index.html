@@ -1857,6 +1857,24 @@ body[data-view=bible] #bibleToolbar #chapterTitle.long-ref{font-size:13px}
 #bibleToolbar .text-controls input:checked{background:var(--accent);border-color:var(--accent)}
 #bibleToolbar .text-controls input:checked:after{content:'';width:4px;height:8px;border:solid white;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
 #sectionsContainer .reading-paragraph{display:flow-root}
+body:not([data-tx=jesus]) .text-controls .speaker-setting,.speaker-name{display:none}
+body.layout-speakers[data-tx=jesus]{--narrator:#862e42;--speaker:#84601e}
+body.layout-speakers[data-paper=dark]{--narrator:#ef9cae;--speaker:#dfbf78}
+@media(prefers-color-scheme:dark){
+  body.layout-speakers[data-paper=auto]{--narrator:#ef9cae;--speaker:#dfbf78}
+}
+body.layout-speakers #sectionsContainer .speaker-name{
+  display:block;clear:both;text-indent:0;padding:.95em 0 .21em;break-after:avoid;
+  color:var(--speaker);font:600 max(.72em,14px)/1.35 var(--sans);letter-spacing:.015em;
+}
+body.layout-speakers #sectionsContainer .speaker-name.narrator{color:var(--narrator)}
+.speaker-name em{font:italic 400 1.1em var(--readfont);color:var(--gray);letter-spacing:normal}
+.speaker-name.narrator em{margin-inline-start:.45em}
+body.layout-speakers #sectionsContainer .reading-paragraph:first-of-type .illum-v:first-child>.speaker-name:first-child,
+body.layout-speakers #sectionsContainer .psalm-title+.speaker-name{padding-top:.22em}
+body.layout-speakers #sectionsContainer .reading-paragraph:has(>.illum-v:first-child>.speaker-name:first-child){text-indent:0}
+body.layout-speakers.layout-lines #sectionsContainer .il-hl .speaker-name{background:var(--paper)}
+
 body[data-view=bible] #sectionsContainer .illum-v .illum-ref{line-height:1;vertical-align:baseline;top:-.64em}
 body[data-view=bible] #sectionsContainer .illum-v .chapter-initial{line-height:.92;top:0}
 #sectionsContainer .reading-paragraph .illum-v .verse-start{white-space:normal}
@@ -2120,7 +2138,7 @@ body[data-view] .upd-kind.feature{color:var(--sword)}
       <div class="sizes"><button aria-label="Smaller text" onclick="resizeReading(-1)">A</button><button aria-label="Larger text" onclick="resizeReading(1)">A</button><button id="spacingControl" aria-label="Line spacing" onclick="cycleSpacing()"><span></span></button></div>
       <select id="pageFont" aria-label="Reading font" onchange="setReadingFont(this.value)"></select>
       <div class="themes"><button type="button" data-paper="white" onclick="setLayout('paper','white')" aria-label="White theme"><span>A</span></button><button type="button" data-paper="sepia" onclick="setLayout('paper','sepia')" aria-label="Sepia theme"><span>A</span></button><button type="button" data-paper="dark" onclick="setLayout('paper','dark')" aria-label="Dark theme"><span>A</span></button><button type="button" data-paper="auto" onclick="setLayout('paper','auto')" aria-label="Auto theme"><span>Auto</span></button></div>
-      <label>Headings<input type="checkbox" data-layout="headings" onchange="setLayout('headings',this.checked)"></label><label>Verse Numbers<input type="checkbox" data-layout="numbers" onchange="setLayout('numbers',this.checked)"></label><label>Personal Notes<input type="checkbox" data-layout="notes" onchange="setLayout('notes',this.checked)"></label><label>My Highlights<input type="checkbox" data-layout="highlights" onchange="setLayout('highlights',this.checked)"></label><label>One Verse per Line<input type="checkbox" data-layout="lines" onchange="setLayout('lines',this.checked)"></label><label>KJV Topic Outlines<input type="checkbox" data-layout="topics" onchange="setLayout('topics',this.checked)"></label>
+      <label>Headings<input type="checkbox" data-layout="headings" onchange="setLayout('headings',this.checked)"></label><label>Verse Numbers<input type="checkbox" data-layout="numbers" onchange="setLayout('numbers',this.checked)"></label><label>Personal Notes<input type="checkbox" data-layout="notes" onchange="setLayout('notes',this.checked)"></label><label>My Highlights<input type="checkbox" data-layout="highlights" onchange="setLayout('highlights',this.checked)"></label><label>One Verse per Line<input type="checkbox" data-layout="lines" onchange="setLayout('lines',this.checked)"></label><label class="speaker-setting">Speaker Names<input type="checkbox" data-layout="speakers" onchange="setLayout('speakers',this.checked)"></label><label>KJV Topic Outlines<input type="checkbox" data-layout="topics" onchange="setLayout('topics',this.checked)"></label>
       <button class="reset-page" onclick="resetLayout()">Restore defaults</button>
       <div class="reader-sr" aria-live="polite" id="layoutStatus"></div>
     </div>
@@ -2564,6 +2582,7 @@ body[data-view] .upd-kind.feature{color:var(--sword)}
 
 
 <script src="data/jesus.js?books=29-kjv-style"></script>
+<script src="data/jesus-speakers.js?v=1"></script>
 <script src="data/kjv.js"></script>
 <script src="data/kjv-intros.js"></script>
 <script src="data/devotional.js"></script>
@@ -2591,6 +2610,13 @@ const REACTIONS_API = 'https://quiet-meadow-1fde.everypromiseapp.workers.dev';
    why we chose it -- newest first. Kept short and hand-picked; this is not
    generated from commit history, so add to it deliberately. */
 const SITE_UPDATES = [
+  {
+    id: 'jesus-speakers-2027-01-02',
+    date: 'January 2, 2027',
+    kind: 'feature',
+    ref: 'Follow the voices in The Jesus Bible',
+    why: 'Jesus narrates in burgundy. Gold names mark other speakers, even when the voice changes within a verse. Italic captions identify prayers and letters that Jesus describes. Look at John 3 or Psalm 51, or turn off Speaker Names in Text Settings for continuous reading.'
+  },
   {
     id: 'jesus-kjv-style-2026-12-31',
     date: 'December 31, 2026',
@@ -3675,7 +3701,7 @@ function removeHighlight(i) {
 }
 
 // Reading preferences and three verse ribbons, stored with this device's other reader data.
-const readerDefaults = {paper:'white',spacing:1,headings:true,numbers:true,notes:true,highlights:true,lines:false,topics:false};
+const readerDefaults = {paper:'white',spacing:1,headings:true,numbers:true,notes:true,highlights:true,lines:false,speakers:true,topics:false};
 let readerLayout = {...readerDefaults, ...loadStore('readingLayout')};
 const ribbonNames = ['Red','Blue','Gold'];
 const readerEl = id => document.getElementById(id);
@@ -4228,6 +4254,26 @@ function synopsisLeaves(book) {
   return _synLeavesCache[book];
 }
 
+// Labels are editorial notes. Keep a single verse target even during a dialogue.
+function speakerText(text, ref, number, chapter, opening) {
+  const line = part => opening ? ref + ilText(part) :
+    '<span class="verse-start">' + ref + ilText(part).replace(/^([^\s<]*)/, '$1</span>');
+  const turns = currentTx === 'jesus' && typeof JESUS_SPEAKERS !== 'undefined'
+    && JESUS_SPEAKERS[chapter]?.[number];
+  if (!turns) return line(text);
+  let html = '', start = 0;
+  for (const [cue, name, caption] of turns) {
+    const pos = cue ? text.indexOf(cue, start) : 0;
+    if (pos < start || (html && pos === start)) return line(text);
+    if (pos > 0) html += start ? ilText(text.slice(start, pos)) : line(text.slice(0, pos));
+    html += '<span class="speaker-name' + (name === 'Jesus' ? ' narrator' : '') + '">' +
+      (name ? ilEsc(name) + ' <span aria-hidden="true">—</span>' : '') +
+      (caption ? '<em>' + ilEsc(caption) + '</em>' : '') + '</span>';
+    start = pos;
+  }
+  return html + (start ? ilText(text.slice(start)) : line(text));
+}
+
 function renderIllumVerseP(v, si, vi, ch, book) {
   const hl = highlights.some(x => x.key === ilVerseKey(currentTx, ch.ref, v[0]));
   const other = currentTx === 'jesus' ? 'kjv' : 'jesus';
@@ -4249,8 +4295,7 @@ function renderIllumVerseP(v, si, vi, ch, book) {
   return '<span class="illum-v' + (hl ? ' il-hl' : '') + '"' +
     ' data-vref="' + ilEsc(v[0]) + '" data-sec="' + si + '"' +
     ' onclick="ilHighlightVerse(this,' + si + ',' + vi + ',event)">' +
-    superscription + (opening ? ref + ilText(text) :
-      '<span class="verse-start">' + ref + ilText(text).replace(/^([^\s<]*)/, '$1</span>')) + '</span> ';
+    superscription + speakerText(text, ref, number, ch.ref, opening) + '</span> ';
 }
 
 // Keep verse identities independent of visual paragraph breaks.

@@ -10,6 +10,11 @@
 ---
 
 
+## The Jesus Bible · 2027-01-02
+
+- [x] Add speaker names and an optional continuous reading view. Check voice changes within verses, chapter openings, mobile layouts, comparison links, offline reading, notes and highlights.
+- [ ] Continue reviewing ambiguous quotations, reported prayers, nested speakers and changes between the writer and narrator.
+
 ## The Jesus Bible · 2026-12-31
 
 - [x] Update archaic pronouns and verbs while preserving King James phrasing in The Jesus Bible. Check references, section boundaries, and the separate KJV text.

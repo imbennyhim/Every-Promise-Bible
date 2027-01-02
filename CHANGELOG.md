@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2027-01-02 - Speaker names in The Jesus Bible
+
+Speaker names appear at the beginning of each chapter and when a voice changes, including changes within one verse. Jesus is the main narrator. Gold labels introduce other speakers, and italic captions identify selected prayers, letters and postscripts. Text Settings can hide the labels and restore continuous reading. The speaker map is included in the offline reader. The manuscripts, verse references, KJV and Thirteenth Disciple are unchanged.
+
 ## 2026-12-31 - King James phrasing in The Jesus Bible
 
 Restored the phrasing and punctuation from the earlier first-person adaptation across the New Testament, Psalms and Proverbs. Updated archaic pronouns, verbs and selected older words. The manuscripts and reader keep the same verse references and section boundaries. KJV comparison text and The 13th Disciple are unchanged. The reader and offline cache request the same revised edition.

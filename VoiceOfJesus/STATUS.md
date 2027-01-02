@@ -1,5 +1,13 @@
 # Voice of Jesus — KJV recast into first-person narration — status
 
+## Speaker names · 2027-01-02
+
+The reader uses a separate editorial map in data/jesus-speakers.js. Jesus narrates by default. Mark a direct quotation, prayer or saying with the speaker's name and return to Jesus when his narration resumes. When Jesus reports what an author said in the third person, keep the narrator and use an italic caption if needed. Use a role where the text does not identify a name. These are editorial judgments. Some exchanges and the limits of a quotation can be read in more than one way.
+
+Each chapter has verse numbers mapped to ordered pairs of an opening phrase and a speaker. An empty opening phrase means the start of the verse after any psalm title. Every chapter starts with a speaker. The last name carries across verses and sections until another name appears. A third field can supply an italic caption. An empty name with a caption leaves the speaker unchanged. Match the exact spelling and punctuation in the Jesus Bible and include enough words to distinguish the phrase from earlier occurrences in that verse.
+
+Run python tools/check_jesus.py after editing the map or manuscripts. It checks the locations, order and selected dialogue sequences, including John 1, John 3 and Psalm 51. It cannot verify every attribution. When publishing a changed map, update its URL in index.html and sw.js and advance the offline cache version.
+
 ## King James phrasing · 2026-12-31
 
 Keep the King James cadence of The Jesus Bible. Update archaic forms such as “thee,” “thy,” and “believeth” and adjust grammar where needed. Preserve familiar expressions such as “I say unto you,” “only begotten Son,” and “shall not want.” Keep Jesus as narrator and distinguish his words from direct quotations, prayers and letters. The KJV remains the separate comparison text. The reference for this pass is the first-person text at commit 89147c9.

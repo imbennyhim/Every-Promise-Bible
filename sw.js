@@ -36,7 +36,7 @@
  * or when you want a clean slate.
  */
 
-const CACHE_VERSION = 'every-promise-v13';
+const CACHE_VERSION = 'every-promise-v14';
 
 /* Cheapest reliable "is this a different file?" signal the host gives us.
  * GitHub Pages sends a strong ETag, so that is the usual answer; the other two
@@ -62,6 +62,7 @@ function announceUpdate(url) {
  * finish loading before this worker controls the page. */
 const READER = [
   '/data/jesus.js?books=29-kjv-style',
+  '/data/jesus-speakers.js?v=1',
   '/data/kjv.js',
   '/data/kjv-intros.js',
   '/data/devotional.js',

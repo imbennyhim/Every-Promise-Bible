@@ -36,6 +36,62 @@ def check_language(ref, text):
         raise ValueError(f"{ref} contains an older form or typo: {match.group()}")
 
 
+def check_speakers(chapters):
+    script = (ROOT / "data/jesus-speakers.js").read_text(encoding="utf-8")
+    cues = json.loads(script.split("const JESUS_SPEAKERS = ", 1)[1].strip().removesuffix(";"))
+    require(list(cues) == [c["ref"] for c in chapters], "Speaker chapter coverage differs")
+    samples = {
+        "John 1:29": ["Jesus", "John the Baptist"],
+        "John 1:30": ["John the Baptist"],
+        "John 1:31": ["John the Baptist"],
+        "John 1:32": ["Jesus", "John the Baptist"],
+        "John 3:2": ["Jesus", "Nicodemus"],
+        "John 3:3": ["Jesus"],
+        "John 3:4": ["Jesus", "Nicodemus"],
+        "Psalms 23:1": ["Jesus"],
+        "Psalms 51:9": ["David"],
+        "Psalms 51:10": ["Jesus", "David"],
+        "Psalms 51:11": ["David"],
+        "Luke 1:1": ["Jesus", "Luke"],
+        "Acts 20:35": ["Paul", "Jesus"],
+        "1 John 2:1": ["John", "Jesus"],
+        "Revelation 22:20": ["Jesus", "John"],
+    }
+    count = 0
+    for chapter in chapters:
+        ref = chapter["ref"]
+        verses = {v.split(":")[1]: t for s in chapter["sections"] for v, t in s["verses"]}
+        marks = cues[ref]
+        require(marks.keys() <= verses.keys(), f"Unknown cue verse in {ref}")
+        current = None
+        for number, text in verses.items():
+            loc = f"{ref}:{number}"
+            if ref.startswith("Psalms ") and number == "1":
+                text = text.split("\n", 1)[-1]
+            positions = []
+            voices = []
+            for turn in marks.get(number, []):
+                require(len(turn) in (2, 3), f"Invalid speaker entry at {loc}")
+                cue, name = turn[:2]
+                require(name.strip() or (len(turn) == 3 and turn[2].strip()), f"Empty cue at {loc}")
+                pos = text.find(cue, positions[-1] if positions else 0) if cue else 0
+                require(pos >= 0 and (not pos or text[pos-1].isspace()), f"Missing cue {cue} at {loc}")
+                require(not positions or positions[-1] < pos, f"Out of order at {loc}")
+                if name:
+                    require(name != current, f"Duplicate speaker at {loc}")
+                    if pos and not voices:
+                        voices.append(current)
+                    current = name
+                    voices.append(name)
+                    count += 1
+                positions.append(pos)
+            require(current and (number != "1" or positions[0] == 0), f"No opening voice at {loc}")
+            if loc in samples:
+                require((voices or [current]) == samples.pop(loc), f"Check who speaks at {loc}")
+    require(not samples, "Missing speaker samples")
+    print(f"Verified {count:,} speaker labels.")
+
+
 def main():
     source = read_data("kjv")
     reader = read_data("jesus")
@@ -49,6 +105,7 @@ def main():
         check_language(book, intro)
     refs = [f"{b['name']} {n}" for b in books for n in range(1, b["chapters"] + 1)]
     require([c["ref"] for c in reader["JESUS"]] == refs, "Chapter order or coverage differs")
+    check_speakers(reader["JESUS"])
     kjv = {c["ref"]: c for c in source["KJV"]}
     texts = {b["name"]: [] for b in books}
     for chapter in reader["JESUS"]:
